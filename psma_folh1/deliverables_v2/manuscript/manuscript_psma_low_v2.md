@@ -1,0 +1,488 @@
+# What distinguishes PSMA-low metastatic prostate cancer, and which cell-surface targets remain available in it
+
+**Running title:** Biology and targetable surfaceome of the PSMA-low state
+
+---
+
+## Abstract
+
+**Background.** PSMA-targeted radioligand therapy is standard of care in metastatic
+castration-resistant prostate cancer (mCRPC), but 10–20% of patients are PSMA-PET-negative at
+baseline and most patients harbour at least one PSMA-negative metastasis. What distinguishes this
+compartment biologically, and which cell-surface antigens remain available in it, is unresolved.
+Alternative targets have generally been nominated from differential expression in bulk tumours,
+without separating tumour-intrinsic biology from the composition of a metastatic biopsy and
+without assessment against the criteria that determine whether a ligand can be delivered.
+
+**Methods.** FOLH1 was analysed as a continuous variable in the SU2C/PCF mCRPC cohort (n=266
+samples from 262 patients) using nested linear models that adjust successively for biopsy site,
+tumour composition (immune, stromal, hepatocyte and osteoblast compartment scores derived from
+PanglaoDB cell-type markers) and neuroendocrine differentiation, so that every association is
+labelled by the confounder that explains it. Findings were validated in GSE126078 (98 metastases
+from 55 patients, carrying published molecular-phenotype calls) at sample and patient level, and
+in the Beltran CRPC/NEPC cohort for the neuroendocrine question. A curated plasma-membrane
+surfaceome (3,702 genes; SURFY ∪ CSPA high-confidence ∪ UniProt-reviewed cell-membrane proteins
+with a transmembrane helix or GPI anchor) was screened against four pre-specified suitability
+criteria: abundance in PSMA-low tumours, tumour-to-normal contrast benchmarked against PSMA's own,
+tumour-cell specificity from single-cell data, and protein-level immunohistochemistry. DepMap
+24Q4 was used for exploratory hypothesis generation and TCGA-PRAD (497 tumours) to compare primary
+with metastatic disease.
+
+**Results.** Of 6,438 genes associated with FOLH1 in crude analysis, 2,140 were explained by
+tumour composition or biopsy site and a further 3,232 by neuroendocrine differentiation; 1,557
+(24%) remained. Epithelial–mesenchymal transition, inflammatory response and hypoxia — all
+prominent before adjustment — reversed sign after it (EMT normalised enrichment score +1.72 →
+−1.23), and are properties of the biopsy rather than of the tumour cells. The adjusted programme
+is narrow: proliferation up (E2F +2.95, G2M +2.59) and androgen response (−2.34), protein
+secretion (−1.80) and oxidative phosphorylation (−1.65) down. In independent validation, 251 of
+715 testable genes reproduced in GSE126078, 202 at patient level and 191 in all three cohorts;
+programme-level agreement was ρ=0.61. PSMA-low disease was overwhelmingly AR-low or AR-negative:
+only 6 of 60 AR-positive, non-neuroendocrine metastases fell in the cohort's bottom FOLH1
+quartile. On the surfaceome, 55 genes were enriched, 186 lost and 1,184 unchanged; 782 of the
+unchanged and 146 of the lost genes remained expressed in at least half of PSMA-low tumours.
+Of 36 established and newly nominated targets, only B7-H3 (CD276) satisfied all four suitability
+criteria: retained in 92.5% of PSMA-low tumours, tumour-to-normal contrast within 1.2 log2 units
+of PSMA's own, 14% of single-cell expression in non-tumour cells, and positive by
+immunohistochemistry in all 32 prostate cancers tested, each at medium or high intensity. uPAR
+lost significance entirely after adjustment, drew 40% of its single-cell expression from immune
+and stromal cells and was undetectable in 9 of 9 prostate cancers; LAT1 and GPC2 reproduced in no
+independent cohort. Rescoring DepMap with the validated programme removed the selenocysteine/
+thioredoxin axis from the top of the dependency ranking (TXNRD1 rank 2 → 1,709 of 17,293) and
+nominated nucleotide biosynthesis and p53 status instead. The programme was already present in
+treatment-naive primary tumours, where 242 of 247 testable genes (98%) kept their direction.
+
+**Conclusions.** The PSMA-low metastatic compartment is, in the main, AR-low or neuroendocrine
+disease with a proliferative, AR-axis-low transcriptional programme that is already detectable in
+primary cancer. It is not covered by the surface antigens most often proposed for it. Candidate
+targets for this compartment should be prioritised on retention and tumour-to-normal contrast
+rather than on enrichment; on that basis B7-H3 is the leading candidate, and the luminal antigens
+are reduced but not absent.
+
+**Keywords:** PSMA; FOLH1; prostate cancer; radioligand therapy; target discovery; surfaceome;
+B7-H3; tumour composition
+
+---
+
+## Introduction
+
+Prostate-specific membrane antigen (PSMA, encoded by *FOLH1*) anchors modern prostate-cancer
+theranostics. PSMA-PET governs patient selection, and ¹⁷⁷Lu-PSMA-617 prolongs overall survival in
+mCRPC (VISION), outperforms cabazitaxel on response and tolerability (TheraP) and extends
+radiographic progression-free survival in taxane-naive disease (PSMAfore) [1–4].
+
+The clinical problem that follows is not what regulates PSMA but what to offer the patients whose
+tumours do not express enough of it. That compartment is substantial and growing: 10–20% of
+patients are PSMA-PET-negative at baseline, rapid-autopsy series show that most patients harbour
+at least one PSMA-negative metastasis, and androgen-receptor signalling inhibition selects for
+AR-indifferent and neuroendocrine states in which PSMA is characteristically suppressed [5–8].
+Low tumoral PSMA tracks with liver-metastatic biopsy sites and adverse clinical features [9], and
+high *FOLH1* RNA associates with more favourable outcomes in large profiling cohorts [10].
+
+Several groups have proposed alternative antigens for this compartment, generally by identifying
+genes differentially expressed in PSMA-low tumours or prevalent in advanced disease [11–13]. Two
+problems limit that approach. First, a metastatic biopsy is a mixture: liver, bone and lymph-node
+sites contribute hepatocyte, osteoblast and lymphoid transcripts, and the PSMA-low compartment is
+enriched for exactly the sites and lineages in which that mixture differs most. Differential
+expression in such a comparison does not distinguish a tumour-cell antigen from an infiltrate.
+Second, the property that determines whether an antigen can carry a radioligand or an
+antibody–drug conjugate is not a group difference but the combination of absolute abundance on
+tumour cells and contrast against the normal organs that limit dosing. A gene can be
+significantly enriched in PSMA-low tumours and still be a worse target than one that is
+significantly reduced.
+
+We therefore asked three questions in order. What is the PSMA-low transcriptional state once
+biopsy site, tumour composition and neuroendocrine differentiation are accounted for? Which part
+of it reproduces in independent patient cohorts? And which cell-surface antigens are actually
+retained in PSMA-low tumours at levels and contrast that could support targeting? We then asked,
+exploratorily, whether the state carries a functional vulnerability, and whether it is specific to
+advanced disease.
+
+---
+
+## Methods
+
+### Cohorts
+
+**Discovery.** SU2C/PCF `prad_su2c_2019` [14], polyA RNA-seq FPKM, 266 samples from 262 patients,
+with biopsy site, neuroendocrine-feature annotation and ARSI exposure status.
+
+**Validation.** GSE126078 [15] contributes 98 patient metastases from 55 patients with
+tumour-site annotation and the published molecular-phenotype calls (ARpos/ARlow/ARneg ×
+NEpos/NEneg). The 43 LuCaP patient-derived xenografts and 12 siRNA-perturbation cell-line samples
+in that series were excluded from validation, since the latter are deliberate
+neuroendocrine-differentiation experiments rather than independent tumours.
+
+**Neuroendocrine comparison.** Beltran `nepc_wcm_2016` [6], 49 samples (34 CRPC-adenocarcinoma,
+15 NEPC). The expression matrix carries a negative floor in 59% of entries; values were clipped at
+zero before log2(x+1), and the headline comparisons were confirmed to be insensitive to this
+choice (AUC 0.814–0.833 across four alternative handlings).
+
+**Primary disease.** TCGA-PRAD [16] via UCSC Xena, restricted to the 497 primary tumours; the 52
+normal-prostate samples and one metastasis present in the matrix were excluded.
+
+**Reference resources.** DepMap 24Q4 CRISPR Chronos gene effect and expression (1,103 models with
+both) [17]; Human Protein Atlas consensus tissue nTPM, single-cell consensus nCPM and
+immunohistochemistry [18,19]; PanglaoDB cell-type markers [20]; SURFY [21], CSPA [22] and UniProt
+[23] for the surfaceome; CollecTRI/decoupleR [24,25] and Hallmark gene sets for programme-level
+inference.
+
+### Statistical model
+
+FOLH1 was used as a continuous, within-cohort z-scored variable; genes with median
+log2(FPKM+1) ≥ 1 were tested. For each gene three nested ordinary-least-squares models were fitted:
+
+| Model | Covariates |
+|---|---|
+| M1 | FOLH1 |
+| M2 | M1 + immune, stromal, hepatocyte and osteoblast compartment scores + biopsy site (fixed effects) |
+| M3 | M2 + neuroendocrine score |
+
+Compartment scores are gene-wise z-scored means over PanglaoDB human markers for the constituent
+cell types. Each gene was labelled by the model in which its association ceased to be significant,
+so that confounding is reported rather than silently removed. Benjamini–Hochberg FDR was applied
+within each model. Quartile, tercile, median-split and decile contrasts were computed as
+sensitivity analyses. Programme-level inference used Hallmark GSEA with 10,000 permutations.
+
+### Validation criteria
+
+A gene was counted as reproduced when it was significant in SU2C M3 (FDR<0.05) and had the same
+sign at nominal p<0.05 in the validation cohort. GSE126078 was analysed at sample level and, to
+guard against pseudo-replication, after aggregating to one observation per patient. In Beltran,
+FOLH1 and the neuroendocrine score are collinear (r=−0.46) and conditioning on the latter acts as
+a suppressor in a 49-sample cohort (median |t| for the FOLH1 term rises from 1.38 to 2.68); the
+NE-adjusted fit is therefore reported as unstable and Beltran is used for composition-adjusted and
+within-adenocarcinoma analyses only.
+
+### Surfaceome definition and suitability criteria
+
+The surfaceome is the union of SURFY, CSPA high-confidence proteins and UniProt-reviewed
+cell-membrane proteins carrying at least one transmembrane helix or a GPI anchor (3,702 genes).
+Plasma-membrane confidence required UniProt curation or agreement between SURFY and CSPA; genes
+meeting neither (for example calnexin, TMED9, α-actinin-1, versican) were excluded from
+prioritisation as annotations of intracellular or extracellular-matrix compartments.
+
+Four criteria were specified before scoring:
+
+1. **Abundance** — expressed at log2(FPKM+1) ≥ 2 in at least 50% of PSMA-low tumours.
+2. **Selectivity** — tumour-to-normal contrast, defined as median tumour expression minus log2 of
+   the highest nTPM across 28 vital organs, within 2 log2 units of PSMA's own contrast in
+   PSMA-high tumours (+1.21). Platform offsets between FPKM and nTPM cancel in this relative
+   comparison; absolute contrast values are not interpretable across platforms and are not used.
+3. **Tumour-cell specificity** — less than 25% of a gene's single-cell consensus expression in
+   immune or stromal cell types.
+4. **Protein evidence** — detected by immunohistochemistry in at least 50% of prostate cancers in
+   the Human Protein Atlas, reported with the antibody-reliability flag.
+
+Protein evidence is carried as supporting rather than decisive: STEAP1 and PSCA, both validated
+clinical targets, score 1 of 9 and 0 of 12 positive with antibodies flagged "Uncertain" and
+"Approved" respectively, so a negative immunohistochemical result obtained with an unreliable
+antibody is not treated as evidence of absence.
+
+### Exploratory analyses
+
+DepMap dependencies were correlated (Spearman) with a programme score built from the
+cross-cohort-validated genes, reported pan-lineage and after demeaning both score and gene effect
+within lineage (22 lineages with ≥15 screened models). Common essentials (Chronos < −1 in ≥90% of
+models) were excluded from ranking. TCGA was used only to compare effect directions between
+primary and metastatic disease.
+
+All analyses are reproducible from the accompanying code; no file from the previous version of
+this work was used as input.
+
+---
+
+## Results
+
+### Most of the apparent PSMA-low programme is explained by biopsy composition and lineage
+
+FOLH1 is continuously distributed in mCRPC with a long low tail (SD 2.71 log2 units; a 12-fold
+span between the first and third quartiles). The choice of threshold is not what drives the
+analysis: quartile, tercile, median-split and decile contrasts all agree with the continuous model
+(ρ 0.91–0.94) and with one another (ρ 0.85–0.98). The continuous model is nonetheless used
+throughout.
+
+In a bulk metastatic biopsy, FOLH1 tracks lineage first and composition second: AR activity
+ρ=+0.55, neuroendocrine score ρ=−0.34, osteoblast content ρ=−0.20, immune content ρ=−0.18,
+hepatocyte score ρ=−0.13 and stromal content ρ=−0.11, with FOLH1 differing strongly across biopsy
+sites (Kruskal–Wallis p=1.2×10⁻⁷) (Figure 1a,b).
+
+Adjusting for these in turn removes most of the apparent programme (Figure 1c). Of 6,438 genes
+associated with FOLH1 in crude analysis, 2,140 do not survive adjustment for tumour composition
+and biopsy site, and a further 3,232 do not survive adjustment for neuroendocrine differentiation;
+1,557 genes (24%) remain. Median absolute effect sizes shrink by 23.5% and then by a further 35.4%
+across the two adjustments.
+
+The programme-level consequences are specific (Figure 1d). Proliferation (E2F targets NES +2.95,
+G2M checkpoint +2.59) and loss of androgen response (−2.34), protein secretion (−1.80) and
+oxidative phosphorylation (−1.65) are unaffected by adjustment. Epithelial–mesenchymal transition
+**reverses sign** (+1.72 → −1.23), as do inflammatory response (+1.44 → −1.34) and hypoxia
+(+1.50 → −1.02). The EMT-high, inflamed phenotype that crude analysis attributes to PSMA-low
+tumours is a property of what else is present in the biopsy.
+
+### Independent validation narrows the programme and places it in AR-low disease
+
+In GSE126078, where metastases carry published molecular-phenotype calls, the PSMA-low compartment
+is almost entirely AR-low or AR-negative disease (Figure 2a):
+
+| Molecular phenotype | n | Median FOLH1 | In the cohort's bottom FOLH1 quartile |
+|---|---|---|---|
+| ARpos_NEpos | 11 | 7.86 | 0 / 11 |
+| ARpos_NEneg | 60 | 7.14 | 6 / 60 |
+| ARlow_NEneg | 9 | 5.03 | 4 / 9 |
+| ARneg_NEpos | 10 | 1.60 | 9 / 10 |
+| ARneg_NEneg | 8 | 1.23 | 6 / 8 |
+
+Within the 60 AR-positive, non-neuroendocrine metastases — the subgroup in which a PSMA-low
+phenotype would be most clinically surprising — only 15 genes are associated with FOLH1 at
+FDR<0.05, and their effect sizes agree only weakly with discovery (ρ=0.32). We therefore do not
+claim a distinct AR-intact PSMA-low biology; at this sample size the data do not support one.
+
+Applying the identical nested models in GSE126078 reproduces the attrition (3,749 genes crude, 821
+after composition and site, 144 after neuroendocrine adjustment; 36 at patient level). Of 715
+SU2C-robust genes measured in all three cohorts, 251 (35%) reproduce in GSE126078, 202 at patient
+level and 191 in all three (Figure 2b,c). Effect sizes correlate at ρ=0.48 between SU2C and
+GSE126078 (0.40 patient-level) and ρ=0.36 with Beltran.
+
+Programme-level agreement is better than gene-level agreement (NES ρ=0.61 between SU2C and
+GSE126078): proliferation up and androgen response down in both (Figure 2d). In Beltran, FOLH1 is
+undetectable in NEPC (median 0.00 versus 4.89 in CRPC-adenocarcinoma, p=1.3×10⁻³), with 11 of 15
+NEPC and 8 of 34 adenocarcinomas in the cohort's bottom quartile; the composition-adjusted
+effect sizes agree with discovery at ρ=0.44, and the within-adenocarcinoma analysis at ρ=0.36.
+
+### Most surface antigens are retained, and only one is a credible alternative target
+
+Of 1,425 surfaceome genes expressed in mCRPC, 55 are enriched in PSMA-low tumours, 186 are lost
+and 1,184 are unchanged after full adjustment. The therapeutically relevant observation is not the
+55: it is that 782 of the 1,184 unchanged genes, and 146 of the 186 reduced genes, are still
+expressed in at least half of PSMA-low tumours (Figure 3a). Loss of PSMA is not accompanied by
+loss of the surface proteome.
+
+Scoring 36 established and newly nominated targets against the four pre-specified criteria, with
+PSMA's own tumour-to-normal contrast as the benchmark (Figure 3b,c; Supplementary Table S10):
+
+| Target | State in PSMA-low | Cohorts | Abundance (median; % positive) | Contrast vs PSMA | Non-tumour fraction | Prostate-cancer IHC | Tier |
+|---|---|---|---|---|---|---|---|
+| **CD276 (B7-H3)** | reduced | 1 cohort | 4.46; 92.5% | **−1.24** | 0.14 | 32/32, all medium/high (Enhanced) | **A** |
+| STEAP1 | reduced | 1 cohort | 4.14; 77.6% | −2.13 | 0.06 | 1/9 (Uncertain) | C |
+| STEAP2 | reduced | 1 cohort | 3.05; 62.7% | −2.54 | 0.04 | 12/12 (Uncertain) | C |
+| TACSTD2 (TROP2) | unchanged | 0 | 5.45; 86.6% | −6.04 | 0.01 | 18/32 (Enhanced) | C |
+| SLC7A5 (LAT1) | enriched | 0 | 3.91; 89.6% | −4.02 | 0.23 | 12/12 (Approved) | C |
+| SLC16A3 (MCT4) | enriched | 1 cohort | 2.94; 77.6% | −3.64 | 0.21 | 10/21 (Approved) | C |
+| GPC2 | enriched | 0 | 1.32; **29.9%** | −1.57 | 0.09 | no data | D |
+| PLAUR (uPAR) | **not significant** | 0 | 2.57; 73.1% | **−7.99** | **0.40** | **0/9** (Uncertain) | E |
+| PSCA | unchanged | 0 | 1.84; 49.3% | −10.92 | 0.00 | 0/12 (Approved) | E |
+| FOLH1 (reference) | lost | 2 cohorts | 1.96; 49.3% | −7.23 | 0.01 | 18/18 (Enhanced) | E |
+
+Three findings follow.
+
+**Alternatives nominated from differential expression do not hold up.** uPAR loses significance
+entirely once composition is adjusted for (FDR 0.38), draws 40% of its single-cell expression from
+immune and stromal cells — its highest-expressing normal cell types are neutrophils and monocytes
+— sits 8 log2 units below PSMA on tumour-to-normal contrast, and is undetectable by
+immunohistochemistry in 9 of 9 prostate cancers. LAT1 and GPC2 reproduce in no independent cohort,
+and GPC2 is above threshold in fewer than a third of PSMA-low tumours. MCT4 reproduces in one
+cohort but is 3.6 log2 units below PSMA on contrast with 21% non-tumour-cell expression.
+
+**The luminal antigens are reduced, not absent, and remain the best-expressed options.** TROP2
+(median 5.45; 87% of PSMA-low tumours positive), B7-H3 (4.46; 93%) and STEAP1 (4.14; 78%) are each
+more abundant in PSMA-low tumours than any newly nominated candidate, and each is more abundant
+there than FOLH1 itself (1.96; 49%).
+
+**Only B7-H3 satisfies every criterion.** It is reduced in PSMA-low disease — this is a retention
+argument rather than an enrichment argument — but it is retained in 92.5% of PSMA-low tumours, its
+tumour-to-normal contrast is within 1.2 log2 units of PSMA's own, only 14% of its single-cell
+expression is non-tumour, and it is positive by immunohistochemistry in all 32 prostate cancers
+tested, each at medium or high intensity, with an antibody of "Enhanced" reliability. B7-H3 is
+over-expressed in prostate cancer and associated with disease spread and outcome [26,27], and
+clinical agents exist, including the antibody–drug conjugate ifinatamab deruxtecan [28]. The only
+other gene meeting all criteria, ABCB6, is a porphyrin transporter with no surface-targeting
+rationale and is reported for completeness.
+
+### Exploratory: the validated programme nominates proliferation, not an antioxidant vulnerability
+
+Scoring DepMap 24Q4 with the 251-gene cross-cohort-validated programme rather than a
+discovery-only signature changes the dependency landscape entirely (Figure 4a,b). The
+selenocysteine/thioredoxin axis, which occupies ranks 1, 2, 4 and 15 of 17,293 non-essential genes
+when an unvalidated signature is used, falls to ranks 6,267 (SEPSECS), 1,709 (TXNRD1), 3,201
+(EEFSEC) and 11,337 (PSTK); GPX4 falls from 13 to 9,881. The leading dependencies of
+programme-high cells are instead TP53BP1, TP53 and purine/one-carbon biosynthesis (ADSL, MTHFD1,
+PPAT, GART, PFAS, CTPS1) — the expected correlates of a proliferative, p53-variable state rather
+than a selective vulnerability.
+
+Two further observations argue against a therapeutic reading. Lineage alone explains 38.4% of the
+programme score across DepMap, and prostate is the lowest-scoring of 23 lineages. Tested directly
+against FOLH1 mRNA — the construct the claim concerns — the correlations are null or of the wrong
+sign (TXNRD1 ρ=−0.09; FOLH1-high lines are marginally the more dependent). We report no
+therapeutic dependency for the PSMA-low state.
+
+### Exploratory: the programme is not specific to advanced disease
+
+FOLH1 heterogeneity nearly doubles with progression (SD 1.47 in TCGA primary tumours versus 2.71
+in mCRPC), but the programme itself is already present before treatment (Figure 4c). Effect sizes
+correlate at ρ=0.55 between primary and metastatic disease, and 242 of the 247 validated-programme
+genes measurable in TCGA (98%) have the same direction there, 229 of them nominally significant.
+Loss of androgen response is consistent across all four cohorts (NES −2.34, −2.66, −1.79, −1.98);
+proliferation is weaker in primary disease (+1.40 versus +2.95).
+
+PSMA-low prostate cancer is therefore better described as a state that exists across disease
+stages and becomes more prevalent and more extreme with progression than as a state created by
+treatment resistance.
+
+---
+
+## Discussion
+
+The principal finding of this work is a negative one, and it is actionable. The surface antigens
+most often proposed as PSMA alternatives were nominated from differential expression in bulk
+tumours. When FOLH1 is modelled continuously and the analysis is adjusted for what else is present
+in a metastatic biopsy, three quarters of that differential expression disappears, roughly two
+thirds of the remainder fails to reproduce in an independent patient cohort, and the specific
+candidates that survive both filters fail on the properties that determine whether a ligand can be
+delivered: abundance on tumour cells and contrast against the organs that limit dosing.
+
+The reframing this implies is that **alternative targets for PSMA-low disease should be sought
+among antigens that are retained, not among antigens that are enriched.** Enrichment within a
+compartment defined by loss of a luminal marker selects for genes that are high in non-luminal
+cells, which in a bulk biopsy includes stroma and immune infiltrate — exactly the pattern seen for
+uPAR, MRC2 and versican here. Retention combined with contrast is the property that matters, and
+on that basis B7-H3 leads in this dataset, with STEAP1 and STEAP2 behind it. That B7-H3 is
+*reduced* in PSMA-low tumours is not an argument against it: it is retained in 93% of them at a
+contrast close to PSMA's own, and clinically active agents against it already exist [28]. STEAP1
+remains attractive on the same logic and is already in clinical development with a T-cell engager
+[29].
+
+Two clinical implications follow. First, because the PSMA-low compartment is overwhelmingly AR-low
+or neuroendocrine, a targeting strategy for it is largely a targeting strategy for AR-indifferent
+disease and should be evaluated in that population. Second, because only 6 of 60 AR-positive,
+non-neuroendocrine metastases were PSMA-low, the clinically discordant patient — AR-intact but
+PSMA-PET-negative — is rare in transcriptomic cohorts and will require lesion-level,
+imaging-anchored sampling to characterise. No public cohort pairs PSMA-PET with transcriptomes;
+that is the single most useful dataset the field currently lacks.
+
+Our results are compatible with, and extend, prior work. Immunohistochemical series established
+marked inter- and intrapatient PSMA heterogeneity across distant metastases [30]. Epigenetic
+silencing accompanies PSMA loss and is reversible by HDAC inhibition [5], and lineage programmes
+rewire extensively during progression [6,8]. The Theranostic Genome likewise observed FOLH1
+down-regulation during CRPC-to-NEPC progression and nominated an alternative target [13]. Our
+contribution is to separate the part of the PSMA-low transcriptome that is tumour-intrinsic and
+reproducible from the much larger part that is not, and to apply therapeutic-suitability criteria
+to the resulting candidate list rather than ranking it by effect size.
+
+### Limitations
+
+Bulk RNA is a proxy for an antigen-density question that is properly answered at the protein and
+lesion level; we therefore treat the prioritisation as hypothesis-generating. Tumour composition is
+adjusted for statistically rather than resolved by deconvolution or single-cell sequencing. The
+tumour-to-normal contrast metric compares FPKM with HPA nTPM and is interpretable only relative to
+PSMA's own contrast, which is how it is reported. Immunohistochemical evidence is
+antibody-dependent and is used as supporting evidence only. The validation cohort contributes 98
+metastases from 55 patients, and patient-level analysis reduces the validated programme further
+(36 genes at FDR<0.05), so the 251-gene programme should be read as a sample-level result with
+patient-level support rather than as a fixed signature. Beltran is small and its NE-adjusted model
+is unstable, so it is used only for the neuroendocrine comparison. DepMap and TCGA analyses are
+exploratory by design. Finally, the central positive claim is a prioritisation rather than a
+demonstration: B7-H3 is nominated on retention, contrast, tumour-cell specificity and protein
+evidence, and requires lesion-level confirmation in PSMA-PET-negative disease.
+
+### Conclusions
+
+The PSMA-low metastatic compartment is largely AR-low or neuroendocrine disease with a
+proliferative, AR-axis-low programme that is already present in treatment-naive primary cancer.
+Three quarters of the transcriptional differences previously attributed to it reflect biopsy
+composition and lineage. The compartment is not covered by the surface antigens most often
+proposed for it; of 36 candidates assessed against pre-specified suitability criteria, only B7-H3
+satisfies all four, and it does so by being retained rather than enriched.
+
+---
+
+## Data and code availability
+
+All cohorts are public: TCGA-PRAD (UCSC Xena), cBioPortal `prad_su2c_2019` and `nepc_wcm_2016`,
+GEO GSE126078, DepMap 24Q4, Human Protein Atlas, PanglaoDB, SURFY, CSPA and UniProt. The complete
+analysis code accompanies this manuscript and reproduces every figure and supplementary table from
+the primary data.
+
+## Use of AI tools
+
+Generative AI tools were used for data processing, analysis code and language editing under direct
+researcher design, specification and verification. All scientific content and conclusions were
+reviewed and approved by the authors, who take full responsibility for the manuscript. The
+analysis reported here was additionally re-executed from the primary data by an independent
+implementation; a claim-by-claim replication record accompanies the supplementary material.
+
+---
+
+## References
+
+1. Bakht MK, Beltran H. Biological determinants of PSMA expression, regulation and heterogeneity in prostate cancer. *Nat Rev Urol* 2024. doi:10.1038/s41585-024-00900-z
+2. Sartor O, de Bono J, Chi KN, et al. Lutetium-177–PSMA-617 for metastatic castration-resistant prostate cancer. *N Engl J Med* 2021;385:1091–103. doi:10.1056/nejmoa2107322
+3. Hofman MS, Emmett L, Sandhu S, et al. [177Lu]Lu-PSMA-617 versus cabazitaxel in patients with metastatic castration-resistant prostate cancer (TheraP). *Lancet* 2021;397:797–804. doi:10.1016/s0140-6736(21)00237-3
+4. Morris MJ, Castellano D, Herrmann K, et al. 177Lu-PSMA-617 versus a change of androgen receptor pathway inhibitor therapy for taxane-naive patients with progressive metastatic castration-resistant prostate cancer (PSMAfore). *Lancet* 2024;404:1227–39. doi:10.1016/s0140-6736(24)01653-2
+5. Sayar E, Patel RA, Coleman IM, et al. Reversible epigenetic alterations mediate PSMA expression heterogeneity in advanced metastatic prostate cancer. *JCI Insight* 2023. doi:10.1172/jci.insight.162907
+6. Beltran H, Prandi D, Mosquera JM, et al. Divergent clonal evolution of castration-resistant neuroendocrine prostate cancer. *Nat Med* 2016;22:298–305. doi:10.1038/nm.4045
+7. Bakht MK, Yamada Y, Ku SY, et al. Landscape of prostate-specific membrane antigen heterogeneity and regulation in AR-positive and AR-negative metastatic prostate cancer. *Nat Cancer* 2023. doi:10.1038/s43018-023-00539-6
+8. Aggarwal R, Huang J, Alumkal JJ, et al. Clinical and genomic characterization of treatment-emergent small-cell neuroendocrine prostate cancer. *J Clin Oncol* 2018;36:2492–503. doi:10.1200/jco.2017.77.6880
+9. de Kouchkovsky I, Zhang L, Huang J, et al. Clinical and molecular features of low prostate-specific membrane antigen expression in patients with mCRPC. *J Clin Oncol* 2022;40(6_suppl):167. doi:10.1200/jco.2022.40.6_suppl.167
+10. McKay RR, Nazari SS, Elliott A, et al. Molecular and clinical correlates of high FOLH1 (PSMA) RNA expression in primary and metastatic prostate cancer. *Oncologist* 2025. doi:10.1093/oncolo/oyaf338
+11. Mulati Y, Shen Q, Tian Y, et al. Characterizing PSMA heterogeneity in prostate cancer and identifying clinically actionable tumor-associated antigens in PSMA-negative cases. *Sci Rep* 2025. doi:10.1038/s41598-025-06393-z
+12. Zaidi S, Park J, Chan JM, et al. Single-cell analysis of treatment-resistant prostate cancer: implications of cell state changes for cell surface antigen-targeted therapies. *Proc Natl Acad Sci USA* 2024. doi:10.1073/pnas.2322203121
+13. Xu X, Jané P, Taelman V, et al. The Theranostic Genome. *Nat Commun* 2024;15:10904. doi:10.1038/s41467-024-55291-x
+14. Abida W, Cyrta J, Heller G, et al. Genomic correlates of clinical outcome in advanced prostate cancer. *Proc Natl Acad Sci USA* 2019;116:11428–36. doi:10.1073/pnas.1902651116
+15. Labrecque MP, Coleman IM, Brown LG, et al. Molecular profiling stratifies diverse phenotypes of treatment-refractory metastatic castration-resistant prostate cancer. *J Clin Invest* 2019;129:4492–505. doi:10.1172/jci128212
+16. Cancer Genome Atlas Research Network. The molecular taxonomy of primary prostate cancer. *Cell* 2015;163:1011–25. doi:10.1016/j.cell.2015.10.025
+17. Tsherniak A, Vazquez F, Montgomery PG, et al. Defining a cancer dependency map. *Cell* 2017;170:564–76. doi:10.1016/j.cell.2017.06.010
+18. Uhlén M, Fagerberg L, Hallström BM, et al. Tissue-based map of the human proteome. *Science* 2015;347:1260419. doi:10.1126/science.1260419
+19. Karlsson M, Zhang C, Méar L, et al. A single-cell type transcriptomics map of human tissues. *Sci Adv* 2021;7:eabh2169. doi:10.1126/sciadv.abh2169
+20. Franzén O, Gan LM, Björkegren JLM. PanglaoDB: a web server for exploration of mouse and human single-cell RNA sequencing data. *Database* 2019;2019:baz046. doi:10.1093/database/baz046
+21. Bausch-Fluck D, Goldmann U, Müller S, et al. The in silico human surfaceome. *Proc Natl Acad Sci USA* 2018;115:E10988–97. doi:10.1073/pnas.1808790115
+22. Bausch-Fluck D, Hofmann A, Bock T, et al. A mass spectrometric-derived cell surface protein atlas. *PLoS One* 2015;10:e0121314. doi:10.1371/journal.pone.0121314
+23. The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Res* 2023;51:D523–31. doi:10.1093/nar/gkac1052
+24. Badia-i-Mompel P, Vélez Santiago J, Braunger J, et al. decoupleR: ensemble of computational methods to infer biological activities from omics data. *Bioinform Adv* 2022;2:vbac016. doi:10.1093/bioadv/vbac016
+25. Müller-Dott S, Tsirvouli E, Vázquez M, et al. Expanding the coverage of regulons from high-confidence prior knowledge for accurate estimation of transcription factor activities. *Nucleic Acids Res* 2023;51:10934–49. doi:10.1093/nar/gkad841
+26. Zang X, Thompson RH, Al-Ahmadie HA, et al. B7-H3 and B7x are highly expressed in human prostate cancer and associated with disease spread and poor outcome. *Proc Natl Acad Sci USA* 2007;104:19458–63. doi:10.1073/pnas.0709802104
+27. Yusuf M, et al. Prognostic role of B7-H3 (CD276) expression in initial biopsies of metastatic prostate cancer. *Onco* 2025;5:38. doi:10.3390/onco5030038
+28. Johnson ML, et al. Ifinatamab deruxtecan, a B7-H3-directed antibody–drug conjugate, in patients with advanced solid tumours. *Lancet Oncol* 2026. doi:10.1016/s1470-2045(25)00733-8
+29. Kelly WK, Danila DC, Lin CC, et al. Xaluritamig, a STEAP1 × CD3 XmAb 2+1 immune therapy for metastatic castration-resistant prostate cancer. *Cancer Discov* 2024;14:76–89. doi:10.1158/2159-8290.cd-23-0964
+30. Mannweiler S, Amersdorfer P, Trajanoski S, et al. Heterogeneity of prostate-specific membrane antigen (PSMA) expression in prostate carcinoma with distant metastasis. *Pathol Oncol Res* 2009;15:167–72. doi:10.1007/s12253-008-9104-2
+31. Fosbøl MØ, Kurbegovic S, Johannesen HH, et al. Urokinase-type plasminogen activator receptor (uPAR) PET/MRI of prostate cancer for noninvasive evaluation of aggressiveness. *J Nucl Med* 2021;62:354–9. doi:10.2967/jnumed.120.248120
+32. Raychaudhuri R, Mo G, Tuchayi AM, et al. Genomic correlates of prostate-specific membrane antigen expression and response to 177Lu-PSMA-617. *JCO Precis Oncol* 2024;8:e2300634. doi:10.1200/PO.23.00634
+
+---
+
+## Figure legends
+
+**Figure 1. Defining the PSMA-low phenotype in metastatic disease.**
+(a) FOLH1 is continuously distributed in SU2C mCRPC; quartile boundaries are marked. All cut-offs
+tested agree with the continuous model. (b) Absolute Spearman correlation of FOLH1 with lineage
+scores and tumour-composition compartments. (c) Number of genes associated with FOLH1 under the
+three nested models; labels give the genes lost at each adjustment. (d) Hallmark normalised
+enrichment scores before and after full adjustment; EMT, inflammatory response and hypoxia reverse
+sign.
+
+**Figure 2. Independent validation in metastatic cohorts.**
+(a) FOLH1 by published molecular phenotype in GSE126078; the dashed line is the cohort's first
+quartile. (b) Effect sizes in SU2C against patient-level effect sizes in GSE126078; reproduced
+genes highlighted. (c) Attrition from 6,438 crude associations to the 191 genes reproducing in all
+three cohorts. (d) Hallmark enrichment across the four cohorts.
+
+**Figure 3. Which surface targets could cover PSMA-low disease.**
+(a) Surfaceome genes by state, with the subset still expressed in ≥50% of PSMA-low tumours.
+(b) Abundance in PSMA-low tumours against tumour-to-normal contrast relative to PSMA's own;
+dashed lines mark the pre-specified thresholds. (c) The four suitability criteria applied to
+established and newly nominated targets, with the assigned tier.
+
+**Figure 4. Exploratory dependencies and primary versus metastatic disease.**
+(a) Dependency rank of the selenocysteine/thioredoxin axis when DepMap is scored with a
+discovery-only signature versus the cross-cohort-validated programme. (b) Leading dependencies of
+programme-high models. (c) Effect sizes in primary (TCGA) versus metastatic (SU2C) disease.
+
+## Supplementary tables
+
+S1 discovery nested models (all genes) · S2 cut-off sensitivity · S3 Hallmark GSEA under the three
+models · S4 cross-cohort gene-level effects · S5 the 251-gene validated programme · S6 GSE126078
+models · S7 Beltran models (composition-adjusted and within-adenocarcinoma) · S8 AR-positive /
+NE-negative subgroup · S9 full surfaceome table · S10 target prioritisation with criteria and
+tiers · S11 protein-level immunohistochemistry evidence · S12 DepMap dependencies of the validated
+programme · S13 TCGA primary-tumour models · S14 programme concordance across cohorts · S15 SU2C
+covariates · S16 AlphaGenome variant effects · S17 AlphaGenome tiling scan with background control
+· S18 claim-by-claim replication record of the previous version.
