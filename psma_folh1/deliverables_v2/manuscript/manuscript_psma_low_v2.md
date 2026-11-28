@@ -186,6 +186,13 @@ within lineage (22 lineages with ≥15 screened models). Common essentials (Chro
 models) were excluded from ranking. TCGA was used only to compare effect directions between
 primary and metastatic disease.
 
+Sequence-level predictions at the FOLH1 locus used AlphaGenome [33] with the prostate-gland
+ontology, scoring FOLH1 as the sum of the minus-strand RNA-seq track over the gene body
+(chr11:49,145,092–49,208,641, GRCh38) in a common 512-kb window. Two controls were added that the
+previous version lacked: all three alternative alleles were scored at each methylation-probe
+cytosine, and the 4-bp tiling scan of the nominated element was repeated over a matched 341-bp
+gene-body region with no predicted DNase peak.
+
 All analyses are reproducible from the accompanying code; no file from the previous version of
 this work was used as input.
 
@@ -328,6 +335,27 @@ PSMA-low prostate cancer is therefore better described as a state that exists ac
 stages and becomes more prevalent and more extreme with progression than as a state created by
 treatment resistance.
 
+### Exploratory: the nominated regulatory element holds, but its methylation interpretation does not
+
+The sequence-level analysis of the FOLH1 locus reproduces in full (Supplementary Tables S16–S17):
+the strongest predicted prostate DNase element is chr11:49,177,981–49,178,322, the promoter/TSS
+element is second, a 4-bp tiling scan localises a sensitive core at 49,178,081–49,178,181 with
+effects up to −0.23 log2 and concordant accessibility loss, and no enhancer–promoter contact is
+supported in the only available contact-map context.
+
+Two changes follow from controls that were not previously run (Figure 5). First, the element
+itself survives a background comparison: the identical scan over a matched gene-body region with
+no predicted DNase peak gives a standard deviation of 0.007 and a maximum effect of 0.029, against
+0.053 and 0.233 for the element (7.1-fold difference in dispersion, Levene p=2.3×10⁻⁸; 13 of 86
+element positions exceed |0.05| versus 0 of 86 controls). The element is therefore a reasonable
+candidate for CRISPRi validation. Second, the previously reported "CpG-disrupting" effect at
+cg25346915 is allele-specific rather than CpG-specific: at the same cytosine, C>T predicts +0.288
+log2 but C>G predicts +0.086 and C>A +0.006, and all twelve alternative alleles at the four
+flanking bases give −0.057 to +0.002. Since the model takes DNA sequence as input and has no
+methylation channel, the concordance with the negative methylation–expression correlation
+previously reported at that probe is coincidental, and the methylation interpretation is
+withdrawn.
+
 ---
 
 ## Discussion
@@ -446,10 +474,13 @@ implementation; a claim-by-claim replication record accompanies the supplementar
 30. Mannweiler S, Amersdorfer P, Trajanoski S, et al. Heterogeneity of prostate-specific membrane antigen (PSMA) expression in prostate carcinoma with distant metastasis. *Pathol Oncol Res* 2009;15:167–72. doi:10.1007/s12253-008-9104-2
 31. Fosbøl MØ, Kurbegovic S, Johannesen HH, et al. Urokinase-type plasminogen activator receptor (uPAR) PET/MRI of prostate cancer for noninvasive evaluation of aggressiveness. *J Nucl Med* 2021;62:354–9. doi:10.2967/jnumed.120.248120
 32. Raychaudhuri R, Mo G, Tuchayi AM, et al. Genomic correlates of prostate-specific membrane antigen expression and response to 177Lu-PSMA-617. *JCO Precis Oncol* 2024;8:e2300634. doi:10.1200/PO.23.00634
+33. Avsec Ž, Latysheva N, Cheng J, et al. Advancing regulatory variant effect prediction with AlphaGenome. *Nature* 2026. doi:10.1038/s41586-025-10014-0
 
 ---
 
 ## Figure legends
+
+![Figure 1](../figures/fig1_psma_low_phenotype.png)
 
 **Figure 1. Defining the PSMA-low phenotype in metastatic disease.**
 (a) FOLH1 is continuously distributed in SU2C mCRPC; quartile boundaries are marked. All cut-offs
@@ -459,11 +490,15 @@ three nested models; labels give the genes lost at each adjustment. (d) Hallmark
 enrichment scores before and after full adjustment; EMT, inflammatory response and hypoxia reverse
 sign.
 
+![Figure 2](../figures/fig2_independent_validation.png)
+
 **Figure 2. Independent validation in metastatic cohorts.**
 (a) FOLH1 by published molecular phenotype in GSE126078; the dashed line is the cohort's first
 quartile. (b) Effect sizes in SU2C against patient-level effect sizes in GSE126078; reproduced
 genes highlighted. (c) Attrition from 6,438 crude associations to the 191 genes reproducing in all
 three cohorts. (d) Hallmark enrichment across the four cohorts.
+
+![Figure 3](../figures/fig3_target_prioritisation.png)
 
 **Figure 3. Which surface targets could cover PSMA-low disease.**
 (a) Surfaceome genes by state, with the subset still expressed in ≥50% of PSMA-low tumours.
@@ -471,10 +506,20 @@ three cohorts. (d) Hallmark enrichment across the four cohorts.
 dashed lines mark the pre-specified thresholds. (c) The four suitability criteria applied to
 established and newly nominated targets, with the assigned tier.
 
+![Figure 4](../figures/fig4_exploratory.png)
+
 **Figure 4. Exploratory dependencies and primary versus metastatic disease.**
 (a) Dependency rank of the selenocysteine/thioredoxin axis when DepMap is scored with a
 discovery-only signature versus the cross-cohort-validated programme. (b) Leading dependencies of
 programme-high models. (c) Effect sizes in primary (TCGA) versus metastatic (SU2C) disease.
+
+![Figure 5](../figures/fig5_alphagenome.png)
+
+**Figure 5. Sequence-level analysis at the FOLH1 locus.**
+(a) Predicted effect on FOLH1 expression of every alternative allele at the cg25346915 cytosine
+and at the four flanking bases; all three substitutions at that cytosine abolish the CpG, but only
+C>T has a substantial effect. (b) 4-bp tiling scan across the nominated gene-body element, with
+the range of a matched peak-free control region shaded.
 
 ## Supplementary tables
 
@@ -484,5 +529,6 @@ models · S7 Beltran models (composition-adjusted and within-adenocarcinoma) · 
 NE-negative subgroup · S9 full surfaceome table · S10 target prioritisation with criteria and
 tiers · S11 protein-level immunohistochemistry evidence · S12 DepMap dependencies of the validated
 programme · S13 TCGA primary-tumour models · S14 programme concordance across cohorts · S15 SU2C
-covariates · S16 AlphaGenome variant effects · S17 AlphaGenome tiling scan with background control
-· S18 claim-by-claim replication record of the previous version.
+covariates · S16a–c AlphaGenome variant effects, allele specificity and predicted DNase peaks ·
+S17a–d AlphaGenome tiling scan, matched control region, contact maps and nominated target loci ·
+S18 claim-by-claim replication record of the previous version.

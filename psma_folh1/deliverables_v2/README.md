@@ -6,8 +6,8 @@ what distinguishes PSMA-low disease and which cell-surface targets remain availa
 | | |
 |---|---|
 | `manuscript/` | the manuscript (`.docx` and `.md`) |
-| `figures/` | Figures 1–4 (PNG and SVG) |
-| `supplementary/` | Supplementary Tables S1–S18 |
+| `figures/` | Figures 1–5 (PNG and SVG), also embedded in the manuscript |
+| `supplementary/` | Supplementary Tables S1–S18 (24 files) |
 | `code/` | the complete analysis, runnable from primary data |
 | `execution_trace/` | how to run it, and the environment |
 | `CHANGELOG_1.1_to_2.0.md` | what changed, what was removed, and why |
