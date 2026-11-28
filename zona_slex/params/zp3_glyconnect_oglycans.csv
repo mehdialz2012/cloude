@@ -1,0 +1,23 @@
+accession,protein,glyconnect_protein_id,structure_id,type,core,iupac,composition,reviewed,contains_slex_motif,core2_can_carry_terminal_slex,tissue
+P21754,ZP3,634,39,O-Linked,Core 1,HexNAc(b1-?)Gal(b1-3)GalNAc,Hex:1 HexNAc:2,True,False,False,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,101,O-Linked,Core 2,Gal(a1-3)Gal(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:3 HexNAc:2,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,325,O-Linked,Core 2,HexNAc(b1-3/4)Gal(b1-3)[GalNAc(b1-4)GlcNAc(b1-6)]GalNAc,Hex:1 HexNAc:4,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,707,O-Linked,Core 2,HexNAc(b1-?)Gal(b1-3)[Gal(a1-3)Gal(b1-4)GlcNAc(b1-6)]GalNAc,Hex:3 HexNAc:3,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1036,O-Linked,Core 1,NeuGc(a2-3)Gal(b1-3)[NeuGc(a2-6)]GalNAc,Hex:1 HexNAc:1 NeuGc:2,True,False,False,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1102,O-Linked,Core 2,GalNAc(b1-4)[NeuAc(a2-3)]Gal(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:2 HexNAc:3 NeuAc:1,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1419,O-Linked,Core 2,NeuGc(a2-3)Gal(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:2 HexNAc:2 NeuGc:1,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1573,O-Linked,Core 1,GalNAc(b1-4)[NeuGc(a2-3)]Gal(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:2 HexNAc:3 NeuGc:1,True,False,False,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1902,O-Linked,Core 2,GalNAc(b1-4)[NeuAc(a2-3)]Gal(b1-4)GlcNAc(b1-6)[HexNAc(b1-?)Gal(b1-3)]GalNAc,Hex:2 HexNAc:4 NeuAc:1,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1947,O-Linked,Core 1,Gal(b1-3)GalNAc,Hex:1 HexNAc:1,True,False,False,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1948,O-Linked,Core 1,GalNAc(b1-4)[NeuAc(a2-3)]Gal(b1-3)GalNAc,Hex:1 HexNAc:2 NeuAc:1,True,False,False,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,1956,O-Linked,Core 2,Gal(b1-4)GlcNAc(b1-6)[NeuGc(a2-3)Gal(b1-3)]GalNAc,Hex:2 HexNAc:2 NeuGc:1,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,2376,O-Linked,Core 2,NeuAc(a2-3)Gal(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:2 HexNAc:2 NeuAc:1,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,2586,O-Linked,Core 2,Gal(b1-4)GlcNAc(b1-6)[NeuAc(a2-3)Gal(b1-3)]GalNAc,Hex:2 HexNAc:2 NeuAc:1,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,2641,O-Linked,Core 1,NeuAc(a2-3)Gal(b1-3)[NeuAc(a2-6)]GalNAc,Hex:1 HexNAc:1 NeuAc:2,True,False,False,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,2969,O-Linked,Core 2,Gal(b1-3)GlcNAc(b1-3)Gal(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:3 HexNAc:3,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,2992,O-Linked,Core 2,GalNAc(b1-4)[NeuGc(a2-3)]Gal(b1-4)GlcNAc(b1-6)[HexNAc(b1-?)Gal(b1-3)]GalNAc,Hex:2 HexNAc:4 NeuGc:1,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,3055,O-Linked,Core 2,Gal(b1-4)GlcNAc(b1-6)[HexNAc(b1-?)Gal(b1-3)]GalNAc,Hex:2 HexNAc:3,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,3251,O-Linked,Core 2,Gal(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:2 HexNAc:2,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,3318,O-Linked,Core 2,Gal(b1-3)[GlcNAc(b1-6)]GalNAc,Hex:1 HexNAc:2,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,3410,O-Linked,Core 4,GalNAc(b1-4)GlcNAc(b1-6)[Gal(b1-3)]GalNAc,Hex:1 HexNAc:3,True,False,False,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida
+P21754,ZP3,634,3581,O-Linked,Core 2,Gal(b1-3)[HexNAc(b1-?)Gal(b1-4)GlcNAc(b1-6)]GalNAc,Hex:2 HexNAc:3,True,False,True,Urogenital System > Embryonic Structure > Ovum > Zona Pellucida

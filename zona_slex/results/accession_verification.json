@@ -1,0 +1,1487 @@
+{
+  "generated_utc": "2026-11-28T21:47:41Z",
+  "records": [
+    {
+      "accession": "8BQU",
+      "db": "PDB",
+      "group": "egg_coat",
+      "asserted_role": "egg-coat filament structure",
+      "paper_role": "fZP1/fZP3 complex, crystal form II -- pseudo-infinite filament",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Molecular basis of ZP3/ZP1 heteropolymerization: crystal structure of a native vertebrate egg coat filament",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 2.7,
+      "organisms": [
+        "Oryzias latipes"
+      ],
+      "entity_names": [
+        "Zona pellucida sperm-binding protein 3",
+        "Choriogenin H",
+        "Choriogenin H"
+      ],
+      "uniprot_ids": [
+        "Q91184",
+        "P79817"
+      ],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": "187",
+      "citation_page": "1440",
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio, S.",
+      "is_filament": true,
+      "filament_evidence": "filament per source paper description; crystallographic screw axis: 3(2) screw along c: rise = c/3 = 473.919/3 = 157.973 A; twist -120.0 deg (left-handed)",
+      "helical_rise_A": 157.973,
+      "helical_twist_deg": -120.0,
+      "helical_handedness": "left",
+      "helical_axial_symmetry": null,
+      "space_group": "P 32 2 1",
+      "cell_a": 59.059,
+      "cell_c": 473.919,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "5OSQ",
+        "3NK4",
+        "5BUP",
+        "6TQK",
+        "8RKI"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: fZP1/fZP3 complex, crystal form II -- pseudo-infinite filament | filament per source paper description; crystallographic screw axis: 3(2) screw along c: rise = c/3 = 473.919/3 = 157.973 A; twist -120.0 deg (left-handed)"
+    },
+    {
+      "accession": "8RKI",
+      "db": "PDB",
+      "group": "egg_coat",
+      "asserted_role": "egg-coat filament structure",
+      "paper_role": "fZP1/fZP3 complex, crystal form I -- dimers, head-to-head contacts",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Molecular basis of ZP3/ZP1 heteropolymerization: crystal structure of a native vertebrate egg coat filament fragment",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 4.2,
+      "organisms": [
+        "Oryzias latipes"
+      ],
+      "entity_names": [
+        "Zona pellucida sperm-binding protein 3",
+        "Choriogenin H",
+        "Choriogenin H"
+      ],
+      "uniprot_ids": [
+        "Q91184",
+        "A0A3B3H5X1",
+        "P79817"
+      ],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": "187",
+      "citation_page": "1440",
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio, S.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description; crystal packing only (3(1) screw along c: rise = c/3 = 255.07/3 = 85.023 A; twist 120.0 deg (right-handed)) -- NOT a biological helical rise",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "P 31 2 1",
+      "cell_a": 108.35,
+      "cell_c": 255.07,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "5OSQ",
+        "8BQU",
+        "3NK4",
+        "5BUP",
+        "6TQK"
+      ],
+      "verdict": "MISCHARACTERISED",
+      "notes": "source paper calls it: fZP1/fZP3 complex, crystal form I -- dimers, head-to-head contacts | not a filament per source paper description; crystal packing only (3(1) screw along c: rise = c/3 = 255.07/3 = 85.023 A; twist 120.0 deg (right-handed)) -- NOT a biological helical rise"
+    },
+    {
+      "accession": "8RKE",
+      "db": "PDB",
+      "group": "egg_coat",
+      "asserted_role": "egg-coat filament structure",
+      "paper_role": "hZP2-N1N2N3 (human ZP2 N-terminal region)",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Crystal structure of the complete N-terminal region of human ZP2 (hZP2-N1N2N3)",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 2.7,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Zona pellucida sperm-binding protein 2"
+      ],
+      "uniprot_ids": [
+        "Q05996"
+      ],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": "187",
+      "citation_page": "1440",
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio, S.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "C 1 2 1",
+      "cell_a": 147.68,
+      "cell_c": 104.33,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [
+        "EMD-19276",
+        "EMD-19277"
+      ],
+      "related_emdb_types": [
+        "other EM volume",
+        "other EM volume"
+      ],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "8RKF",
+        "8RKG",
+        "5II6",
+        "8RKH",
+        "5BUP"
+      ],
+      "verdict": "MISCHARACTERISED",
+      "notes": "source paper calls it: hZP2-N1N2N3 (human ZP2 N-terminal region) | not a filament per source paper description"
+    },
+    {
+      "accession": "8RKF",
+      "db": "PDB",
+      "group": "egg_coat",
+      "asserted_role": "egg-coat filament structure",
+      "paper_role": "hZP2-N1N2 (human ZP2 domains)",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Crystal structure of the ZP-N1 and ZP-N2 domains of human ZP2 (hZP2-N1N2)",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 3.2,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Zona pellucida sperm-binding protein 2"
+      ],
+      "uniprot_ids": [
+        "Q05996"
+      ],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": "187",
+      "citation_page": "1440",
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio, S.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description; crystal packing only (3(1) screw along c: rise = c/3 = 178.68/3 = 59.56 A; twist 120.0 deg (right-handed)) -- NOT a biological helical rise",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "P 31 2 1",
+      "cell_a": 86.93,
+      "cell_c": 178.68,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [
+        "EMD-19276",
+        "EMD-19277"
+      ],
+      "related_emdb_types": [
+        "other EM volume",
+        "other EM volume"
+      ],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "8RKE",
+        "5II6",
+        "8RKH",
+        "8RKG",
+        "5BUP"
+      ],
+      "verdict": "MISCHARACTERISED",
+      "notes": "source paper calls it: hZP2-N1N2 (human ZP2 domains) | not a filament per source paper description; crystal packing only (3(1) screw along c: rise = c/3 = 178.68/3 = 59.56 A; twist 120.0 deg (right-handed)) -- NOT a biological helical rise"
+    },
+    {
+      "accession": "EMD-19276",
+      "db": "EMDB",
+      "group": "egg_coat",
+      "asserted_role": "egg-coat filament map",
+      "paper_role": "cleaved xZP2-N2N3 cryo-EM map (C1)",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Cryo-EM of tetrameric collagenase-cleaved Xenopus ZP2-N2N3 (cleaved xZP2-N2N3) (C1)",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 4.6,
+      "organisms": [
+        "Xenopus laevis"
+      ],
+      "entity_names": [
+        "Tetrameric collagenase-cleaved Xenopus ZP2-N2N3 (cleaved xZP2-N2N3)"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio S",
+      "is_filament": false,
+      "filament_evidence": "aggregation_state='particle', point group C1 -- no helical symmetry applied",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": "C1",
+      "aggregation_state": "particle",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [],
+      "verdict": "MISCHARACTERISED",
+      "notes": "source paper calls it: cleaved xZP2-N2N3 cryo-EM map (C1) | aggregation_state='particle', point group C1 -- no helical symmetry applied"
+    },
+    {
+      "accession": "EMD-19277",
+      "db": "EMDB",
+      "group": "egg_coat",
+      "asserted_role": "egg-coat filament map",
+      "paper_role": "cleaved xZP2-N2N3 cryo-EM map (C2)",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Cryo-EM of tetrameric collagenase-cleaved Xenopus ZP2-N2N3 (cleaved xZP2-N2N3) (C2)",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 4.4,
+      "organisms": [
+        "Xenopus laevis"
+      ],
+      "entity_names": [
+        "Tetrameric collagenase-cleaved Xenopus ZP2-N2N3 (cleaved xZP2-N2N3)"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio S",
+      "is_filament": false,
+      "filament_evidence": "aggregation_state='particle', point group C2 -- no helical symmetry applied",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": "C2",
+      "aggregation_state": "particle",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [],
+      "verdict": "MISCHARACTERISED",
+      "notes": "source paper calls it: cleaved xZP2-N2N3 cryo-EM map (C2) | aggregation_state='particle', point group C2 -- no helical symmetry applied"
+    },
+    {
+      "accession": "8RKG",
+      "db": "PDB",
+      "group": "egg_coat",
+      "asserted_role": "(not named in brief)",
+      "paper_role": "cleaved xZP2-N2N3 (Xenopus)",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Crystal structure of tetrameric collagenase-cleaved Xenopus ZP2-N2N3 (cleaved xZP2-N2N3)",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 2.9,
+      "organisms": [
+        "Xenopus laevis"
+      ],
+      "entity_names": [
+        "XlZPA protein",
+        "XlZPA protein"
+      ],
+      "uniprot_ids": [
+        "A1L3D9"
+      ],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": "187",
+      "citation_page": "1440",
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio, S.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "P 1 21 1",
+      "cell_a": 88.21,
+      "cell_c": 149.86,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [
+        "EMD-19276",
+        "EMD-19277"
+      ],
+      "related_emdb_types": [
+        "other EM volume",
+        "other EM volume"
+      ],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "8RKH",
+        "8RKE",
+        "8RKF",
+        "5II6",
+        "5BUP"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "source paper calls it: cleaved xZP2-N2N3 (Xenopus) | not a filament per source paper description"
+    },
+    {
+      "accession": "8RKH",
+      "db": "PDB",
+      "group": "egg_coat",
+      "asserted_role": "(not named in brief)",
+      "paper_role": "mZP2-N2N3 (mouse) -- the only mouse ZP coordinates in this paper",
+      "expected_paper": "Nishio 2024 Cell 187:1440 (doi:10.1016/j.cell.2024.02.013)",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Crystal structure of the ZP-N2 and ZP-N3 domains of mouse ZP2 (mZP2-N2N3)",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 1.9,
+      "organisms": [
+        "Mus musculus"
+      ],
+      "entity_names": [
+        "Zona pellucida sperm-binding protein 2"
+      ],
+      "uniprot_ids": [
+        "P20239"
+      ],
+      "citation_doi": "10.1016/j.cell.2024.02.013",
+      "citation_pubmed": 38490181,
+      "citation_journal": "Cell",
+      "citation_year": 2024,
+      "citation_volume": "187",
+      "citation_page": "1440",
+      "citation_title": "ZP2 cleavage blocks polyspermy by modulating the architecture of the egg coat.",
+      "first_author": "Nishio, S.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "C 1 2 1",
+      "cell_a": 163.01,
+      "cell_c": 68.66,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [
+        "EMD-19276",
+        "EMD-19277"
+      ],
+      "related_emdb_types": [
+        "other EM volume",
+        "other EM volume"
+      ],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "8RKG",
+        "8RKE",
+        "8RKF",
+        "5II6",
+        "5BUP"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "source paper calls it: mZP2-N2N3 (mouse) -- the only mouse ZP coordinates in this paper | not a filament per source paper description"
+    },
+    {
+      "accession": "28YJ",
+      "db": "PDB",
+      "group": "egg_coat_cryoem",
+      "asserted_role": "(not named in brief)",
+      "paper_role": "native chicken ZPD homopolymeric egg coat filament",
+      "expected_paper": "Fadini 2026 Nat Methods (deposition-side citation; provisional)",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Molecular basis of ZPD homopolymerization: cryo-EM structure of a native vertebrate egg coat filament",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 4.6,
+      "organisms": [
+        "Gallus gallus"
+      ],
+      "entity_names": [
+        "Uromodulin"
+      ],
+      "uniprot_ids": [
+        "A0A8V0ZX78"
+      ],
+      "citation_doi": "10.1038/s41592-026-03047-4",
+      "citation_pubmed": 41922571,
+      "citation_journal": "Nat Methods",
+      "citation_year": 2026,
+      "citation_volume": "23",
+      "citation_page": "785",
+      "citation_title": "AlphaFold as a prior: experimental structure determination conditioned on a pretrained neural network.",
+      "first_author": "Fadini, A.",
+      "is_filament": true,
+      "filament_evidence": "from its own map EMD-56971 (content_type='associated EM volume', links back to 28YJ): aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": "C1",
+      "aggregation_state": "filament",
+      "related_emdb": [
+        "EMD-10553",
+        "EMD-10554",
+        "EMD-13378",
+        "EMD-56971"
+      ],
+      "related_emdb_types": [
+        "consensus EM volume",
+        "consensus EM volume",
+        "consensus EM volume",
+        "associated EM volume"
+      ],
+      "own_emdb_map": "EMD-56971",
+      "related_pdb": [
+        "6TQK",
+        "6TQL",
+        "7PFP",
+        "8BQU",
+        "8RKI"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "source paper calls it: native chicken ZPD homopolymeric egg coat filament | from its own map EMD-56971 (content_type='associated EM volume', links back to 28YJ): aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry"
+    },
+    {
+      "accession": "EMD-56971",
+      "db": "EMDB",
+      "group": "egg_coat_cryoem",
+      "asserted_role": "(not named in brief)",
+      "paper_role": "native vertebrate (chicken) egg coat filament map",
+      "expected_paper": "Fadini 2026 Nat Methods (deposition-side citation; provisional)",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Molecular basis of ZPD homopolymerization: cryo-EM structure of a native vertebrate egg coat filament",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 4.6,
+      "organisms": [
+        "Gallus gallus"
+      ],
+      "entity_names": [
+        "Native chicken ZPD homopolymeric filament"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.1038/s41592-026-03047-4",
+      "citation_pubmed": 41922571,
+      "citation_journal": "Nat Methods",
+      "citation_year": 2026,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "AlphaFold as a prior: experimental structure determination conditioned on a pretrained neural network.",
+      "first_author": "Fadini A",
+      "is_filament": true,
+      "filament_evidence": "aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": "C1",
+      "aggregation_state": "filament",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "28YJ"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "source paper calls it: native vertebrate (chicken) egg coat filament map | aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry"
+    },
+    {
+      "accession": "6TQL",
+      "db": "PDB",
+      "group": "uromodulin",
+      "asserted_role": "ZP-module filament template",
+      "paper_role": "elastase-treated human UMOD filament",
+      "expected_paper": "Stsiapanava 2020 EMBO J 39:e106807",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Cryo-EM of elastase-treated human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 3.96,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin"
+      ],
+      "uniprot_ids": [
+        "P07911"
+      ],
+      "citation_doi": "10.15252/embj.2020106807",
+      "citation_pubmed": 33196145,
+      "citation_journal": "EMBO J",
+      "citation_year": 2020,
+      "citation_volume": "39",
+      "citation_page": "e106807",
+      "citation_title": "Cryo-EM structure of native human uromodulin, a zona pellucida module polymer.",
+      "first_author": "Stsiapanava, A.",
+      "is_filament": true,
+      "filament_evidence": "from its own map EMD-10554 (content_type='associated EM volume', links back to 6TQL): deposited helical parameters (delta_z / delta_phi)",
+      "helical_rise_A": 62.7,
+      "helical_twist_deg": -179.9,
+      "helical_handedness": null,
+      "helical_axial_symmetry": "C1",
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [
+        "EMD-10554",
+        "EMD-10553"
+      ],
+      "related_emdb_types": [
+        "associated EM volume",
+        "other EM volume"
+      ],
+      "own_emdb_map": "EMD-10554",
+      "related_pdb": [
+        "6TQK",
+        "4WRN",
+        "3NK4"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: elastase-treated human UMOD filament | from its own map EMD-10554 (content_type='associated EM volume', links back to 6TQL): deposited helical parameters (delta_z / delta_phi)"
+    },
+    {
+      "accession": "6ZS5",
+      "db": "PDB",
+      "group": "uromodulin",
+      "asserted_role": "ZP-module filament template",
+      "paper_role": "human UMOD filament core",
+      "expected_paper": "Stanisich 2020 eLife 9 (doi:10.7554/eLife.60265)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "3.5 A cryo-EM structure of human uromodulin filament core",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 3.5,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin"
+      ],
+      "uniprot_ids": [
+        "P07911"
+      ],
+      "citation_doi": "10.7554/eLife.60265",
+      "citation_pubmed": 32815518,
+      "citation_journal": "Elife",
+      "citation_year": 2020,
+      "citation_volume": "9",
+      "citation_page": null,
+      "citation_title": "The cryo-EM structure of the human uromodulin filament core reveals a unique assembly mechanism.",
+      "first_author": "Stanisich, J.J.",
+      "is_filament": true,
+      "filament_evidence": "from its own map EMD-11388 (content_type='associated EM volume', links back to 6ZS5): aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [
+        "EMD-11388"
+      ],
+      "related_emdb_types": [
+        "associated EM volume"
+      ],
+      "own_emdb_map": "EMD-11388",
+      "related_pdb": [],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: human UMOD filament core | from its own map EMD-11388 (content_type='associated EM volume', links back to 6ZS5): aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry"
+    },
+    {
+      "accession": "6ZYA",
+      "db": "PDB",
+      "group": "uromodulin",
+      "asserted_role": "ZP-module filament template",
+      "paper_role": "extended human UMOD filament core",
+      "expected_paper": "Stanisich 2020 eLife 9 (doi:10.7554/eLife.60265)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Extended human uromodulin filament core at 3.5 A resolution",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 3.5,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin"
+      ],
+      "uniprot_ids": [
+        "P07911"
+      ],
+      "citation_doi": "10.7554/eLife.60265",
+      "citation_pubmed": 32815518,
+      "citation_journal": "Elife",
+      "citation_year": 2020,
+      "citation_volume": "9",
+      "citation_page": null,
+      "citation_title": "The cryo-EM structure of the human uromodulin filament core reveals a unique assembly mechanism.",
+      "first_author": "Stanisich, J.J.",
+      "is_filament": null,
+      "filament_evidence": "no own EMDB map confirmed; rejected cross-references: EMD-11388 (content_type='associated EM volume', does not link back)",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [
+        "EMD-11388"
+      ],
+      "related_emdb_types": [
+        "associated EM volume"
+      ],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "6SZ5"
+      ],
+      "verdict": "UNRESOLVED",
+      "notes": "source paper calls it: extended human UMOD filament core | no own EMDB map confirmed; rejected cross-references: EMD-11388 (content_type='associated EM volume', does not link back)"
+    },
+    {
+      "accession": "EMD-10553",
+      "db": "EMDB",
+      "group": "uromodulin",
+      "asserted_role": "ZP-module filament map",
+      "paper_role": "native human UMOD filament map",
+      "expected_paper": "Stsiapanava 2020 EMBO J 39:e106807",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Cryo-EM of native human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 3.35,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin (UMOD)/Tamm-Horsfall protein (THP)"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.15252/embj.2020106807",
+      "citation_pubmed": 33196145,
+      "citation_journal": "EMBO J",
+      "citation_year": 2020,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "Cryo-EM structure of native human uromodulin, a zona pellucida module polymer.",
+      "first_author": "Stsiapanava A",
+      "is_filament": true,
+      "filament_evidence": "deposited helical parameters (delta_z / delta_phi)",
+      "helical_rise_A": 62.5,
+      "helical_twist_deg": 180.0,
+      "helical_handedness": null,
+      "helical_axial_symmetry": "C1",
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "6TQK"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: native human UMOD filament map | deposited helical parameters (delta_z / delta_phi)"
+    },
+    {
+      "accession": "EMD-10554",
+      "db": "EMDB",
+      "group": "uromodulin",
+      "asserted_role": "ZP-module filament map",
+      "paper_role": "elastase-treated human UMOD filament map",
+      "expected_paper": "Stsiapanava 2020 EMBO J 39:e106807",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Cryo-EM of elastase-treated human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 3.96,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin (UMOD)/Tamm-Horsfall protein (THP)"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.15252/embj.2020106807",
+      "citation_pubmed": 33196145,
+      "citation_journal": "EMBO J",
+      "citation_year": 2020,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "Cryo-EM structure of native human uromodulin, a zona pellucida module polymer.",
+      "first_author": "Stsiapanava A",
+      "is_filament": true,
+      "filament_evidence": "deposited helical parameters (delta_z / delta_phi)",
+      "helical_rise_A": 62.7,
+      "helical_twist_deg": -179.9,
+      "helical_handedness": null,
+      "helical_axial_symmetry": "C1",
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "6TQL"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: elastase-treated human UMOD filament map | deposited helical parameters (delta_z / delta_phi)"
+    },
+    {
+      "accession": "EMD-11388",
+      "db": "EMDB",
+      "group": "uromodulin",
+      "asserted_role": "ZP-module filament map",
+      "paper_role": "human UMOD filament core map",
+      "expected_paper": "Stanisich 2020 eLife 9 (doi:10.7554/eLife.60265)",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "3.5 A cryo-EM structure of human uromodulin filament core",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 3.5,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Native human uromodulin filament core"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.7554/eLife.60265",
+      "citation_pubmed": 32815518,
+      "citation_journal": "eLife",
+      "citation_year": 2020,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "The cryo-EM structure of the human uromodulin filament core reveals a unique assembly mechanism.",
+      "first_author": "Stanisich JJ",
+      "is_filament": true,
+      "filament_evidence": "aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "6ZS5"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: human UMOD filament core map | aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry"
+    },
+    {
+      "accession": "6TQK",
+      "db": "PDB",
+      "group": "uromodulin",
+      "asserted_role": "(not named in brief)",
+      "paper_role": "NATIVE human UMOD filament -- better template than 6TQL",
+      "expected_paper": "Stsiapanava 2020 EMBO J 39:e106807",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Cryo-EM of native human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament.",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 3.35,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin"
+      ],
+      "uniprot_ids": [
+        "P07911"
+      ],
+      "citation_doi": "10.15252/embj.2020106807",
+      "citation_pubmed": 33196145,
+      "citation_journal": "EMBO J",
+      "citation_year": 2020,
+      "citation_volume": "39",
+      "citation_page": "e106807",
+      "citation_title": "Cryo-EM structure of native human uromodulin, a zona pellucida module polymer.",
+      "first_author": "Stsiapanava, A.",
+      "is_filament": true,
+      "filament_evidence": "from its own map EMD-10553 (content_type='associated EM volume', links back to 6TQK): deposited helical parameters (delta_z / delta_phi)",
+      "helical_rise_A": 62.5,
+      "helical_twist_deg": 180.0,
+      "helical_handedness": null,
+      "helical_axial_symmetry": "C1",
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [
+        "EMD-10554",
+        "EMD-10553"
+      ],
+      "related_emdb_types": [
+        "other EM volume",
+        "associated EM volume"
+      ],
+      "own_emdb_map": "EMD-10553",
+      "related_pdb": [
+        "4WRN",
+        "3NK4",
+        "6TQL"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "source paper calls it: NATIVE human UMOD filament -- better template than 6TQL | from its own map EMD-10553 (content_type='associated EM volume', links back to 6TQK): deposited helical parameters (delta_z / delta_phi)"
+    },
+    {
+      "accession": "7PFP",
+      "db": "PDB",
+      "group": "uromodulin",
+      "asserted_role": "(not named in brief)",
+      "paper_role": "full-length native human UMOD filament",
+      "expected_paper": "Stsiapanava 2022 NSMB",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Full-length cryo-EM structure of the native human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 6.1,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin"
+      ],
+      "uniprot_ids": [
+        "P07911"
+      ],
+      "citation_doi": "10.1038/s41594-022-00729-3",
+      "citation_pubmed": 35273390,
+      "citation_journal": "Nat Struct Mol Biol",
+      "citation_year": 2022,
+      "citation_volume": "29",
+      "citation_page": "190",
+      "citation_title": "Structure of the decoy module of human glycoprotein 2 and uromodulin and its interaction with bacterial adhesin FimH.",
+      "first_author": "Stsiapanava, A.",
+      "is_filament": true,
+      "filament_evidence": "from its own map EMD-13378 (content_type='associated EM volume', links back to 7PFP): aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [
+        "EMD-10553",
+        "EMD-10554",
+        "EMD-13378"
+      ],
+      "related_emdb_types": [
+        "other EM volume",
+        "other EM volume",
+        "associated EM volume"
+      ],
+      "own_emdb_map": "EMD-13378",
+      "related_pdb": [
+        "6TQK",
+        "6TQL",
+        "4WRN",
+        "7P6R",
+        "7P6S",
+        "7P6T"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "source paper calls it: full-length native human UMOD filament | from its own map EMD-13378 (content_type='associated EM volume', links back to 7PFP): aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry"
+    },
+    {
+      "accession": "9NU2",
+      "db": "PDB",
+      "group": "uromodulin",
+      "asserted_role": "(not named in brief)",
+      "paper_role": "UMOD filament lattice, straight arrangement",
+      "expected_paper": "Chang 2025 Structure",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Uromodulin filament lattice in the straight arrangement from human urine",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 4.8,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin"
+      ],
+      "uniprot_ids": [
+        "P07911"
+      ],
+      "citation_doi": "10.1016/j.str.2025.04.011",
+      "citation_pubmed": 40345203,
+      "citation_journal": "Structure",
+      "citation_year": 2025,
+      "citation_volume": "33",
+      "citation_page": "1186",
+      "citation_title": "Structural basis of human uromodulin filament networks in uropathogen capture.",
+      "first_author": "Chang, A.N.",
+      "is_filament": true,
+      "filament_evidence": "from its own map EMD-49793 (content_type='associated EM volume', links back to 9NU2): deposited helical parameters (delta_z / delta_phi)",
+      "helical_rise_A": 63.78,
+      "helical_twist_deg": 178.8,
+      "helical_handedness": null,
+      "helical_axial_symmetry": "C1",
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [
+        "EMD-49793"
+      ],
+      "related_emdb_types": [
+        "associated EM volume"
+      ],
+      "own_emdb_map": "EMD-49793",
+      "related_pdb": [],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "source paper calls it: UMOD filament lattice, straight arrangement | from its own map EMD-49793 (content_type='associated EM volume', links back to 9NU2): deposited helical parameters (delta_z / delta_phi)"
+    },
+    {
+      "accession": "3D4C",
+      "db": "PDB",
+      "group": "zp_n_reference",
+      "asserted_role": "reference ZP-N domain",
+      "paper_role": "ZP-N domain of mouse ZP3, solved as an MBP fusion",
+      "expected_paper": "Monne 2008 Nature 456:653",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "ZP-N domain of mammalian sperm receptor ZP3 (crystal form I)",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 2.9,
+      "organisms": [
+        "Escherichia coli (strain K12)",
+        "Mus musculus"
+      ],
+      "entity_names": [
+        "Maltose-binding periplasmic protein, LINKER, Zona pellucida protein 3"
+      ],
+      "uniprot_ids": [
+        "P0AEX9",
+        "P10761"
+      ],
+      "citation_doi": "10.1038/nature07599",
+      "citation_pubmed": 19052627,
+      "citation_journal": "Nature",
+      "citation_year": 2008,
+      "citation_volume": "456",
+      "citation_page": "653",
+      "citation_title": "Crystal structure of the ZP-N domain of ZP3 reveals the core fold of animal egg coats",
+      "first_author": "Monne, M.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "I 2 2 2",
+      "cell_a": 93.04,
+      "cell_c": 141.7,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "3D4G",
+        "3EF7",
+        "3NK3",
+        "3NK4"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: ZP-N domain of mouse ZP3, solved as an MBP fusion | not a filament per source paper description"
+    },
+    {
+      "accession": "3NK4",
+      "db": "PDB",
+      "group": "zp_n_reference",
+      "asserted_role": "reference ZP-N domain",
+      "paper_role": "full-length CHICKEN (avian) ZP3 at 2.0 A",
+      "expected_paper": "Han 2010 Cell 143:404",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Crystal structure of full-length sperm receptor ZP3 at 2.0 A resolution",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 2.0,
+      "organisms": [
+        "Gallus gallus"
+      ],
+      "entity_names": [
+        "Zona pellucida 3",
+        "Zona pellucida 3"
+      ],
+      "uniprot_ids": [
+        "P79762"
+      ],
+      "citation_doi": "10.1016/j.cell.2010.09.041",
+      "citation_pubmed": 20970175,
+      "citation_journal": "Cell",
+      "citation_year": 2010,
+      "citation_volume": "143",
+      "citation_page": "404",
+      "citation_title": "Insights into Egg Coat Assembly and Egg-Sperm Interaction from the X-Ray Structure of Full-Length ZP3.",
+      "first_author": "Han, L.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "P 41 21 2",
+      "cell_a": 97.7,
+      "cell_c": 256.419,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "3D4C",
+        "3D4G",
+        "3EF7",
+        "3NK3"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: full-length CHICKEN (avian) ZP3 at 2.0 A | not a filament per source paper description"
+    },
+    {
+      "accession": "1G1T",
+      "db": "PDB",
+      "group": "slex_selectin",
+      "asserted_role": "SLeX-selectin co-crystal",
+      "paper_role": "E-selectin lectin/EGF + SLeX, 1.5 A",
+      "expected_paper": "Somers 2000 Cell 103:467",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "CRYSTAL STRUCTURE OF E-SELECTIN LECTIN/EGF DOMAINS COMPLEXED WITH SLEX",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 1.5,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "E-SELECTIN"
+      ],
+      "uniprot_ids": [
+        "P16581"
+      ],
+      "citation_doi": "10.1016/S0092-8674(00)00138-0",
+      "citation_pubmed": 11081633,
+      "citation_journal": "Cell",
+      "citation_year": 2000,
+      "citation_volume": "103",
+      "citation_page": "467",
+      "citation_title": "Insights into the molecular basis of leukocyte tethering and rolling revealed by structures of P- and E-selectin bound to SLe(X) and PSGL-1.",
+      "first_author": "Somers, W.S.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "P 21 21 21",
+      "cell_a": 34.506,
+      "cell_c": 77.576,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "1G1Q",
+        "1G1R",
+        "1G1S"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: E-selectin lectin/EGF + SLeX, 1.5 A | not a filament per source paper description"
+    },
+    {
+      "accession": "4CSY",
+      "db": "PDB",
+      "group": "slex_selectin",
+      "asserted_role": "SLeX-selectin co-crystal",
+      "paper_role": "E-selectin lectin/EGF/2xSCR + sialyl Lewis X",
+      "expected_paper": "Preston 2016 J Mol Cell Biol 8:62",
+      "in_brief": true,
+      "exists": true,
+      "status_code": "REL",
+      "title": "E-selectin lectin, EGF-like and two SCR domains complexed with Sialyl Lewis X",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": 2.41,
+      "organisms": [
+        "HOMO SAPIENS"
+      ],
+      "entity_names": [
+        "E-SELECTIN"
+      ],
+      "uniprot_ids": [
+        "P16581"
+      ],
+      "citation_doi": "10.1093/JMCB/MJV046",
+      "citation_pubmed": 26117840,
+      "citation_journal": "J Mol Cell Biol",
+      "citation_year": 2016,
+      "citation_volume": "8",
+      "citation_page": "62",
+      "citation_title": "E-Selectin Ligand Complexes Adopt an Extended High-Affinity Conformation.",
+      "first_author": "Preston, R.C.",
+      "is_filament": false,
+      "filament_evidence": "not a filament per source paper description",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": "P 1",
+      "cell_a": 52.29,
+      "cell_c": 58.87,
+      "point_group": null,
+      "aggregation_state": null,
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "4CSS",
+        "4CST"
+      ],
+      "verdict": "CONFIRMED",
+      "notes": "source paper calls it: E-selectin lectin/EGF/2xSCR + sialyl Lewis X | not a filament per source paper description"
+    },
+    {
+      "accession": "EMD-13378",
+      "db": "EMDB",
+      "group": "uromodulin",
+      "asserted_role": "(linked map)",
+      "paper_role": "",
+      "expected_paper": "Stsiapanava 2022 NSMB",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Full-length cryo-EM structure of the native human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 6.1,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin (UMOD)/Tamm-Horsfall protein (THP)"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.1038/s41594-022-00729-3",
+      "citation_pubmed": 35273390,
+      "citation_journal": "Nat Struct Mol Biol",
+      "citation_year": 2022,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "Structure of the decoy module of human glycoprotein 2 and uromodulin and its interaction with bacterial adhesin FimH.",
+      "first_author": "Stsiapanava A",
+      "is_filament": true,
+      "filament_evidence": "aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry",
+      "helical_rise_A": null,
+      "helical_twist_deg": null,
+      "helical_handedness": null,
+      "helical_axial_symmetry": null,
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "7PFP"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "aggregation_state='filament' but NO helical parameters deposited -- rise/twist unavailable from this entry"
+    },
+    {
+      "accession": "EMD-49793",
+      "db": "EMDB",
+      "group": "uromodulin",
+      "asserted_role": "(linked map)",
+      "paper_role": "",
+      "expected_paper": "Chang 2025 Structure",
+      "in_brief": false,
+      "exists": true,
+      "status_code": "REL",
+      "title": "Uromodulin filament lattice in the straight arrangement from human urine",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_A": 4.8,
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "entity_names": [
+        "Uromodulin filament lattice in the straight arrangement from human urine"
+      ],
+      "uniprot_ids": [],
+      "citation_doi": "10.1016/j.str.2025.04.011",
+      "citation_pubmed": 40345203,
+      "citation_journal": "Structure",
+      "citation_year": 2025,
+      "citation_volume": null,
+      "citation_page": null,
+      "citation_title": "Structural basis of human uromodulin filament networks in uropathogen capture.",
+      "first_author": "Chang AN",
+      "is_filament": true,
+      "filament_evidence": "deposited helical parameters (delta_z / delta_phi)",
+      "helical_rise_A": 63.78,
+      "helical_twist_deg": 178.8,
+      "helical_handedness": null,
+      "helical_axial_symmetry": "C1",
+      "space_group": null,
+      "cell_a": null,
+      "cell_c": null,
+      "point_group": null,
+      "aggregation_state": "filament",
+      "related_emdb": [],
+      "related_emdb_types": [],
+      "own_emdb_map": null,
+      "related_pdb": [
+        "9NU2"
+      ],
+      "verdict": "NOT_IN_BRIEF",
+      "notes": "deposited helical parameters (delta_z / delta_phi)"
+    }
+  ],
+  "paper_entry_sets": {
+    "10.1016/S0092-8674(00)00138-0": {
+      "groups": [
+        "slex_selectin"
+      ],
+      "all_pdb_entries": [
+        "1G1Q",
+        "1G1R",
+        "1G1S",
+        "1G1T"
+      ],
+      "not_verified_here": [
+        "1G1Q",
+        "1G1R",
+        "1G1S"
+      ]
+    },
+    "10.1016/j.cell.2010.09.041": {
+      "groups": [
+        "zp_n_reference"
+      ],
+      "all_pdb_entries": [
+        "3NK3",
+        "3NK4"
+      ],
+      "not_verified_here": [
+        "3NK3"
+      ]
+    },
+    "10.1016/j.cell.2024.02.013": {
+      "groups": [
+        "egg_coat"
+      ],
+      "all_pdb_entries": [
+        "8BQU",
+        "8RKE",
+        "8RKF",
+        "8RKG",
+        "8RKH",
+        "8RKI"
+      ],
+      "not_verified_here": []
+    },
+    "10.1016/j.str.2025.04.011": {
+      "groups": [
+        "uromodulin"
+      ],
+      "all_pdb_entries": [
+        "9NU1",
+        "9NU2",
+        "9NU3"
+      ],
+      "not_verified_here": [
+        "9NU1",
+        "9NU3"
+      ]
+    },
+    "10.1038/nature07599": {
+      "groups": [
+        "zp_n_reference"
+      ],
+      "all_pdb_entries": [
+        "3D4C",
+        "3D4G",
+        "3EF7",
+        "5OSQ"
+      ],
+      "not_verified_here": [
+        "3D4G",
+        "3EF7",
+        "5OSQ"
+      ]
+    },
+    "10.1038/s41592-026-03047-4": {
+      "groups": [
+        "egg_coat_cryoem"
+      ],
+      "all_pdb_entries": [
+        "28YJ"
+      ],
+      "not_verified_here": []
+    },
+    "10.1038/s41594-022-00729-3": {
+      "groups": [
+        "uromodulin"
+      ],
+      "all_pdb_entries": [
+        "7P6R",
+        "7P6S",
+        "7P6T",
+        "7PFP",
+        "7Q3N"
+      ],
+      "not_verified_here": [
+        "7P6R",
+        "7P6S",
+        "7P6T",
+        "7Q3N"
+      ]
+    },
+    "10.1093/JMCB/MJV046": {
+      "groups": [
+        "slex_selectin"
+      ],
+      "all_pdb_entries": [
+        "4C16",
+        "4CSY"
+      ],
+      "not_verified_here": [
+        "4C16"
+      ]
+    },
+    "10.15252/embj.2020106807": {
+      "groups": [
+        "uromodulin"
+      ],
+      "all_pdb_entries": [
+        "6TQK",
+        "6TQL"
+      ],
+      "not_verified_here": []
+    },
+    "10.7554/eLife.60265": {
+      "groups": [
+        "uromodulin"
+      ],
+      "all_pdb_entries": [
+        "6ZS5",
+        "6ZYA"
+      ],
+      "not_verified_here": []
+    }
+  }
+}

@@ -1,0 +1,12 @@
+accession,uniprot_id,asserted_label,genes,recommended_name,organism,role,asserted_in_brief,exists,verdict,length,signal_start,signal_end,chain_start,chain_end,propeptide_start,propeptide_end,transmembrane_start,transmembrane_end,n_sequons_total,n_sequons_mature,n_sequons_annotated_occupied,n_sequons_occupied_high_evidence,n_o_glycosites_annotated,sequence_sha
+P60852,ZP1_HUMAN,ZP1,ZP1,Zona pellucida sperm-binding protein 1,Homo sapiens,human zona subunit (type II),True,True,CONFIRMED,638,1,25,26,553,554,638,602,622,4,2,2,0,0,0f6b8c6aeef10a2e
+Q05996,ZP2_HUMAN,ZP2,ZP2,Zona pellucida sperm-binding protein 2,Homo sapiens,human zona subunit (type II),True,True,CONFIRMED,745,1,38,39,640,641,745,717,736,6,6,2,0,1,bb796e3f8afbc2cb
+P21754,ZP3_HUMAN,ZP3,ZP3,Zona pellucida sperm-binding protein 3,Homo sapiens,human zona subunit (type I),False,True,CONFIRMED,424,1,22,23,350,351,424,388,408,4,4,3,3,3,d0c1db9b37078bb2
+Q12836,ZP4_HUMAN,ZP4,ZP4,Zona pellucida sperm-binding protein 4,Homo sapiens,human zona subunit (type II),False,True,CONFIRMED,540,1,18,19,462,463,540,506,526,6,4,4,0,1,d4f9f96bbca82d77
+Q62005,ZP1_MOUSE,ZP1,Zp1,Zona pellucida sperm-binding protein 1,Mus musculus,mouse zona subunit (type II),False,True,CONFIRMED,623,1,20,21,546,547,623,591,611,6,4,4,4,0,9ba0f100d83d3b48
+P20239,ZP2_MOUSE,ZP2,Zp2,Zona pellucida sperm-binding protein 2,Mus musculus,mouse zona subunit (type II),False,True,CONFIRMED,713,1,34,35,633,634,713,684,703,6,6,6,6,1,824e75f4d340493c
+P10761,ZP3_MOUSE,ZP3,Zp3,Zona pellucida sperm-binding protein 3,Mus musculus,mouse zona subunit (type I),False,True,CONFIRMED,424,1,22,23,351,352,424,388,408,6,6,5,5,5,f09d506fb765e74d
+Q91184,Q91184_ORYLA,ZP3/fZP3,l-sf,Zona pellucida sperm-binding protein 3,Oryzias latipes,filament template subunit (type I),False,True,EXISTS_CHECK_IDENTITY,420,1,21,22,420,,,,,2,2,0,0,0,db8bbbd6065c9715
+P79817,P79817_ORYLA,ChgH/fZP1,,Zona pellucida sperm-binding protein 4,Oryzias latipes,filament template subunit (type II),False,True,EXISTS_CHECK_IDENTITY,591,1,26,27,591,,,,,0,0,0,0,0,06c4dfd70254ce65
+A0A8V0ZX78,ZPD_CHICK,ZPD,ZPD,Zona pellucida glycoprotein D,Gallus gallus,cryo-EM filament template (homopolymer),False,True,CONFIRMED,419,1,22,23,419,,,390,412,4,4,4,0,0,561b2d903eddf1b7
+P07911,UROM_HUMAN,UMOD,UMOD,Uromodulin,Homo sapiens,ZP-module filament comparator,False,True,CONFIRMED,640,1,24,25,614,615,640,,,8,8,8,8,0,bee97673b68df73f

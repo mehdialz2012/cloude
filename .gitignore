@@ -18,3 +18,8 @@ data/intermediate/
 # OS / editor
 .DS_Store
 *.swp
+
+# zona_slex: cached database responses and downloaded structures (re-fetchable)
+zona_slex/data/external/
+zona_slex/.venv/
+.venv/

@@ -1,0 +1,27 @@
+accession,protein,organism,pdb_id,title,method,resolution_A,year,first_author,doi
+Q05996,ZP2,Homo sapiens,8RKE,Crystal structure of the complete N-terminal region of human ZP2 (hZP2-N1N2N3),X-RAY DIFFRACTION,2.7,2024,"Nishio, S.",10.1016/j.cell.2024.02.013
+Q05996,ZP2,Homo sapiens,8RKF,Crystal structure of the ZP-N1 and ZP-N2 domains of human ZP2 (hZP2-N1N2),X-RAY DIFFRACTION,3.2,2024,"Nishio, S.",10.1016/j.cell.2024.02.013
+P20239,ZP2,Mus musculus,5BUP,Crystal structure of the ZP-C domain of mouse ZP2,X-RAY DIFFRACTION,2.251,2016,"Bokhove, M.",10.1073/pnas.1519803113
+P20239,ZP2,Mus musculus,5II6,Crystal structure of the ZP-N1 domain of mouse sperm receptor ZP2 at 0.95 A resolution,X-RAY DIFFRACTION,0.95,2017,"Raj, I.",10.1016/j.cell.2017.05.033
+P20239,ZP2,Mus musculus,8RKH,Crystal structure of the ZP-N2 and ZP-N3 domains of mouse ZP2 (mZP2-N2N3),X-RAY DIFFRACTION,1.9,2024,"Nishio, S.",10.1016/j.cell.2024.02.013
+P20239,ZP2,Mus musculus,9H4R,Structure of fertilization-blocking monoclonal antibody IE-3 VHVL bound to the ZP-N1 domain of mouse ZP2 (crystal form I),X-RAY DIFFRACTION,1.53,2025,"Dioguardi, E.",10.1073/pnas.2426057122
+P20239,ZP2,Mus musculus,9H4S,Structure of fertilization-blocking monoclonal antibody IE-3 VHVL bound to the ZP-N1 domain of mouse ZP2 (crystal form II),X-RAY DIFFRACTION,2.02,2025,"Dioguardi, E.",10.1073/pnas.2426057122
+P10761,ZP3,Mus musculus,3D4C,ZP-N domain of mammalian sperm receptor ZP3 (crystal form I),X-RAY DIFFRACTION,2.9,2008,"Monne, M.",10.1038/nature07599
+P10761,ZP3,Mus musculus,3D4G,ZP-N domain of mammalian sperm receptor ZP3 (crystal form II),X-RAY DIFFRACTION,2.3,2008,"Monne, M.",10.1038/nature07599
+P10761,ZP3,Mus musculus,3EF7,ZP-N domain of mammalian sperm receptor ZP3 (crystal form III),X-RAY DIFFRACTION,3.1,2008,"Monne, M.",10.1038/nature07599
+P10761,ZP3,Mus musculus,5OSQ,"ZP-N domain of mammalian sperm receptor ZP3 (crystal form II, processed in P21221)",X-RAY DIFFRACTION,2.05,2008,"Monne, M.",10.1038/NATURE07599
+Q91184,ZP3/fZP3,Oryzias latipes,8BQU,Molecular basis of ZP3/ZP1 heteropolymerization: crystal structure of a native vertebrate egg coat filament,X-RAY DIFFRACTION,2.7,2024,"Nishio, S.",10.1016/j.cell.2024.02.013
+Q91184,ZP3/fZP3,Oryzias latipes,8RKI,Molecular basis of ZP3/ZP1 heteropolymerization: crystal structure of a native vertebrate egg coat filament fragment,X-RAY DIFFRACTION,4.2,2024,"Nishio, S.",10.1016/j.cell.2024.02.013
+P79817,ChgH/fZP1,Oryzias latipes,8BQU,Molecular basis of ZP3/ZP1 heteropolymerization: crystal structure of a native vertebrate egg coat filament,X-RAY DIFFRACTION,2.7,2024,"Nishio, S.",10.1016/j.cell.2024.02.013
+P79817,ChgH/fZP1,Oryzias latipes,8RKI,Molecular basis of ZP3/ZP1 heteropolymerization: crystal structure of a native vertebrate egg coat filament fragment,X-RAY DIFFRACTION,4.2,2024,"Nishio, S.",10.1016/j.cell.2024.02.013
+A0A8V0ZX78,ZPD,Gallus gallus,28YJ,Molecular basis of ZPD homopolymerization: cryo-EM structure of a native vertebrate egg coat filament,ELECTRON MICROSCOPY,4.6,2026,"Fadini, A.",10.1038/s41592-026-03047-4
+P07911,UMOD,Homo sapiens,4WRN,Crystal structure of the polymerization region of human uromodulin/Tamm-Horsfall protein,X-RAY DIFFRACTION,3.2,2016,"Bokhove, M.",10.1073/pnas.1519803113
+P07911,UMOD,Homo sapiens,6TQK,Cryo-EM of native human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament.,ELECTRON MICROSCOPY,3.35,2020,"Stsiapanava, A.",10.15252/embj.2020106807
+P07911,UMOD,Homo sapiens,6TQL,Cryo-EM of elastase-treated human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament,ELECTRON MICROSCOPY,3.96,2020,"Stsiapanava, A.",10.15252/embj.2020106807
+P07911,UMOD,Homo sapiens,6ZS5,3.5 A cryo-EM structure of human uromodulin filament core,ELECTRON MICROSCOPY,3.5,2020,"Stanisich, J.J.",10.7554/eLife.60265
+P07911,UMOD,Homo sapiens,6ZYA,Extended human uromodulin filament core at 3.5 A resolution,ELECTRON MICROSCOPY,3.5,2020,"Stanisich, J.J.",10.7554/eLife.60265
+P07911,UMOD,Homo sapiens,7PFP,Full-length cryo-EM structure of the native human uromodulin (UMOD)/Tamm-Horsfall protein (THP) filament,ELECTRON MICROSCOPY,6.1,2022,"Stsiapanava, A.",10.1038/s41594-022-00729-3
+P07911,UMOD,Homo sapiens,7Q3N,Cryo-EM of the complex between human uromodulin (UMOD)/Tamm-Horsfall protein (THP) and the FimH lectin domain from uropathogenic E. coli,ELECTRON MICROSCOPY,7.4,2022,"Stsiapanava, A.",10.1038/s41594-022-00729-3
+P07911,UMOD,Homo sapiens,9NU1,Uromodulin filament lattice interface from human urine,ELECTRON MICROSCOPY,3.6,2025,"Chang, A.N.",10.1016/j.str.2025.04.011
+P07911,UMOD,Homo sapiens,9NU2,Uromodulin filament lattice in the straight arrangement from human urine,ELECTRON MICROSCOPY,4.8,2025,"Chang, A.N.",10.1016/j.str.2025.04.011
+P07911,UMOD,Homo sapiens,9NU3,Uromodulin filament lattice in the kinked arrangement from human urine,ELECTRON MICROSCOPY,5.0,2025,"Chang, A.N.",10.1016/j.str.2025.04.011

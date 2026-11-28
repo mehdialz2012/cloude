@@ -1,0 +1,12 @@
+accession,protein,organism,position,description,evidence_tier,evidence_label,evidence_codes,evidence_sources,can_carry_terminal_slex
+Q05996,ZP2,Homo sapiens,462,O-linked (GalNAc...) threonine,low,by_similarity,ECO:0000250,,UNKNOWN_core_type_not_in_uniprot
+P21754,ZP3,Homo sapiens,156,O-linked (GalNAc...) threonine,low,by_similarity,ECO:0000250,,UNKNOWN_core_type_not_in_uniprot
+P21754,ZP3,Homo sapiens,162,O-linked (GalNAc...) threonine,low,by_similarity,ECO:0000250,,UNKNOWN_core_type_not_in_uniprot
+P21754,ZP3,Homo sapiens,163,O-linked (GalNAc...) threonine,low,by_similarity,ECO:0000250,,UNKNOWN_core_type_not_in_uniprot
+Q12836,ZP4,Homo sapiens,302,O-linked (GalNAc...) threonine,low,by_similarity,ECO:0000250,,UNKNOWN_core_type_not_in_uniprot
+P20239,ZP2,Mus musculus,455,O-linked (GalNAc...) threonine,medium,curator_inference,ECO:0000305,,UNKNOWN_core_type_not_in_uniprot
+P10761,ZP3,Mus musculus,32,O-linked (GalNAc...) threonine,medium,curator_inference,ECO:0000305,,UNKNOWN_core_type_not_in_uniprot
+P10761,ZP3,Mus musculus,34,O-linked (GalNAc...) threonine,medium,curator_inference,ECO:0000305,,UNKNOWN_core_type_not_in_uniprot
+P10761,ZP3,Mus musculus,39,O-linked (GalNAc...) serine,medium,curator_inference,ECO:0000305,,UNKNOWN_core_type_not_in_uniprot
+P10761,ZP3,Mus musculus,155,O-linked (GalNAc...) threonine,medium,curator_inference,ECO:0000305,,UNKNOWN_core_type_not_in_uniprot
+P10761,ZP3,Mus musculus,162,O-linked (GalNAc...) threonine,medium,curator_inference,ECO:0000305,,UNKNOWN_core_type_not_in_uniprot

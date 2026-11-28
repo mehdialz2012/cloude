@@ -1,3 +1,14 @@
+# Research repository — Mehdi Alizadeh
+
+Two independent computational design campaigns live here.
+
+| Directory | Project |
+|---|---|
+| (repo root: `docs/`, `notebooks/`) | **Conditionally-activated lytic peptide actuator** — prostate cancer (PSMA × pHe). See below. |
+| [`zona_slex/`](zona_slex/) | **Structure-derived SLeX presentation geometry for a sperm-selection surface.** Computes, from structure, the density at which the zona pellucida presents sialyl-Lewis-x, and converts it into a fabricable target density window. Stage 1 complete — see [`zona_slex/docs/01_stage1_verification.md`](zona_slex/docs/01_stage1_verification.md). |
+
+---
+
 # Conditionally-activated lytic peptide actuator — prostate cancer (PSMA × pHe)
 
 Computational design campaign for a lytic peptide actuator that is catalytically silent in
