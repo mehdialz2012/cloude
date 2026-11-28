@@ -28,15 +28,16 @@ tumour-cell specificity from single-cell data, and protein-level immunohistochem
 24Q4 was used for exploratory hypothesis generation and TCGA-PRAD (497 tumours) to compare primary
 with metastatic disease.
 
-**Results.** Of 6,438 genes associated with FOLH1 in crude analysis, 2,140 were explained by
-tumour composition or biopsy site and a further 3,232 by neuroendocrine differentiation; 1,557
-(24%) remained. Epithelial–mesenchymal transition, inflammatory response and hypoxia — all
+**Results.** Of 6,438 genes associated with FOLH1 in crude analysis, 2,192 were explained by
+tumour composition or biopsy site and a further 2,893 by neuroendocrine differentiation, leaving
+1,353 (21%); with 152 associations that emerged only after adjustment, the fully adjusted model
+contained 1,557 genes. Epithelial–mesenchymal transition, inflammatory response and hypoxia — all
 prominent before adjustment — reversed sign after it (EMT normalised enrichment score +1.72 →
 −1.23), and are properties of the biopsy rather than of the tumour cells. The adjusted programme
 is narrow: proliferation up (E2F +2.95, G2M +2.59) and androgen response (−2.34), protein
 secretion (−1.80) and oxidative phosphorylation (−1.65) down. In independent validation, 251 of
-715 testable genes reproduced in GSE126078, 202 at patient level and 191 in all three cohorts;
-programme-level agreement was ρ=0.61. PSMA-low disease was overwhelmingly AR-low or AR-negative:
+715 testable genes reproduced in GSE126078, 161 of these also at patient level and 114 also in
+Beltran adenocarcinoma; programme-level agreement between discovery and validation was ρ=0.61. PSMA-low disease was overwhelmingly AR-low or AR-negative:
 only 6 of 60 AR-positive, non-neuroendocrine metastases fell in the cohort's bottom FOLH1
 quartile. On the surfaceome, 55 genes were enriched, 186 lost and 1,184 unchanged; 782 of the
 unchanged and 146 of the lost genes remained expressed in at least half of PSMA-low tumours.
@@ -165,7 +166,7 @@ Four criteria were specified before scoring:
 
 1. **Abundance** — expressed at log2(FPKM+1) ≥ 2 in at least 50% of PSMA-low tumours.
 2. **Selectivity** — tumour-to-normal contrast, defined as median tumour expression minus log2 of
-   the highest nTPM across 28 vital organs, within 2 log2 units of PSMA's own contrast in
+   the highest nTPM across a panel of vital organs (HPA consensus), within 2 log2 units of PSMA's own contrast in
    PSMA-high tumours (+1.21). Platform offsets between FPKM and nTPM cancel in this relative
    comparison; absolute contrast values are not interpretable across platforms and are not used.
 3. **Tumour-cell specificity** — less than 25% of a gene's single-cell consensus expression in
@@ -214,10 +215,11 @@ hepatocyte score ρ=−0.13 and stromal content ρ=−0.11, with FOLH1 differing
 sites (Kruskal–Wallis p=1.2×10⁻⁷) (Figure 1a,b).
 
 Adjusting for these in turn removes most of the apparent programme (Figure 1c). Of 6,438 genes
-associated with FOLH1 in crude analysis, 2,140 do not survive adjustment for tumour composition
-and biopsy site, and a further 3,232 do not survive adjustment for neuroendocrine differentiation;
-1,557 genes (24%) remain. Median absolute effect sizes shrink by 23.5% and then by a further 35.4%
-across the two adjustments.
+associated with FOLH1 in crude analysis, 2,192 do not survive adjustment for tumour composition
+and biopsy site, and a further 2,893 do not survive adjustment for neuroendocrine differentiation,
+leaving 1,353 (21% of the crude associations); a further 152 associations emerge only after
+adjustment, so the fully adjusted model contains 1,557 genes in all. Median absolute effect sizes
+shrink by 23.5% and then by a further 35.4% across the two adjustments.
 
 The programme-level consequences are specific (Figure 1d). Proliferation (E2F targets NES +2.95,
 G2M checkpoint +2.59) and loss of androgen response (−2.34), protein secretion (−1.80) and
@@ -246,15 +248,19 @@ claim a distinct AR-intact PSMA-low biology; at this sample size the data do not
 
 Applying the identical nested models in GSE126078 reproduces the attrition (3,749 genes crude, 821
 after composition and site, 144 after neuroendocrine adjustment; 36 at patient level). Of 715
-SU2C-robust genes measured in all three cohorts, 251 (35%) reproduce in GSE126078, 202 at patient
-level and 191 in all three (Figure 2b,c). Effect sizes correlate at ρ=0.48 between SU2C and
-GSE126078 (0.40 patient-level) and ρ=0.36 with Beltran.
+SU2C-robust genes measured in all three cohorts, 251 (35%) reproduce in GSE126078, 161 of these
+also at patient level, and 114 also in Beltran adenocarcinoma; 165 reproduce in both validation
+cohorts at sample level (Figure 2b,c). Effect sizes correlate at ρ=0.48 between SU2C and GSE126078
+(0.40 at patient level) and ρ=0.35 with Beltran adenocarcinoma.
 
 Programme-level agreement is better than gene-level agreement (NES ρ=0.61 between SU2C and
-GSE126078): proliferation up and androgen response down in both (Figure 2d). In Beltran, FOLH1 is
-undetectable in NEPC (median 0.00 versus 4.89 in CRPC-adenocarcinoma, p=1.3×10⁻³), with 11 of 15
-NEPC and 8 of 34 adenocarcinomas in the cohort's bottom quartile; the composition-adjusted
-effect sizes agree with discovery at ρ=0.44, and the within-adenocarcinoma analysis at ρ=0.36.
+GSE126078; Figure 2d). Loss of androgen response is the one programme common to all four cohorts,
+including treatment-naive primary disease; the proliferation signal is present in SU2C, GSE126078
+and TCGA but not within Beltran adenocarcinoma, where the small sample and residual lineage
+structure dominate. In Beltran, FOLH1 is undetectable in NEPC (median 0.00 versus 4.89 in
+CRPC-adenocarcinoma, p=1.3×10⁻³), with 11 of 15 NEPC and 8 of 34 adenocarcinomas in the cohort's
+bottom quartile; the composition-adjusted effect sizes agree with discovery at ρ=0.44, and the
+within-adenocarcinoma analysis at ρ=0.35.
 
 ### Most surface antigens are retained, and only one is a credible alternative target
 
@@ -317,10 +323,10 @@ PPAT, GART, PFAS, CTPS1) — the expected correlates of a proliferative, p53-var
 than a selective vulnerability.
 
 Two further observations argue against a therapeutic reading. Lineage alone explains 38.4% of the
-programme score across DepMap, and prostate is the lowest-scoring of 23 lineages. Tested directly
-against FOLH1 mRNA — the construct the claim concerns — the correlations are null or of the wrong
-sign (TXNRD1 ρ=−0.09; FOLH1-high lines are marginally the more dependent). We report no
-therapeutic dependency for the PSMA-low state.
+programme score across DepMap, and prostate is among the three lowest-scoring of the 26 lineages
+with at least ten screened models. Tested directly against FOLH1 mRNA — the construct the claim
+concerns — the correlations are null or of the wrong sign (TXNRD1 ρ=−0.09; FOLH1-high lines are
+marginally the more dependent). We report no therapeutic dependency for the PSMA-low state.
 
 ### Exploratory: the programme is not specific to advanced disease
 
@@ -495,8 +501,9 @@ sign.
 **Figure 2. Independent validation in metastatic cohorts.**
 (a) FOLH1 by published molecular phenotype in GSE126078; the dashed line is the cohort's first
 quartile. (b) Effect sizes in SU2C against patient-level effect sizes in GSE126078; reproduced
-genes highlighted. (c) Attrition from 6,438 crude associations to the 191 genes reproducing in all
-three cohorts. (d) Hallmark enrichment across the four cohorts.
+genes highlighted. (c) Attrition from 715 adjusted, cross-cohort-testable associations to the 114
+genes reproducing in GSE126078 at both sample and patient level and in Beltran adenocarcinoma.
+(d) Hallmark enrichment across the four cohorts.
 
 ![Figure 3](../figures/fig3_target_prioritisation.png)
 

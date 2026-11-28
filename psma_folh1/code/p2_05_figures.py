@@ -68,7 +68,7 @@ a.text(0, -.23, f"SD 2.71 · Q1–Q3 span {2**(f.quantile(.75)-f.quantile(.25)):
        transform=a.transAxes, ha="left", va="top", fontsize=8.3, color=MUTED)
 
 a = ax[0, 1]
-items = [("biopsy site (liver etc.)", abs(r1["rho_folh1_hepatocyte"])),
+items = [("hepatocyte content", abs(r1["rho_folh1_hepatocyte"])),
          ("osteoblast content", abs(r1["rho_folh1_osteoblast"])),
          ("immune content", abs(r1["rho_folh1_immune"])),
          ("stromal content", abs(r1["rho_folh1_stromal"])),
@@ -88,22 +88,26 @@ a.set_title("b   What FOLH1 tracks in a bulk biopsy", loc="left",
             fontsize=11, color=INK, fontweight="bold")
 
 a = ax[1, 0]
-steps = ["raw\nassociation", "+ composition\n+ biopsy site", "+ neuroendocrine\ndifferentiation"]
-vals = [r1["n_sig_M1"], r1["n_sig_M2"], r1["n_sig_M3"]]
-bars = a.bar(range(3), vals, color=[MUTED, MUTED, BLUE], width=.6,
-             edgecolor=SURFACE, linewidth=1.6)
+s1, s2, s3 = disc["fdr_M1"] < .05, disc["fdr_M2"] < .05, disc["fdr_M3"] < .05
+n_crude = int(s1.sum()); n_c = int((s1 & s2).sum()); n_cn = int((s1 & s2 & s3).sum())
+n_emerg = int((s3 & ~s1).sum())
+steps = ["crude\nassociation", "survive composition\n+ biopsy site", "survive neuroendocrine\nadjustment too"]
+vals = [n_crude, n_c, n_cn]
+a.bar(range(3), vals, color=[MUTED, MUTED, BLUE], width=.6, edgecolor=SURFACE, linewidth=1.6)
 for i, v in enumerate(vals):
     a.text(i, v + 90, f"{v:,}", ha="center", fontsize=10, color=INK, fontweight="bold")
 for i in range(2):
-    lost = vals[i] - vals[i + 1]
-    a.annotate(f"−{lost:,}", xy=(i + .5, (vals[i] + vals[i + 1]) / 2),
+    a.annotate(f"−{vals[i]-vals[i+1]:,}", xy=(i + .5, (vals[i] + vals[i + 1]) / 2),
                ha="center", fontsize=9, color=RED)
 a.set_xticks(range(3))
 a.set_xticklabels(steps, fontsize=8.8, color=INK)
 a.set_ylabel("genes associated with FOLH1 (FDR<0.05)", fontsize=9.5, color=INK2)
 a.set_ylim(0, 7400)
-a.set_title("c   Three quarters of the association is confounding", loc="left",
+a.set_title(f"c   {100*(1-n_cn/n_crude):.0f}% of the crude association is confounding", loc="left",
             fontsize=11, color=INK, fontweight="bold")
+a.text(.98, .62, f"a further {n_emerg} associations appear only\nafter adjustment, giving "
+                 f"{int(s3.sum()):,} in the\nfully adjusted model",
+       transform=a.transAxes, ha="right", fontsize=8.3, color=MUTED)
 
 a = ax[1, 1]
 sel = ["E2F_TARGETS", "G2M_CHECKPOINT", "ANDROGEN_RESPONSE", "OXIDATIVE_PHOSPHORYLATION",
@@ -175,32 +179,35 @@ a.set_title(f"b   Independent validation: ρ = {rho:.2f}", loc="left",
 a.legend(fontsize=8.4, frameon=False, labelcolor=INK2, loc="upper left")
 
 a = ax[1, 0]
-labels = ["raw\n(SU2C)", "adjusted\n(SU2C)", "reproduced in\nGSE126078",
-          "also at\npatient level", "also in\nBeltran"]
-vals = [r1["n_sig_M1"], r2["n_su2c_robust"], r2["n_rep_gse"], r2["n_rep_patient"],
-        r2["n_rep_all3"]]
-a.bar(range(5), vals, color=[MUTED, MUTED, BLUE, BLUE, AQUA], width=.62,
-      edgecolor=SURFACE, linewidth=1.6)
+sig_ = cross["su2c_fdr_M3"] < .05
+rg = cross["reproducible"]
+rp = (np.sign(cross["su2c_M3"]) == np.sign(cross["gse_patient_M3"])) & (cross["gse_patient_p_M3"] < .05)
+rb = (np.sign(cross["su2c_M3"]) == np.sign(cross["beltran_adeno_beta"])) & (cross["beltran_adeno_p"] < .05)
+labels = ["adjusted, SU2C\n(measurable in\nall three cohorts)", "reproduced in\nGSE126078",
+          "...and at\npatient level", "...and in Beltran\nadenocarcinoma"]
+vals = [int(sig_.sum()), int((sig_ & rg).sum()), int((sig_ & rg & rp).sum()),
+        int((sig_ & rg & rp & rb).sum())]
+a.bar(range(4), vals, color=[MUTED, BLUE, BLUE, AQUA], width=.62, edgecolor=SURFACE, linewidth=1.6)
 for i, v in enumerate(vals):
-    a.text(i, v + 90, f"{v:,}", ha="center", fontsize=9.5, color=INK, fontweight="bold")
-a.set_xticks(range(5))
+    a.text(i, v + 12, f"{v:,}", ha="center", fontsize=9.5, color=INK, fontweight="bold")
+a.set_xticks(range(4))
 a.set_xticklabels(labels, fontsize=8.2, color=INK)
 a.set_ylabel("genes", fontsize=9.5, color=INK2)
-a.set_ylim(0, 7400)
-a.set_title("c   From 6,438 associations to a 251-gene validated programme", loc="left",
+a.set_ylim(0, 820)
+a.set_title(f"c   {vals[1]} genes reproduce; {vals[3]} pass every test", loc="left",
             fontsize=11, color=INK, fontweight="bold")
-a.text(.98, .55, "(the adjusted count is restricted to\ngenes measured in all three cohorts)",
+a.text(.98, .78, f"each bar is a subset of the one before;\n{int((sig_ & rg & rb).sum())} reproduce in both validation\ncohorts at sample level",
        transform=a.transAxes, ha="right", fontsize=8.2, color=MUTED)
 
 a = ax[1, 1]
 keep = ["E2F_TARGETS", "G2M_CHECKPOINT", "ANDROGEN_RESPONSE", "OXIDATIVE_PHOSPHORYLATION",
         "PROTEIN_SECRETION", "EPITHELIAL_MESENCHYMAL_TRANSITION"]
 keep = [k for k in keep if k in N.index]
-cohorts = ["SU2C", "GSE126078", "Beltran", "TCGA_primary"]
+cohorts = ["SU2C", "GSE126078", "Beltran_adeno", "TCGA_primary"]
 M = N.loc[keep, cohorts]
 im = a.imshow(M.values, cmap="RdBu_r", vmin=-3.2, vmax=3.2, aspect="auto")
 a.set_xticks(range(len(cohorts)))
-a.set_xticklabels(["SU2C\n(discovery)", "GSE126078\n(validation)", "Beltran\n(NE focus)",
+a.set_xticklabels(["SU2C\n(discovery)", "GSE126078\n(validation)", "Beltran\n(adenocarcinoma)",
                    "TCGA\n(primary)"], fontsize=8.2, color=INK)
 a.set_yticks(range(len(keep)))
 a.set_yticklabels([k.replace("_", " ").title() for k in keep], fontsize=8.4, color=INK)
@@ -210,7 +217,7 @@ for i in range(len(keep)):
         a.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=8.2,
                color="white" if abs(v) > 1.9 else INK)
 plt.colorbar(im, ax=a, label="NES", shrink=.8)
-a.set_title("d   Only proliferation and AR loss travel across cohorts", loc="left",
+a.set_title("d   AR-axis loss in all four cohorts; proliferation in three", loc="left",
             fontsize=11, color=INK, fontweight="bold")
 fig.suptitle("Figure 2 · Independent validation in metastatic cohorts",
              x=.012, y=1.0, ha="left", fontsize=13, color=INK, fontweight="bold")
@@ -232,13 +239,18 @@ a.bar(x, [ret.get(s, 0) for s in order_s], width=.6, color=BLUE,
       edgecolor=SURFACE, linewidth=1.6, label="expressed in ≥50% of PSMA-low tumours")
 for i, s in enumerate(order_s):
     a.text(i, counts.get(s, 0) + 22, f"{counts.get(s,0)}", ha="center", fontsize=9, color=INK)
-    a.text(i, max(ret.get(s, 0) / 2, 18), f"{int(ret.get(s,0))}", ha="center", fontsize=8.6,
-           color="white" if ret.get(s, 0) > 60 else INK, fontweight="bold")
+    if ret.get(s, 0) > 60:
+        a.text(i, ret.get(s, 0) / 2, f"{int(ret.get(s,0))}", ha="center", fontsize=8.6,
+               color="white", fontweight="bold")
+    else:
+        a.text(i, counts.get(s, 0) + 95, f"{int(ret.get(s,0))} expressed", ha="center",
+               fontsize=8.2, color=BLUE)
 a.set_xticks(x)
 a.set_xticklabels(["enriched\nin PSMA-low", "unchanged", "lost\nin PSMA-low"],
                   fontsize=8.8, color=INK)
 a.set_ylabel("cell-surface genes", fontsize=9.5, color=INK2)
-a.legend(fontsize=8.2, frameon=False, labelcolor=INK2)
+a.legend(fontsize=8.2, frameon=False, labelcolor=INK2, loc="upper right")
+a.set_ylim(0, 1700)
 a.set_title("a   Most surface antigens are retained, not lost", loc="left",
             fontsize=11, color=INK, fontweight="bold")
 
@@ -251,13 +263,15 @@ a.scatter(P["contrast_vs_PSMA_benchmark"], P["su2c_low_median"], s=52, c=cols,
           edgecolor=SURFACE, linewidth=1.2, zorder=3)
 a.axvline(-2, color=INK2, lw=1, ls=(0, (4, 3)))
 a.axhline(2, color=INK2, lw=1, ls=(0, (4, 3)))
-a.text(-2.15, 1.15, "selectivity threshold\n(within 4-fold of PSMA)", fontsize=7.6,
-       color=INK2, ha="right")
+a.text(-2.12, 6.1, "selectivity threshold", fontsize=7.4,
+       color=INK2, rotation=90, va="center", ha="center")
 for g in ["CD276", "ABCB6", "STEAP1", "STEAP2", "TACSTD2", "SLC7A5", "SLC16A3", "PLAUR",
           "GPC2", "FOLH1", "MUC1", "EPCAM"]:
     if g in P.index:
+        off = (-8, -12) if g == "FOLH1" else (5, 4)
         a.annotate(g, (P.loc[g, "contrast_vs_PSMA_benchmark"], P.loc[g, "su2c_low_median"]),
-                   xytext=(5, 4), textcoords="offset points", fontsize=8.2, color=INK)
+                   xytext=off, textcoords="offset points", fontsize=8.2, color=INK,
+                   ha="right" if g == "FOLH1" else "left")
 a.set_xlabel("tumour-to-normal contrast, relative to PSMA's own (log2)", fontsize=9.3, color=INK2)
 a.set_ylabel("abundance in PSMA-low tumours\nmedian log2(FPKM+1)", fontsize=9.3, color=INK2)
 a.set_title("b   Abundance and selectivity, side by side", loc="left",
@@ -266,7 +280,8 @@ a.legend(handles=[Patch(color=AQUA, label="A · meets all criteria"),
                   Patch(color=MUTED, label="C · retained, poor contrast"),
                   Patch(color=ORANGE, label="D · enriched, unsuitable"),
                   Patch(color=GRID, label="E · not supported")],
-         fontsize=7.8, frameon=False, labelcolor=INK2, loc="lower left")
+         fontsize=7.8, frameon=False, labelcolor=INK2, loc="upper center",
+         bbox_to_anchor=(0.5, -0.17), ncol=4)
 
 a = style(fig.add_subplot(gs[1, :]))
 panel = ["CD276", "STEAP1", "STEAP2", "TACSTD2", "SLC44A4", "CD46", "EPCAM", "ERBB2",

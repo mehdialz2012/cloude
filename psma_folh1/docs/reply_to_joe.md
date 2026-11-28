@@ -88,9 +88,10 @@ exist.)
 **(c) Tumour composition was doing a great deal of the work.** We rebuilt the analysis with FOLH1
 as a continuous variable and explicit adjustment for biopsy site, immune/stromal/hepatocyte/
 osteoblast content (PanglaoDB compartments) and neuroendocrine score. Of 6,438 genes associated
-with FOLH1 in crude analysis, **2,140 are explained by composition or site and 3,232 more by
-neuroendocrine differentiation; 1,557 remain.** Of those, 251 reproduce in GSE126078 at sample
-level and 191 in all three cohorts.
+with FOLH1 in crude analysis, **2,192 are explained by composition or site and 2,893 more by
+neuroendocrine differentiation, leaving 1,353; with 152 that appear only after adjustment, the
+fully adjusted model holds 1,557.** Of those, 251 reproduce in GSE126078 at sample level, 161
+also at patient level, and 114 also in Beltran adenocarcinoma.
 
 The programme-level consequence is specific and, we think, genuinely interesting:
 epithelial-mesenchymal transition **reverses sign** on adjustment (NES +1.7 → −1.2), as do
@@ -193,7 +194,7 @@ Following your five-step outline:
 1. **Discovery (SU2C, n=266)** — FOLH1 continuous, adjusted for site, composition and NE. Three
    quarters of the crude programme is confounding; what remains is proliferative and AR-axis-low.
 2. **Validation (GSE126078 patient-level; Beltran for the NE question)** — 251 genes reproduce,
-   191 in all three cohorts; programme-level agreement ρ=0.61. PSMA-low is, in the main, AR-low
+   114 across all three cohorts; programme-level agreement ρ=0.61. PSMA-low is, in the main, AR-low
    disease.
 3. **Surfaceome prioritisation** — the centrepiece, as you suggested. Retained-versus-lost rather
    than enriched; four pre-specified suitability criteria; established and nominated targets scored

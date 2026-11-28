@@ -1,0 +1,9 @@
+{
+ "n_robust": 715,
+ "n_rep_gse": 251,
+ "n_rep_gse_patient": 161,
+ "n_rep_gse_beltran": 165,
+ "n_rep_all": 114,
+ "rho_effect_beltran_adeno": 0.3543250801151357,
+ "nes_rho_beltran_adeno": 0.20854741896758705
+}
