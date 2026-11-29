@@ -33,6 +33,9 @@ space. Public data only; no proprietary datasets.
 | 6 | Multivalent adhesion + discrimination map | ✅ |
 | 7 | Fabrication deliverable + predicted curve | ✅ [`docs/03_final_report.md`](docs/03_final_report.md) |
 
+61 provenance-tracked parameters, 41 regression tests, 4 parameters still blocking
+(one of which is the streptavidin plate capacity, which is yours to supply).
+
 ### The answer
 
 | Deliverable | Value |

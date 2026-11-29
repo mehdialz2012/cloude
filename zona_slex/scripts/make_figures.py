@@ -117,9 +117,11 @@ def fig1(s7: dict) -> Path:
     tau = s7["target_window"]["recommended_shear_dyn_cm2"]
     p = AdhesionParams(contact_area_um2=1.25, n_sperm=1500, catch_bond=False, seed=7)
     grid = np.logspace(np.log10(60), np.log10(ceiling * 0.99), 26)
-    r_hi = np.array([simulate_retention(d, s7["ridge_slip"] and 3197.0, tau, p)["retention"]
+    r_high_density = 3197.0          # Stage 5: Kerr 2002 ZP3 acrosomal-cap density
+    r_low_density = r_high_density / 3.0
+    r_hi = np.array([simulate_retention(d, r_high_density, tau, p)["retention"]
                      for d in grid])
-    r_lo = np.array([simulate_retention(d, 3197.0 / 3.0, tau, p)["retention"]
+    r_lo = np.array([simulate_retention(d, r_low_density, tau, p)["retention"]
                      for d in grid])
     ax2.axvspan(win["low"], win["high"], color=BLUE, alpha=0.07, lw=0)
     ax2.axvline(ceiling, color=TEXT2, lw=1.2, ls=(0, (4, 3)))

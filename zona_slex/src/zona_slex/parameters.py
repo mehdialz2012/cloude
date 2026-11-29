@@ -922,13 +922,24 @@ UNVERIFIED = [
                 "finding the review the brief means, or by digitising the Fig. 1 peak "
                 "intensities -- which would make it a derived value with stated error."),
     Param(param_id="sperm.contact_patch_area", stage="5",
-          name="Human sperm apical/acrosomal contact area",
-          value=None, unit="um2", confidence="NOT_FOUND",
-          source="Not yet sourced -- requires human sperm head morphometry",
-          blocks="Stage 5 entirely, and therefore epitopes-per-contact-event",
-          notes="Needs a morphometry source (e.g. WHO reference values or a published "
-                "ultrastructural study) plus an explicit contact-mechanics assumption "
-                "about how much of a curved head touches a rigid plate."),
+          name="Human sperm apical/acrosomal contact area against a rigid plate",
+          value=1.25, unit="um2", confidence="derived",
+          value_low=0.194, value_high=8.269,
+          source="Derived from WHO sperm head morphometry by a spherical-cap contact model",
+          derivation="The head is a flattened ellipsoid; the face's radius of curvature is "
+                     "R = ab/c (~8 um for the reference head). Contact against a plane at "
+                     "approach delta is a cap of area 2*pi*R*delta, capped at the acrosomal "
+                     "projected area. Reference value is the 25 nm approach; the range "
+                     "spans 324 morphometry x approach combinations.",
+          verification="scripts/stage5_contact_patch.py",
+          notes="Resolved from NOT_FOUND once WHO morphometry was traced. The contact patch "
+                "is about 5x SMALLER than the plan-view area, because the face is gently "
+                "convex and the plate is rigid -- using projected area would overstate "
+                "epitopes-per-contact by that factor. The approach distance is the same "
+                "contact depth that defines the Stage 2 accessible layer, so the two "
+                "stages stay consistent. Not a mechanical contact model: the zona's kPa "
+                "modulus and the head's own compliance would both enlarge real contact, so "
+                "these are LOWER bounds for a rigid plate."),
     Param(param_id="fab.streptavidin_site_density", stage="7",
           name="Streptavidin site density / biotin binding capacity of the plate",
           value=None, unit="pmol/cm2", confidence="USER_REQUIRED",

@@ -2,7 +2,8 @@
 
 **All seven stages complete.** This report is the deliverable; every number in it is
 reproducible from the scripts listed in §10 and carries a provenance row in
-`params/parameters.csv` (61 parameters).
+`params/parameters.csv` (61 parameters: 24 `primary_verbatim`, 14 `derived`, 11 `primary_cited`, 7 `deposited`;
+**4 still blocking**).
 
 > **This pipeline does not predict clinical performance.** It narrows an experimental
 > search space: which ligand surface densities are worth fabricating and testing, at what
@@ -171,9 +172,13 @@ Mandatory for every headline number, and the results are uncomfortable in a usef
 **Stage 7 optimum** — 80 draws over six unmeasured parameters spanning up to two orders of
 magnitude each (`kd_M`, `k_off0_s`, `conformality`, `k_force`, `x_beta`, `cv_receptor`):
 
-- the **optimum stays at density #5 in 84% of draws**
+- the **optimum stays at density #5 in 84% of draws** (79 of 80 draws separate at all)
 - the optimal **shear** varies from 0.6 to 60 dyn/cm² (p16–p84) — two orders of magnitude
-- achievable difference at each draw's optimum: median **0.67** (p16–p84 0.13–0.76)
+- achievable difference at each draw's optimum: median **0.68** (p16–p84 0.20–0.77)
+
+(Percentiles move by a few points between Monte Carlo runs; the committed values are those
+in `results/stage7_fabrication.json`. The 84% figure and the location of the optimum are
+stable across reruns, which is the part the prediction rests on.)
 
 **Reading: the *location* of the optimum is robust; the *absolute retention* and the
 *required shear* are not.** That is why the recommendation is a density to fabricate and a
@@ -207,6 +212,7 @@ filament warning (verbatim), core-2-only SLeX on O-glycans, mouse receptor Bmax/
 | Streptavidin plate capacity | **USER_REQUIRED** | mixing ratios stay a formula + lookup table |
 | Receptor-density ↔ DNA fragmentation link | **ASSUMPTION** | the discrimination claim rests on it entirely |
 | Human SLeX receptor identity | not established | selectin kinetics are an explicit proxy; absolutes uncertain |
+| Zona-side ZP3 density in molecules/µm² | **NOT_FOUND** | GATE 1(a) restated against copy number instead |
 | Site-resolved SLeX occupancy | never measured | Stage 3 is capacity-bounded with an occupancy sweep |
 | SLeX fraction of N-glycans (85%) | unverified | contributes to the 4× SLeX/glycan spread |
 | Shear-threshold vanishing density (1500–2000/µm²) | partially verified | only the qualitative trend is confirmed |
