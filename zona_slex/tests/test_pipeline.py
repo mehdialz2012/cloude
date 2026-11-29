@@ -1,10 +1,10 @@
 """
-Stage 1 regression tests.
+Regression tests for the whole pipeline (Stages 1-7).
 
 These lock down the two places where a silent arithmetic or rule error would corrupt every
 downstream density number: the crystallographic screw-axis geometry, and the sequon rule.
 
-Run:  python -m pytest tests/ -q      (or: python tests/test_stage1.py)
+Run:  python -m pytest tests/ -q      (or: python tests/test_pipeline.py)
 """
 from __future__ import annotations
 
@@ -230,6 +230,196 @@ def test_filament_rise_parameter_matches_the_arithmetic():
     c = by_id["fil.8bqu.cell_c"].value
     rise = by_id["fil.helical_rise"].value
     assert abs(rise - c / 3) < 1e-3
+
+
+
+
+
+# --------------------------------------------------------------------------
+# Stages 2-7 model regressions
+# --------------------------------------------------------------------------
+def test_zona_shell_volume_and_area():
+    """Shell volume must match the closed form, and shrink as the zona thins."""
+    from zona_slex.zona_mesh import ZonaShell
+    import math
+    s = ZonaShell(outer_diameter_um=80.0, thickness_um=6.2)
+    expect = (4 / 3) * math.pi * (40.0 ** 3 - 33.8 ** 3)
+    assert abs(s.volume_um3 - expect) < 1e-6
+    assert s.outer_area_um2 == 4 * math.pi * 40.0 ** 2
+    thinner = ZonaShell(outer_diameter_um=80.0, thickness_um=3.0)
+    assert thinner.volume_um3 < s.volume_um3
+
+
+def test_ogston_pore_is_smaller_than_fibre_spacing():
+    """
+    Guards the formula error that was caught during development: the available-space
+    DIAMETER must be smaller than the axis-to-axis fibre spacing, because the spacing
+    ignores the fibre's own thickness. Using sqrt(pi/phi) instead of 1/sqrt(phi) inverts
+    this and inflates the modelled pore by sqrt(pi).
+    """
+    from zona_slex.zona_mesh import mesh_sizes_nm
+    for phi in (0.02, 0.06, 0.12):
+        m = mesh_sizes_nm(5.47, phi)
+        assert m["ogston_available_diameter_nm"] < m["fibre_spacing_nm"], phi
+        assert m["ogston_available_radius_nm"] > 0
+
+
+def test_ogston_pore_shrinks_as_density_rises():
+    from zona_slex.zona_mesh import mesh_sizes_nm
+    a = mesh_sizes_nm(5.47, 0.03)["ogston_available_diameter_nm"]
+    b = mesh_sizes_nm(5.47, 0.12)["ogston_available_diameter_nm"]
+    assert b < a
+
+
+def test_zp3_copy_number_order_of_magnitude():
+    """17% of 3.5 ng at 83 kDa must land in the few-times-1e9 range."""
+    from zona_slex.zona_mesh import type_i_copy_number
+    n = type_i_copy_number(3.5, 0.17, 83_000)
+    assert 1e9 < n < 1e10
+
+
+def test_accessible_layer_scales_with_depth():
+    """Doubling the contact depth must roughly double the areal density."""
+    from zona_slex.zona_mesh import build_model
+    m = build_model(total_protein_ng=3.5, type_i_mass_fraction=0.17,
+                    type_i_apparent_mw_da=83_000, outer_diameter_um=80.0,
+                    thickness_um=6.2, rise_A=157.973, filament_radius_nm=5.47)
+    a = m.accessible_layer(25.0)["subunits_per_um2"]
+    b = m.accessible_layer(50.0)["subunits_per_um2"]
+    assert 1.9 < b / a < 2.1
+
+
+def test_density_product_is_exactly_the_product():
+    from zona_slex.epitope_density import DensityInputs
+    d = DensityInputs(500.0, 8.0, 0.5, 2.0, 0.25)
+    assert abs(d.epitopes_per_um2 - 500.0 * 8 * 0.5 * 2 * 0.25) < 1e-9
+
+
+def test_nn_spacing_orders_and_scaling():
+    """Random packing gives the smallest spacing; spacing scales as 1/sqrt(density)."""
+    from zona_slex.epitope_density import nn_spacing_nm
+    n = 2000.0
+    hexs, sq, rnd = (nn_spacing_nm(n, k) for k in ("hex", "square", "random"))
+    assert rnd < sq < hexs
+    assert abs(nn_spacing_nm(4 * n, "hex") - hexs / 2) < 1e-6
+
+
+def test_contact_area_is_far_below_projected_area():
+    """
+    The whole point of Stage 5: a rigid plate touches a gently convex head over a cap,
+    not over its plan-view area. Using the projected area would overstate
+    epitopes-per-contact several-fold.
+    """
+    from zona_slex.contact_patch import SpermHead
+    h = SpermHead(4.2, 2.85, 0.75, 0.55)
+    assert h.contact_area_um2(25.0) < h.projected_area_um2 / 3
+    assert h.face_radius_of_curvature_um > h.width_um
+
+
+def test_contact_area_capped_at_acrosomal_area():
+    from zona_slex.contact_patch import SpermHead
+    h = SpermHead(4.2, 2.85, 0.75, 0.55)
+    assert h.contact_area_um2(1e6) == h.acrosomal_projected_area_um2
+
+
+def test_steric_ceiling_falls_with_longer_tether():
+    """A longer tether sweeps a bigger disc, so fewer fit: ceiling ~ 1/tether^2."""
+    from zona_slex.adhesion import steric_saturation_density_per_um2
+    a = steric_saturation_density_per_um2(1.5)
+    b = steric_saturation_density_per_um2(3.0)
+    assert b < a
+    assert abs(a / b - 4.0) < 0.01
+
+
+def test_steric_available_fraction_bounds():
+    from zona_slex.adhesion import (steric_available_fraction,
+                                    steric_saturation_density_per_um2)
+    ceil = steric_saturation_density_per_um2(2.7)
+    assert steric_available_fraction(1.0, 2.7) > 0.99
+    assert steric_available_fraction(ceil * 2, 2.7) == 0.0
+    assert 0.0 < steric_available_fraction(ceil / 2, 2.7) < 1.0
+
+
+def test_occupancy_is_monotonic_and_bounded():
+    from zona_slex.adhesion import bond_occupancy
+    lo = bond_occupancy(100.0, 1.2e-4, 5.0)
+    hi = bond_occupancy(10000.0, 1.2e-4, 5.0)
+    assert 0.0 < lo < hi < 1.0
+
+
+def test_koff_slip_rises_and_catch_dips():
+    """Slip bonds weaken monotonically with load; a catch bond must first strengthen."""
+    import numpy as np
+    from zona_slex.adhesion import koff_bell, koff_catch_slip
+    f = np.linspace(0, 60, 61)
+    slip = koff_bell(f, 1.0, 0.35)
+    assert np.all(np.diff(slip) > 0)
+    # genuine catch behaviour requires x_catch > x_slip
+    catch = koff_catch_slip(f, 1.0, 0.10, 0.04)
+    assert abs(catch[0] - 1.0) < 1e-12
+    assert catch.min() < catch[0]           # lifetime rises with load somewhere
+    assert catch[-1] > catch[0]             # and falls again at high load
+    # and the dip must sit where the analytic peak says it does
+    from zona_slex.adhesion import catch_bond_peak_force_pN
+    f_star = catch_bond_peak_force_pN(0.10, 0.04)
+    assert 10.0 < f_star < 40.0, f_star
+    assert abs(f[int(np.argmin(catch))] - f_star) < 2.0
+    # x_catch <= x_slip is NOT a catch bond: monotonically increasing, no peak
+    import math
+    assert math.isnan(catch_bond_peak_force_pN(0.04, 0.10))
+    not_catch = koff_catch_slip(f, 1.0, 0.10, 0.35)
+    assert np.all(np.diff(not_catch) > 0)
+
+
+def test_retention_falls_with_shear():
+    from zona_slex.adhesion import AdhesionParams, simulate_retention
+    p = AdhesionParams(n_sperm=400, seed=1)
+    lo = simulate_retention(5000.0, 3000.0, 0.5, p)["retention"]
+    hi = simulate_retention(5000.0, 3000.0, 100.0, p)["retention"]
+    assert hi < lo
+
+
+def test_higher_receptor_density_retains_better():
+    """The entire discrimination premise: more receptors must mean better retention."""
+    from zona_slex.adhesion import AdhesionParams, simulate_retention
+    p = AdhesionParams(n_sperm=600, seed=2)
+    lo = simulate_retention(5000.0, 800.0, 8.0, p)["retention"]
+    hi = simulate_retention(5000.0, 3200.0, 8.0, p)["retention"]
+    assert hi > lo
+
+
+def test_mixing_ratio_round_trips():
+    from zona_slex.fabrication import (mixing_ratio, pmol_per_cm2_to_sites_per_um2,
+                                       sites_per_um2_to_pmol_per_cm2)
+    assert abs(pmol_per_cm2_to_sites_per_um2(1.0) - 6022.14) < 1.0
+    assert abs(sites_per_um2_to_pmol_per_cm2(6022.14) - 1.0) < 1e-3
+    r = mixing_ratio(3011.0, 1.0)      # half of a 6022 sites/um2 plate
+    assert abs(r.biotin_slex_mole_fraction - 0.5) < 1e-3
+    assert abs(r.ratio_slex_to_free_biotin - 1.0) < 1e-2
+    assert r.feasible
+
+
+def test_mixing_ratio_flags_infeasible_target():
+    from zona_slex.fabrication import mixing_ratio
+    r = mixing_ratio(1e6, 1.0)
+    assert not r.feasible
+    assert "NOT ACHIEVABLE" in r.note
+
+
+def test_six_densities_span_requested_decades():
+    from zona_slex.fabrication import log_spaced_densities
+    import math
+    d = log_spaced_densities(7000.0, n=6, decades=2.5)
+    assert len(d) == 6
+    assert abs(math.log10(d[-1] / d[0]) - 2.5) < 1e-9
+    assert all(b > a for a, b in zip(d, d[1:]))
+
+
+def test_rinse_flow_rate_scales_with_shear():
+    from zona_slex.fabrication import rinse_protocol
+    a = rinse_protocol(1.0)["flow_rate_ul_min"]
+    b = rinse_protocol(10.0)["flow_rate_ul_min"]
+    assert abs(b / a - 10.0) < 1e-6
 
 
 if __name__ == "__main__":

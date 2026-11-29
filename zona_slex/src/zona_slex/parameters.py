@@ -746,6 +746,97 @@ MORPHOMETRY = [
 ]
 
 # ===========================================================================
+# HEADLINE OUTPUTS (Stages 2-7). Every one is a model output, not a measurement,
+# and each carries the range produced by its own sensitivity sweep.
+# ===========================================================================
+OUTPUTS = [
+    Param(
+        param_id="out.zona_slex_density", stage="3",
+        name="Native human zona SLeX epitope areal density, accessible layer",
+        value=1707.0, unit="epitopes/um2", confidence="derived",
+        value_low=208.0, value_high=11410.0,
+        source="Stage 3 product model over 576 input combinations",
+        derivation="subunits/um2 (Stage 2) x sequons/repeat (UniProt) x occupancy x "
+                   "SLeX/glycan (Pang 2011) x accessibility, at an 11 nm contact depth. "
+                   "Value is the median, range p05-p95.",
+        verification="scripts/stage3_human_slex.py",
+        notes="Spread is 2.9 orders of magnitude and is dominated by the UNMEASURED "
+              "fractions: accessibility 10x, occupancy 4x, SLeX/glycan 4x. Reporting a "
+              "point estimate here would be indefensible.",
+    ),
+    Param(
+        param_id="out.steric_ceiling", stage="6,7",
+        name="Maximum achievable areal density of tethered SLeX on a flat surface",
+        value=23884.0, unit="epitopes/um2", confidence="derived",
+        value_low=15061.0, value_high=77384.0,
+        source="Disc-packing limit at the measured epitope tether length",
+        derivation="A tethered epitope sweeps a disc of radius = tether length. "
+                   "L_max = 0.547 / (pi * tether^2), with 0.547 the random sequential "
+                   "adsorption jamming coverage for discs. At the measured 2.7 nm tether "
+                   "this gives 23,884/um2; the range spans tethers of 1.5-3.4 nm.",
+        verification="scripts/stage7_fabrication.py; tests assert the 1/tether^2 scaling",
+        notes="A GEOMETRIC bound, not an adhesion one -- no surface chemistry gets past "
+              "it. It is also what gives the target window an upper edge at all: without "
+              "crowding the adhesion model predicts a plateau, because receptor-limited "
+              "pairing saturates once ligands outnumber receptors.",
+    ),
+    Param(
+        param_id="out.target_density_window", stage="7",
+        name="Target SLeX density window for maximum quality discrimination",
+        value=6733.0, unit="epitopes/um2", confidence="derived",
+        value_low=2225.0, value_high=20370.0,
+        source="Stage 6/7 adhesion model; window = densities within 50% of the maximum "
+               "retention difference at the recommended shear",
+        derivation="Value is the geometric centre of the window.",
+        verification="scripts/stage7_fabrication.py",
+        notes="Sits about 4x ABOVE the native zona median, and its upper edge is at 85% "
+              "of the steric ceiling. The most actionable prediction in the project: the "
+              "best discriminating surface is NOT the one that copies the zona.",
+    ),
+    Param(
+        param_id="out.robust_optimum", stage="7",
+        name="Most robust optimal density across parameter ignorance",
+        value=7249.0, unit="epitopes/um2", confidence="derived",
+        source="Stage 7 predicted curve; 80 draws over six unmeasured parameters, each "
+               "evaluated at its own optimal shear",
+        derivation="The density that maximises normalised discrimination in the largest "
+                   "fraction of draws.",
+        verification="scripts/stage7_fabrication.py; optimal in 84% of draws",
+        notes="Robust in 84% of draws despite two-orders-of-magnitude ignorance in five "
+              "parameters. This is a SHAPE prediction: absolute retention is not "
+              "predictable, because the unmeasured parameters move the optimal shear by "
+              "two orders of magnitude.",
+    ),
+    Param(
+        param_id="out.recommended_shear", stage="7",
+        name="Recommended wash wall shear stress",
+        value=5.41, unit="dyn/cm2", confidence="derived",
+        value_low=5.41, value_high=78.68,
+        source="Stage 6 discrimination ridge; low end slip bond, high end catch-slip bond",
+        derivation="Shear maximising the retention difference between the two populations.",
+        verification="scripts/stage6_discrimination.py",
+        notes="THE DOMINANT DESIGN UNCERTAINTY. Whether the unidentified receptor forms a "
+              "catch bond moves the optimal shear 14.5x. Both values must be tested. Note "
+              "both sit ABOVE the selectin rolling-flux maximum of 0.7-1.2 dyn/cm2, "
+              "because rolling optimises for bonds that break and re-form, whereas sorting "
+              "wants the weaker population unable to hold at all.",
+    ),
+    Param(
+        param_id="out.tether_length", stage="7",
+        name="Recommended tether stand-off between surface and SLeX reducing end",
+        value=2.7, unit="nm", confidence="derived",
+        value_low=2.7, value_high=3.4,
+        source="Measured on GlycoShape GS00024 MD conformer ensemble",
+        derivation="Population-weighted anchor-to-SLeX-carboxylate distance (2.7 nm) up to "
+                   "the furthest heavy atom (3.4 nm).",
+        verification="scripts/stage3_human_slex.py",
+        notes="Specify by MEASURED stand-off, not by PEG EO count: a PEG spacer's contour "
+              "length (~0.35 nm per EO unit) is only reached when fully extended, and a "
+              "random coil of the same contour is much shorter.",
+    ),
+]
+
+# ===========================================================================
 # ASSERTIONS TAKEN FROM THE PROJECT BRIEF THAT ARE NOT YET TRACED TO A SOURCE.
 # These are listed so that nothing silently enters a calculation unverified.
 # The brief's STRUCTURAL assertions were largely mischaracterised on checking, so
@@ -848,7 +939,7 @@ UNVERIFIED = [
                 "capacity range, never a single nominal ratio."),
 ]
 
-ALL_PARAMS: list[Param] = (FILAMENT + SEQUONS + GLYCAN + ADHESION
+ALL_PARAMS: list[Param] = (FILAMENT + SEQUONS + GLYCAN + ADHESION + OUTPUTS
               + MORPHOMETRY + UNVERIFIED)
 
 

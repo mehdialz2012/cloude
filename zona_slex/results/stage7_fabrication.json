@@ -1,0 +1,284 @@
+{
+  "generated_utc": "2026-11-29T20:53:23Z",
+  "steric_ceiling_per_um2": 23884.15744067675,
+  "target_window": {
+    "low": 2225.379598711364,
+    "high": 20369.982667454606,
+    "centre": 6732.825844640389,
+    "criterion": ">=50% of maximum retention difference",
+    "recommended_shear_dyn_cm2": 5.412016838531009,
+    "max_difference": 0.7425,
+    "window_over_native_median": 3.944084302790797
+  },
+  "six_densities": [
+    75.52833750659642,
+    236.40390515614857,
+    739.9448765596919,
+    2316.029508841208,
+    7249.178764183963,
+    22689.94956864289
+  ],
+  "mixing_lookup": [
+    {
+      "capacity_pmol_cm2": 1.0,
+      "sites_per_um2": 6022.14076,
+      "D1_mole_fraction": 0.012541775510839506,
+      "D1_feasible": true,
+      "D2_mole_fraction": 0.03925579201442454,
+      "D2_feasible": true,
+      "D3_mole_fraction": 0.12287073750824978,
+      "D3_feasible": true,
+      "D4_mole_fraction": 0.3845857480158282,
+      "D4_feasible": true,
+      "D5_mole_fraction": 1.2037544542854495,
+      "D5_feasible": false,
+      "D6_mole_fraction": 3.7677547690935884,
+      "D6_feasible": false
+    },
+    {
+      "capacity_pmol_cm2": 2.5,
+      "sites_per_um2": 15055.351899999998,
+      "D1_mole_fraction": 0.005016710204335803,
+      "D1_feasible": true,
+      "D2_mole_fraction": 0.01570231680576982,
+      "D2_feasible": true,
+      "D3_mole_fraction": 0.049148295003299924,
+      "D3_feasible": true,
+      "D4_mole_fraction": 0.1538342992063313,
+      "D4_feasible": true,
+      "D5_mole_fraction": 0.4815017817141799,
+      "D5_feasible": true,
+      "D6_mole_fraction": 1.5071019076374357,
+      "D6_feasible": false
+    },
+    {
+      "capacity_pmol_cm2": 5.0,
+      "sites_per_um2": 30110.703799999996,
+      "D1_mole_fraction": 0.0025083551021679016,
+      "D1_feasible": true,
+      "D2_mole_fraction": 0.00785115840288491,
+      "D2_feasible": true,
+      "D3_mole_fraction": 0.024574147501649962,
+      "D3_feasible": true,
+      "D4_mole_fraction": 0.07691714960316565,
+      "D4_feasible": true,
+      "D5_mole_fraction": 0.24075089085708995,
+      "D5_feasible": true,
+      "D6_mole_fraction": 0.7535509538187178,
+      "D6_feasible": true
+    },
+    {
+      "capacity_pmol_cm2": 10.0,
+      "sites_per_um2": 60221.40759999999,
+      "D1_mole_fraction": 0.0012541775510839508,
+      "D1_feasible": true,
+      "D2_mole_fraction": 0.003925579201442455,
+      "D2_feasible": true,
+      "D3_mole_fraction": 0.012287073750824981,
+      "D3_feasible": true,
+      "D4_mole_fraction": 0.03845857480158282,
+      "D4_feasible": true,
+      "D5_mole_fraction": 0.12037544542854497,
+      "D5_feasible": true,
+      "D6_mole_fraction": 0.3767754769093589,
+      "D6_feasible": true
+    },
+    {
+      "capacity_pmol_cm2": 25.0,
+      "sites_per_um2": 150553.519,
+      "D1_mole_fraction": 0.0005016710204335803,
+      "D1_feasible": true,
+      "D2_mole_fraction": 0.0015702316805769818,
+      "D2_feasible": true,
+      "D3_mole_fraction": 0.004914829500329992,
+      "D3_feasible": true,
+      "D4_mole_fraction": 0.015383429920633128,
+      "D4_feasible": true,
+      "D5_mole_fraction": 0.048150178171417986,
+      "D5_feasible": true,
+      "D6_mole_fraction": 0.15071019076374356,
+      "D6_feasible": true
+    },
+    {
+      "capacity_pmol_cm2": 50.0,
+      "sites_per_um2": 301107.038,
+      "D1_mole_fraction": 0.00025083551021679013,
+      "D1_feasible": true,
+      "D2_mole_fraction": 0.0007851158402884909,
+      "D2_feasible": true,
+      "D3_mole_fraction": 0.002457414750164996,
+      "D3_feasible": true,
+      "D4_mole_fraction": 0.007691714960316564,
+      "D4_feasible": true,
+      "D5_mole_fraction": 0.024075089085708993,
+      "D5_feasible": true,
+      "D6_mole_fraction": 0.07535509538187178,
+      "D6_feasible": true
+    },
+    {
+      "capacity_pmol_cm2": 125.0,
+      "sites_per_um2": 752767.595,
+      "D1_mole_fraction": 0.00010033420408671605,
+      "D1_feasible": true,
+      "D2_mole_fraction": 0.0003140463361153964,
+      "D2_feasible": true,
+      "D3_mole_fraction": 0.0009829659000659984,
+      "D3_feasible": true,
+      "D4_mole_fraction": 0.0030766859841266257,
+      "D4_feasible": true,
+      "D5_mole_fraction": 0.009630035634283596,
+      "D5_feasible": true,
+      "D6_mole_fraction": 0.030142038152748712,
+      "D6_feasible": true
+    }
+  ],
+  "mixing_formula": "f = target / (C_pmol_cm2 * 6022 * coupling_efficiency)",
+  "rinse_protocol": {
+    "target_tau_dyn_cm2": 5.412016838531009,
+    "channel_height_um": 100.0,
+    "channel_width_mm": 1.0,
+    "viscosity_pa_s": 0.001,
+    "wall_shear_rate_s-1": 541.2016838531008,
+    "flow_rate_ul_min": 54.12016838531007,
+    "formula": "Q = tau * w * h^2 / (6 mu)  [wide rectangular channel, laminar]",
+    "caveats": [
+      "Assumes a wide channel (w >> h) and fully developed laminar flow; correct for the aspect ratio if w/h is below about 10.",
+      "Viscosity is that of the actual wash medium at the actual temperature, not water at 20 C. Sperm media with protein supplements are measurably more viscous, and the shear stress scales linearly with viscosity.",
+      "Sperm are motile and self-propelled, so the force on an adherent cell is not purely hydrodynamic. The model's force term does not include flagellar thrust, which for a vigorously motile cell is of the same order as the drag at these shear stresses and acts in a direction the flow does not control."
+    ]
+  },
+  "tether_recommendation_nm": {
+    "mean": 2.732167359746826,
+    "min": 1.4956682319284584,
+    "max": 2.810175732939134,
+    "extent": 3.4089836696587446,
+    "recommended_standoff_nm": [
+      2.732167359746826,
+      3.4089836696587446
+    ]
+  },
+  "predicted_curve": [
+    {
+      "index": 1,
+      "epitopes_per_um2": 75.52833750659642,
+      "norm_discrimination_median": 0.0,
+      "norm_discrimination_p16": 0.0,
+      "norm_discrimination_p84": 0.0,
+      "fraction_of_draws_optimal": 0.0
+    },
+    {
+      "index": 2,
+      "epitopes_per_um2": 236.40390515614857,
+      "norm_discrimination_median": 0.0,
+      "norm_discrimination_p16": 0.0,
+      "norm_discrimination_p84": 0.0,
+      "fraction_of_draws_optimal": 0.0
+    },
+    {
+      "index": 3,
+      "epitopes_per_um2": 739.9448765596919,
+      "norm_discrimination_median": 0.0,
+      "norm_discrimination_p16": 0.0,
+      "norm_discrimination_p84": 0.0,
+      "fraction_of_draws_optimal": 0.012658227848101266
+    },
+    {
+      "index": 4,
+      "epitopes_per_um2": 2316.029508841208,
+      "norm_discrimination_median": 0.42024539877300615,
+      "norm_discrimination_p16": 0.10517706993346568,
+      "norm_discrimination_p84": 0.7572301392301393,
+      "fraction_of_draws_optimal": 0.10126582278481013
+    },
+    {
+      "index": 5,
+      "epitopes_per_um2": 7249.178764183963,
+      "norm_discrimination_median": 1.0,
+      "norm_discrimination_p16": 0.9858983050847459,
+      "norm_discrimination_p84": 1.0,
+      "fraction_of_draws_optimal": 0.8354430379746836
+    },
+    {
+      "index": 6,
+      "epitopes_per_um2": 22689.94956864289,
+      "norm_discrimination_median": 0.003246753246753247,
+      "norm_discrimination_p16": 0.0,
+      "norm_discrimination_p84": 0.055999226006191956,
+      "fraction_of_draws_optimal": 0.05063291139240506
+    }
+  ],
+  "optimal_shear_across_draws": {
+    "median": 15.954887690834965,
+    "p16": 0.5817682342460573,
+    "p84": 60.0
+  },
+  "achievable_difference_across_draws": {
+    "median": 0.676,
+    "p16": 0.2004,
+    "p84": 0.7710400000000001
+  },
+  "most_robust_optimum": {
+    "index": 5,
+    "epitopes_per_um2": 7249.178764183963,
+    "norm_discrimination_median": 1.0,
+    "norm_discrimination_p16": 0.9858983050847459,
+    "norm_discrimination_p84": 1.0,
+    "fraction_of_draws_optimal": 0.8354430379746836
+  },
+  "n_draws_with_separation": 79,
+  "uncertain_parameters": {
+    "kd_M": [
+      0.000107,
+      0.002
+    ],
+    "k_off0_s": [
+      0.1,
+      10.0
+    ],
+    "conformality": [
+      0.002,
+      0.05
+    ],
+    "k_force_pN_per_dyn": [
+      3.0,
+      30.0
+    ],
+    "x_beta_nm": [
+      0.04,
+      0.5
+    ],
+    "cv_receptor": [
+      0.25,
+      0.6
+    ]
+  },
+  "n_draws": 80,
+  "native_reference": {
+    "n_combinations": 576,
+    "min": 42.67673639655918,
+    "p05": 207.94798476018548,
+    "p25": 677.4462278516189,
+    "median": 1707.069455862367,
+    "geometric_mean": 1582.3735667079213,
+    "p75": 3834.839965307896,
+    "p95": 11409.960675697148,
+    "max": 35269.416766487215,
+    "log10_span": 2.9172070776371486
+  },
+  "ridge_slip": {
+    "density": 6090.992079332949,
+    "shear": 5.412016838531009,
+    "retention_high": 0.872,
+    "retention_low": 0.1285,
+    "difference": 0.7435,
+    "ratio": 6.785992217898833
+  },
+  "ridge_catch": {
+    "density": 19116.995704345827,
+    "shear": 78.6805190375672,
+    "retention_high": 0.8955,
+    "retention_low": 0.157,
+    "difference": 0.7384999999999999,
+    "ratio": 5.703821656050955
+  }
+}

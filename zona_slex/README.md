@@ -18,42 +18,56 @@ space. Public data only; no proprietary datasets.
 
 ---
 
-## Status
+## Status — ALL SEVEN STAGES COMPLETE
+
+**Read [`docs/03_final_report.md`](docs/03_final_report.md) first.** It is the deliverable.
 
 | Stage | Deliverable | Status |
 |---|---|---|
-| 1 | Data assembly + accession verification + gap report | ✅ **Done** — [`docs/01_stage1_verification.md`](docs/01_stage1_verification.md) |
-| 1b | Pang 2011 extraction + parameter tracing + filament build | ✅ **Done** — [`docs/02_pang_extraction_traced_params_filament.md`](docs/02_pang_extraction_traced_params_filament.md) |
-| 2 | Filament patch by symmetry + VALIDATION GATE 1 | 🟡 **Partial** — filament built from 8BQU, rise verified, GATE 1(c) passed; GATE 1(a) needs restating, 1(b) evidence is weak |
-| 3 | Human model, SLeX density, vertical envelope | ⛔ Blocked — site occupancy was never measured; needs capacity-bounded sweep |
-| 4 | Mesh-to-plane conversion | ⏳ Pending |
-| 5 | Sperm contact patch | ⛔ Blocked — contact area `NOT FOUND` |
-| 6 | Multivalent adhesion + discrimination map | ⛔ Blocked — kinetics unverified |
-| 7 | Fabrication deliverable | ⛔ Blocked — streptavidin capacity `USER_REQUIRED` |
+| 1 | Data assembly, accession verification, gap report | ✅ [`docs/01_stage1_verification.md`](docs/01_stage1_verification.md) |
+| 1b | Pang 2011 extraction, parameter tracing, filament build | ✅ [`docs/02_pang_extraction_traced_params_filament.md`](docs/02_pang_extraction_traced_params_filament.md) |
+| 2 | Filament by symmetry + mesh + VALIDATION GATE 1 | ✅ all three gates pass |
+| 3 | Human SLeX density, spacing, vertical envelope | ✅ |
+| 4 | Mesh-to-plane conversion | ✅ |
+| 5 | Sperm contact patch + dual-ligand verdict | ✅ |
+| 6 | Multivalent adhesion + discrimination map | ✅ |
+| 7 | Fabrication deliverable + predicted curve | ✅ [`docs/03_final_report.md`](docs/03_final_report.md) |
 
-**Read [`docs/01_stage1_verification.md`](docs/01_stage1_verification.md) §7–8 first.** It
-lists what is missing and the four decisions needed before modelling starts.
+### The answer
 
-### Stage 1 headline findings
+| Deliverable | Value |
+|---|---|
+| **Target density window** | **2,225 – 20,370 epitopes/µm²** (centre 6,733) |
+| **Most robust optimum** | **≈ 7,250 epitopes/µm²** — best in 84% of 80 parameter draws |
+| **Recommended wash shear** | **5.4 dyn/cm²** (slip) / **78.7** (catch) — a 14.5× design uncertainty |
+| **Tether stand-off** | **2.7 – 3.4 nm**, measured on MD conformer ensembles |
+| **Steric ceiling** | **23,884 epitopes/µm²** — hard geometric bound |
+| **Native zona density** | 1,707/µm² (p05–p95 208–11,410) — the surface to *beat*, not copy |
 
-- All 16 accessions in the brief **exist**; the role claim fails for **6 of 16**
-  (5 `MISCHARACTERISED`, 1 `UNRESOLVED`; 10 `CONFIRMED`). **Five of the brief's six
-  "egg-coat filament" accessions are wrong — only 8BQU holds.**
-- **8BQU** (medaka/fish ZP3 + choriogenin H, 2.7 Å, P 3₂ 2 1) is the one egg-coat filament
-  with full helical geometry. The brief's **158 Å rise = c/3 = 157.973 Å**, twist −120°,
-  left-handed. Provenance fully resolved.
-- ⭐ **28YJ / EMD-56971** — a native **chicken** egg-coat filament (cryo-EM, 4.6 Å) — was
-  missing from the brief. It is the only cryo-EM egg-coat filament in existence, though it
-  carries **no deposited helical parameters**, so it cannot supply rise/twist directly.
-- 🚩 **No mouse or human egg-coat filament structure exists.** Stage 2 must build by homology
-  onto a fish or chicken template, making the cross-species step an explicit assumption.
-- 🚩 Uromodulin is **not** a valid source of egg-coat helical parameters (62.5 Å/180° vs
-  158 Å/−120°); the source authors say so explicitly. Comparator only.
-- Human ZP1–4 carry **20 sequons, 16 presentable, only 3 with experimental occupancy
-  evidence** (all ZP3).
-- ✅ SLeX conformer ensembles **are** available — GlycoShape `GS00014`, 5 population-weighted
-  clusters, CC BY 4.0 — plus 47 entries presenting SLeX on N-glycans and core-2 O-glycans.
-- ❌ Pang 2011 SI is paywalled; **0 of 22** public GlyConnect ZP3 O-glycans carry SLeX.
+**Headline: the discriminating optimum sits ~4× above native zona density, and its upper
+edge is set by geometry, not adhesion.** The zona was never optimised to sort sperm by DNA
+integrity.
+
+⚠️ **The claim rests on one unverified assumption**: that the two populations differ only in
+functional SLeX-receptor density, with low density standing in for high DNA fragmentation.
+Nothing in the assembled literature establishes that. Test it first.
+
+![predicted curve](results/figures/fig1_predicted_curve.png)
+
+### Eight corrections to the original brief
+
+1. Only **8BQU** of the four named Nishio entries is a filament (8RKI is dimers)
+2. Uromodulin is **not** a valid source of egg-coat helical parameters (62.5 Å/180° vs 158 Å/−120°)
+3. GATE 1(a)'s "~300 molecules/µm²" is a **sperm-side** receptor density — a category error
+4. "SLeX = 85% of ZP N-glycans" is **not in Pang 2011** and remains unverified
+5. FUT5–ZP K_d is **42.82 nM**, not ~50 nM
+6. Pang 2011 site occupancy is **moot** — a released-glycan study never assigned sites
+7. **No mouse or human egg-coat filament exists**; built on fish 8BQU by homology
+8. Mouse zona is **6.2 µm** thick, not the human 10–31 µm
+
+Confirmed exactly: the 158 Å rise, left-handed double helix, the AlphaFold filament
+warning, core-2-only O-glycan SLeX, mouse receptor Bmax/Kd and the 20% acrosomal split,
+and the selectin shear-threshold anchors.
 
 ---
 
