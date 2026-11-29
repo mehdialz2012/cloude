@@ -32,6 +32,10 @@ five-step outline, and two of the three headline claims of version 1.1 did not s
 - A background-control region for the AlphaGenome tiling scan, which the element passes
   (7.1-fold dispersion, Levene p=2.3e-8).
 - A claim-by-claim replication record of version 1.1 (Supplementary Table S18).
+- Single-cell validation in prostate cancer bone metastases (GSE143791): every bulk conclusion
+  restated as a falsifiable prediction and tested in malignant cells only (Figure 5, S20–S23).
+- A test of whether the prioritisation rule predicts clinical activity among targets that have
+  been tried in prostate cancer (Figure 5d, S19).
 
 ## Corrected
 
@@ -44,8 +48,22 @@ five-step outline, and two of the three headline claims of version 1.1 did not s
   accounts for their origin in 55 patients.
 - The ChIP-Atlas binding claim: those target lists contain 10,961 (AR) to 17,578 (EZH2) genes, so
   membership is close to uninformative; the claim is removed with the TF section.
-- A live AlphaGenome API key was hard-coded in the version 1.1 notebook. It has been revoked, and
-  no key appears anywhere in this package.
+- A live AlphaGenome API key was hard-coded in cell 41 of the version 1.1 notebook, which was
+  circulated outside the group. No key appears anywhere in this package, and the key reads from
+  `ALPHAGENOME_KEY_FILE` instead — but the exposed key itself has not been revoked and should be,
+  since we do not own the account (`execution_trace/README.md`).
+
+## Qualified by the single-cell data
+
+- B7-H3 remains the only target meeting all four criteria, but only 13.7% of its expression in
+  metastatic tissue comes from malignant cells (59.4% is stromal and endothelial). The
+  tumour-cell-specificity criterion used normal-tissue single-cell data and was too generous. The
+  nomination is retained but explicitly downgraded to a prioritisation for testing.
+- The proliferation programme is not reproduced in malignant cells, so of the two programmes that
+  survived adjustment in bulk only the androgen axis is confirmed at single-cell resolution.
+- Deconvolving the bulk cohorts with the single-cell reference failed (86% of samples assigned a
+  malignant fraction of exactly 1.00) and is reported as a negative; the marker-based adjustment
+  is retained.
 
 ## Unchanged and confirmed
 

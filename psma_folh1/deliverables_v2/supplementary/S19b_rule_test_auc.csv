@@ -1,0 +1,35 @@
+scenario,n_active,n_inactive,criterion,auc,exact_two_sided_p,n_arrangements
+"A  all labelled targets, FOLH1 included",4,5,contrast,0.8,0.1508,126
+"A  all labelled targets, FOLH1 included",4,5,abundance,0.5,1.0,126
+"A  all labelled targets, FOLH1 included",4,5,tumour_specificity,0.05,1.0,126
+"A  all labelled targets, FOLH1 included",4,5,n_core,0.575,1.0,126
+"A  all labelled targets, FOLH1 included",4,5,retention_score,0.45,1.0,126
+"A  all labelled targets, FOLH1 included",4,5,enrichment,0.35,1.0,126
+B  FOLH1 excluded (primary analysis),3,5,contrast,1.0,0.0357,56
+B  FOLH1 excluded (primary analysis),3,5,abundance,0.633,0.625,56
+B  FOLH1 excluded (primary analysis),3,5,tumour_specificity,0.0,1.0,56
+B  FOLH1 excluded (primary analysis),3,5,n_core,0.733,0.5357,56
+B  FOLH1 excluded (primary analysis),3,5,retention_score,0.6,0.7857,56
+B  FOLH1 excluded (primary analysis),3,5,enrichment,0.467,1.0,56
+"C  FOLH1 excluded, PLAUR counted as inactive",3,6,contrast,1.0,0.0238,84
+"C  FOLH1 excluded, PLAUR counted as inactive",3,6,abundance,0.694,0.4167,84
+"C  FOLH1 excluded, PLAUR counted as inactive",3,6,tumour_specificity,0.167,1.0,84
+"C  FOLH1 excluded, PLAUR counted as inactive",3,6,n_core,0.778,0.25,84
+"C  FOLH1 excluded, PLAUR counted as inactive",3,6,retention_score,0.667,0.5476,84
+"C  FOLH1 excluded, PLAUR counted as inactive",3,6,enrichment,0.389,1.0,84
+B minus CD276,2,5,contrast,1.0,,
+B minus CD276,2,5,enrichment,0.4,,
+B minus CD46,2,5,contrast,1.0,,
+B minus CD46,2,5,enrichment,0.3,,
+B minus EPCAM,3,4,contrast,1.0,,
+B minus EPCAM,3,4,enrichment,0.5,,
+B minus ERBB2,3,4,contrast,1.0,,
+B minus ERBB2,3,4,enrichment,0.417,,
+B minus PSCA,3,4,contrast,1.0,,
+B minus PSCA,3,4,enrichment,0.583,,
+B minus SLC44A4,3,4,contrast,1.0,,
+B minus SLC44A4,3,4,enrichment,0.417,,
+B minus STEAP1,2,5,contrast,1.0,,
+B minus STEAP1,2,5,enrichment,0.7,,
+B minus TACSTD2,3,4,contrast,1.0,,
+B minus TACSTD2,3,4,enrichment,0.417,,

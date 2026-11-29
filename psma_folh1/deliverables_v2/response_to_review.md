@@ -106,6 +106,13 @@ subgroup only 15 genes are associated with FOLH1. We no longer claim a distinct 
 biology — the data do not support one at this sample size, and saying so is more useful than the
 alternative.
 
+**We then tested the composition argument directly.** Rather than leave it resting on
+marker-score proxies, we took single-cell RNA-seq from nine prostate cancer bone metastases
+(GSE143791) and asked the question again in 810 malignant cells. None of the three programmes is
+elevated in malignant cells from PSMA-low patients (rank-biserial EMT −0.13, inflammation −0.22,
+hypoxia −0.32). Section 5 below gives the detail; the short version is that your composition
+objection was right, and we can now show it in cells rather than infer it.
+
 **On the quartile cut-off.** We took your advice and moved to a continuous model throughout. For
 what it is worth, this was the one methodological criticism that did not bite: quartile, tercile,
 median and decile contrasts all agree with the continuous model at ρ 0.91–0.94. We report the
@@ -126,7 +133,8 @@ single-cell data, and protein-level immunohistochemistry. The result:
   (FDR 0.38), draws 40% of its single-cell expression from immune and stromal cells (top cell
   types: neutrophils and monocytes), sits 8 log2 units below PSMA on tumour-to-normal contrast,
   and is undetectable by immunohistochemistry in 9 of 9 prostate cancers. It was a myeloid
-  infiltration signal.
+  infiltration signal — and in metastatic tissue itself (section 5) only **1.0%** of its
+  expression comes from malignant cells against **71.8%** from myeloid cells.
 - **LAT1 and GPC2 do not reproduce in any independent cohort**; GPC2 is above threshold in fewer
   than a third of PSMA-low tumours. **MCT4** reproduces in one cohort but is 3.6 log2 units below
   PSMA on contrast with 21% non-tumour-cell expression.
@@ -187,7 +195,69 @@ The section is reduced to a short, clearly exploratory subsection.
 
 ---
 
-## 5. What the paper now says
+## 5. Single-cell validation, and whether the rule predicts anything
+
+Two things we added on our own initiative, because your first and second points both turn on
+whether a bulk measurement means what we said it means.
+
+**(a) We restated every bulk conclusion as a falsifiable prediction and tested it in single cells.**
+GSE143791, nine prostate cancer bone metastases, 16,890 cells passing QC, 810 of them malignant
+epithelial. Three predictions confirmed, one refuted, one new problem found:
+
+| prediction | result |
+|---|---|
+| EMT / inflammation / hypoxia are composition artefacts | **confirmed** — all three are if anything lower in malignant PSMA-low cells |
+| uPAR is a myeloid signal, not a tumour antigen | **confirmed decisively** — 1.0% of its expression is malignant, 71.8% myeloid, with a 14-fold higher mean in myeloid cells |
+| B7-H3 and STEAP1 are retained on PSMA-low tumour cells | **confirmed** — CD276 positivity 14.5% → 16.0% while FOLH1 collapses 25.5% → 0.9% |
+| proliferation is up in PSMA-low tumour cells | **not supported** (ρ = −0.19) — softened in the manuscript |
+
+Two incidental findings are worth your attention. The AR–FOLH1 coupling is **ρ = +0.63 in
+malignant cells and −0.03 in the all-cell view**, which is a clean demonstration that bulk both
+adds spurious signal and dilutes real signal. And FOLH1 itself is detected in 18.0% of malignant
+cells versus 0.4% of everything else, which we take as evidence the malignant call is working.
+
+**(b) The problem this created for us.** Only **13.7% of CD276 expression in these metastases comes
+from malignant cells; 59.4% comes from stroma and endothelium.** Our tumour-cell-specificity
+criterion used HPA single-cell data from *normal* tissues, where B7-H3 looked clean. In actual
+metastatic tissue it does not. B7-H3 is still the only antigen passing all four criteria and still
+the right thing to test next, but the manuscript now states this caveat in the Results, the
+Discussion and the Conclusions, and no longer calls it a target "available" in PSMA-low disease
+without that qualification. We would rather hand you this than have you find it.
+
+**(c) What failed.** We tried to replace the marker-based composition proxies with proper
+deconvolution of all 266 SU2C samples using the single-cell reference. It does not work: 86% of
+samples are assigned a malignant fraction of exactly 1.00, with mean immune and stromal fractions
+of 0.003 and 0.008, and using those fractions as covariates *increases* the number of significant
+genes (3,854 versus 1,557) because the model is adjusting for almost nothing. Bone marrow
+aspirates are a poor reference for liver and lymph-node metastases, and 810 tumour cells are too
+few. This is in the Limitations as a negative result; the marker-based adjustment stays.
+
+**(d) Does our proposed rule predict clinical activity?** We labelled sixteen targets from
+published prostate-cancer trial read-outs (every label and its justification is in Supplementary
+Table S19, so you can disagree with any of them); eight have an informative read-out. FOLH1 is
+excluded from the comparison because its activity is in PSMA-**high** disease.
+
+| criterion | AUC |
+|---|---|
+| tumour-to-normal contrast | **1.00** (p=0.036) |
+| abundance in PSMA-low tumours | 0.63 |
+| composite retention score | 0.60 |
+| enrichment in PSMA-low | **0.47** |
+| tumour-cell specificity | 0.00 |
+
+Enrichment — the basis of version 1.1 — is at chance. Contrast separates the clinically active
+targets perfectly, though with 3 active and 5 inactive targets there are only 56 possible
+arrangements, so perfect separation carries an exact two-sided p of 2/56 = 0.036 — suggestive at
+best. It holds up to dropping any single target (AUC 1.00 in all eight leave-one-out analyses,
+against 0.30–0.70 for enrichment) but not to putting FOLH1 back in, where it falls to 0.80 with
+p=0.15. We report that too (Supplementary Table S19b); it is the expected consequence of scoring
+PSMA's contrast in the one disease state where PSMA fails. We also report that the composite score is **no better than
+its best component** and that tumour-cell specificity is inverted in this set, so the paper leads
+with contrast rather than presenting a validated four-part composite.
+
+---
+
+## 6. What the paper now says
 
 Following your five-step outline:
 
@@ -198,7 +268,8 @@ Following your five-step outline:
    disease.
 3. **Surfaceome prioritisation** — the centrepiece, as you suggested. Retained-versus-lost rather
    than enriched; four pre-specified suitability criteria; established and nominated targets scored
-   side by side. B7-H3 is the only antigen that passes.
+   side by side. B7-H3 is the only antigen that passes — with the stromal caveat of section 5
+   stated alongside it.
 4. **DepMap** — exploratory, and now negative: no selective vulnerability of the PSMA-low state.
 5. **TCGA** — secondary context: the programme is already present in treatment-naive primary
    tumours (98% of programme genes keep their direction), so it is a property of low-PSMA prostate

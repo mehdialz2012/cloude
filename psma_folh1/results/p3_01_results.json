@@ -1,0 +1,26 @@
+{
+ "n_cells": 16890,
+ "n_patients": 9,
+ "cell_type_counts": {
+  "T_NK": 5368,
+  "myeloid": 4000,
+  "B_plasma": 1998,
+  "fibroblast_MSC": 1251,
+  "endothelial": 908,
+  "progenitor": 873,
+  "osteoclast": 847,
+  "erythroid": 835,
+  "malignant_epithelial": 810
+ },
+ "ref_counts": {
+  "malignant_epithelial": 810,
+  "myeloid": 4000,
+  "T_NK": 5368,
+  "B_plasma": 1998,
+  "erythroid": 835,
+  "fibroblast_MSC": 1251,
+  "endothelial": 908,
+  "osteoclast": 847,
+  "progenitor": 864
+ }
+}

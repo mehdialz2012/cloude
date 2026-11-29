@@ -50,7 +50,15 @@ and stromal cells and was undetectable in 9 of 9 prostate cancers; LAT1 and GPC2
 independent cohort. Rescoring DepMap with the validated programme removed the selenocysteine/
 thioredoxin axis from the top of the dependency ranking (TXNRD1 rank 2 → 1,709 of 17,293) and
 nominated nucleotide biosynthesis and p53 status instead. The programme was already present in
-treatment-naive primary tumours, where 242 of 247 testable genes (98%) kept their direction.
+treatment-naive primary tumours, where 242 of 247 testable genes (98%) kept their direction. In
+16,890 single cells from nine bone metastases, the composition interpretation was confirmed
+directly: uPAR drew 1.0% of its expression from malignant cells and 71.8% from myeloid cells,
+and no programme was elevated in malignant PSMA-low cells, while FOLH1 positivity collapsed from
+25.5% to 0.9% of tumour cells and B7-H3, STEAP1 and STEAP2 were retained. Two findings qualified
+the bulk analysis: B7-H3 drew only 13.7% of its expression from malignant cells in metastatic
+tissue, and the proliferation signal was not reproduced in tumour cells. Across eight surface
+targets with prostate-cancer trial read-outs, tumour-to-normal contrast separated clinically
+active from inactive targets (AUC 1.00, p=0.036) whereas enrichment did not (AUC 0.47).
 
 **Conclusions.** The PSMA-low metastatic compartment is, in the main, AR-low or neuroendocrine
 disease with a proliferative, AR-axis-low transcriptional programme that is already detectable in
@@ -187,6 +195,30 @@ within lineage (22 lineages with ≥15 screened models). Common essentials (Chro
 models) were excluded from ranking. TCGA was used only to compare effect directions between
 primary and metastatic disease.
 
+**Single-cell validation.** GSE143791 [34] (prostate cancer bone metastases, tumour fraction,
+9 patients) was processed per patient: cells with ≥200 genes, ≥500 UMI and <20% mitochondrial
+reads were retained, counts normalised to 10,000 and log-transformed, and cell types assigned by
+marker-panel scoring across nine compartments. Patients were split by pseudobulk FOLH1 in their
+malignant cells. Each bulk conclusion was restated as a falsifiable single-cell prediction and
+tested in malignant cells only, with patient-level tests reported alongside cell-level ones
+because cells within a patient are not independent. Programme differences between PSMA-low and
+PSMA-high patients are reported as rank-biserial correlations with Mann-Whitney tests at the cell
+level and Mann-Whitney tests on patient means at the patient level; programme–FOLH1 relationships
+are Spearman correlations across the nine patients. A cell was called positive for a gene if its
+normalised expression exceeded zero; the p-values accompanying positivity comparisons are
+Mann-Whitney tests on expression across malignant cells and are therefore inflated by
+pseudo-replication, which makes the retention conclusion — resting on non-significance for CD276,
+STEAP1 and STEAP2 — the conservative reading.
+
+**Rule test.** Sixteen surface targets were labelled from published prostate-cancer trial
+read-outs as showing clinical activity, having been tested without meaningful activity, or being
+clinically untested; the labels and their justifications are given in full in Supplementary Table
+S19. Criteria were compared by their ability to rank active above inactive targets, quantified as
+the area under the ROC curve with exact two-sided permutation p-values over all label
+assignments. FOLH1 was excluded because its clinical activity is in PSMA-high disease. Three label
+scenarios and a leave-one-out pass over every labelled target are reported in Supplementary Table
+S19b.
+
 Sequence-level predictions at the FOLH1 locus used AlphaGenome [33] with the prostate-gland
 ontology, scoring FOLH1 as the sum of the minus-strand RNA-seq track over the gene body
 (chr11:49,145,092–49,208,641, GRCh38) in a common 512-kb window. Two controls were added that the
@@ -223,7 +255,9 @@ shrink by 23.5% and then by a further 35.4% across the two adjustments.
 
 The programme-level consequences are specific (Figure 1d). Proliferation (E2F targets NES +2.95,
 G2M checkpoint +2.59) and loss of androgen response (−2.34), protein secretion (−1.80) and
-oxidative phosphorylation (−1.65) are unaffected by adjustment. Epithelial–mesenchymal transition
+oxidative phosphorylation (−1.65) are unaffected by adjustment — although the proliferation
+signal is later not reproduced at single-cell resolution (§3.6), so the androgen-axis result is
+the more secure of the two. Epithelial–mesenchymal transition
 **reverses sign** (+1.72 → −1.23), as do inflammatory response (+1.44 → −1.34) and hypoxia
 (+1.50 → −1.02). The EMT-high, inflamed phenotype that crude analysis attributes to PSMA-low
 tumours is a property of what else is present in the biopsy.
@@ -341,7 +375,59 @@ PSMA-low prostate cancer is therefore better described as a state that exists ac
 stages and becomes more prevalent and more extreme with progression than as a state created by
 treatment resistance.
 
-### Exploratory: the nominated regulatory element holds, but its methylation interpretation does not
+### Single-cell validation: three predictions confirmed, one refuted, one new caveat (Figure 5)
+
+Each bulk conclusion was restated as a prediction testable in 16,890 single cells from nine bone
+metastases, of which 810 are malignant (FOLH1 detected in 18.0% of malignant cells versus 0.4% of
+all others).
+
+**The candidates nominated from bulk differential expression are not tumour-cell genes.** Of each
+gene's total expression, the malignant share is 1.0% for PLAUR, 1.4% for SLC16A3, 2.7% for SLC7A5,
+0.8% for MRC2 and 0.8% for VCAN; uPAR draws 71.8% of its expression from myeloid cells, where its
+mean is fourteen-fold higher than in tumour cells. The luminal antigens are genuinely
+tumour-intrinsic: FOLH1 79.6%, STEAP1 71.8%, TACSTD2 71.6% (Figure 5a).
+
+**Epithelial–mesenchymal transition, inflammation and hypoxia are not elevated in malignant
+PSMA-low cells.** All three have negative rank-biserial correlations in malignant cells (−0.13,
+−0.22, −0.32) against weakly positive values in the all-cell, bulk-like comparison (Figure 5b),
+confirming that the phenotype attributed to PSMA-low tumours in crude bulk analysis belongs to
+the biopsy rather than the tumour.
+
+**Surface antigens are retained on PSMA-low tumour cells.** The fraction of malignant cells
+expressing FOLH1 falls from 25.5% in PSMA-high to 0.9% in PSMA-low patients (p<1e-4), while CD276
+(14.5% → 16.0%, p=0.98), STEAP1 (36.4% → 31.1%) and STEAP2 (29.1% → 32.4%) are unchanged
+(Figure 5c).
+
+Two results qualify the bulk analysis rather than confirming it. First, **only 13.7% of CD276
+expression in these metastases comes from malignant cells, against 59.4% from stroma and
+endothelium.** The tumour-cell-specificity criterion applied in §3.3 used single-cell data from
+normal tissues and gave B7-H3 a non-tumour fraction of 0.14; in metastatic tissue it is far
+higher. This materially weakens B7-H3 as a lead nomination and is the single most important
+caveat in this work. Second, **the proliferation signal is not reproduced in malignant cells**
+(ρ=−0.19 with FOLH1 across patients, p=0.63), so of the two programmes that survived adjustment
+in bulk, only the AR axis is confirmed at single-cell resolution — and it is confirmed
+informatively: the FOLH1–AR correlation is ρ=+0.63 in malignant cells but ρ=−0.03 in the
+all-cell view, showing that bulk dilutes genuine tumour signal as well as adding spurious signal.
+
+### Does the prioritisation rule predict clinical activity? (Figure 5d)
+
+Of sixteen surface targets with curated prostate-cancer trial read-outs, eight are informative
+(three with demonstrated activity: STEAP1, CD276, CD46; five tested without meaningful activity:
+TACSTD2, SLC44A4, PSCA, ERBB2, EPCAM). **Enrichment in PSMA-low tumours does not discriminate
+them (AUC 0.47).** Tumour-to-normal contrast separates them completely (AUC 1.00; with three
+active and five inactive targets there are 56 possible arrangements, so perfect separation carries
+an exact two-sided Mann-Whitney p of 0.036), and is the only criterion
+that does: abundance reaches 0.63, the four-part composite 0.60, and tumour-cell specificity is
+inverted at 0.00 because the inactive targets in this set happen to be the most
+epithelial-restricted. The contrast result is robust to dropping any single target (AUC remains
+1.00 in all eight leave-one-out analyses, while enrichment ranges 0.30–0.70), but it is not
+robust to including FOLH1, where contrast falls to AUC 0.80 and p=0.15 — expected, since PSMA's
+own contrast is measured in the disease state where it does not work (Supplementary Table S19b).
+We therefore present contrast as the criterion with external support and the composite as
+exploratory. With eight targets and labels assigned by us, this is a sanity check rather than a
+benchmark.
+
+### Exploratory: the nominated regulatory element holds, but its methylation interpretation does not (Figure 6)
 
 The sequence-level analysis of the FOLH1 locus reproduces in full (Supplementary Tables S16–S17):
 the strongest predicted prostate DNase element is chr11:49,177,981–49,178,322, the promoter/TSS
@@ -349,7 +435,7 @@ element is second, a 4-bp tiling scan localises a sensitive core at 49,178,081�
 effects up to −0.23 log2 and concordant accessibility loss, and no enhancer–promoter contact is
 supported in the only available contact-map context.
 
-Two changes follow from controls that were not previously run (Figure 5). First, the element
+Two changes follow from controls that were not previously run (Figure 6). First, the element
 itself survives a background comparison: the identical scan over a matched gene-body region with
 no predicted DNase peak gives a standard deviation of 0.007 and a maximum effect of 0.029, against
 0.053 and 0.233 for the element (7.1-fold difference in dispersion, Levene p=2.3×10⁻⁸; 13 of 86
@@ -425,7 +511,10 @@ proliferative, AR-axis-low programme that is already present in treatment-naive 
 Three quarters of the transcriptional differences previously attributed to it reflect biopsy
 composition and lineage. The compartment is not covered by the surface antigens most often
 proposed for it; of 36 candidates assessed against pre-specified suitability criteria, only B7-H3
-satisfies all four, and it does so by being retained rather than enriched.
+satisfies all four, and it does so by being retained rather than enriched — though single-cell
+data from metastases show that much of its expression is stromal, so it is a prioritisation for
+testing rather than a solution. Tumour-to-normal contrast, not enrichment, is the criterion that
+tracks clinical activity among targets that have been tried.
 
 ---
 
@@ -481,6 +570,7 @@ implementation; a claim-by-claim replication record accompanies the supplementar
 31. Fosbøl MØ, Kurbegovic S, Johannesen HH, et al. Urokinase-type plasminogen activator receptor (uPAR) PET/MRI of prostate cancer for noninvasive evaluation of aggressiveness. *J Nucl Med* 2021;62:354–9. doi:10.2967/jnumed.120.248120
 32. Raychaudhuri R, Mo G, Tuchayi AM, et al. Genomic correlates of prostate-specific membrane antigen expression and response to 177Lu-PSMA-617. *JCO Precis Oncol* 2024;8:e2300634. doi:10.1200/PO.23.00634
 33. Avsec Ž, Latysheva N, Cheng J, et al. Advancing regulatory variant effect prediction with AlphaGenome. *Nature* 2026. doi:10.1038/s41586-025-10014-0
+34. Kfoury Y, Baryawno N, Severe N, et al. Human prostate cancer bone metastases have an actionable immunosuppressive microenvironment. *Cancer Cell* 2021;39:1464–78. doi:10.1016/j.ccell.2021.09.005
 
 ---
 
@@ -520,9 +610,19 @@ established and newly nominated targets, with the assigned tier.
 discovery-only signature versus the cross-cohort-validated programme. (b) Leading dependencies of
 programme-high models. (c) Effect sizes in primary (TCGA) versus metastatic (SU2C) disease.
 
-![Figure 5](../figures/fig5_alphagenome.png)
+![Figure 5](../figures/fig5_singlecell_validation.png)
 
-**Figure 5. Sequence-level analysis at the FOLH1 locus.**
+**Figure 5. Single-cell validation and the rule test.**
+(a) Share of each target's total expression contributed by each compartment across 16,890 cells
+from nine bone metastases; blue figures give the malignant share. (b) Rank-biserial correlation
+for each programme between PSMA-low and PSMA-high patients, computed on all cells (bulk-like)
+and on malignant cells only. (c) Percentage of malignant cells expressing each target in
+PSMA-low versus PSMA-high patients. (d) Tumour-to-normal contrast against enrichment for eight
+surface targets with prostate-cancer trial read-outs.
+
+![Figure 6](../figures/fig6_alphagenome.png)
+
+**Figure 6. Sequence-level analysis at the FOLH1 locus.**
 (a) Predicted effect on FOLH1 expression of every alternative allele at the cg25346915 cytosine
 and at the four flanking bases; all three substitutions at that cytosine abolish the CpG, but only
 C>T has a substantial effect. (b) 4-bp tiling scan across the nominated gene-body element, with
@@ -538,4 +638,8 @@ tiers · S11 protein-level immunohistochemistry evidence · S12 DepMap dependenc
 programme · S13 TCGA primary-tumour models · S14 programme concordance across cohorts · S15 SU2C
 covariates · S16a–c AlphaGenome variant effects, allele specificity and predicted DNase peaks ·
 S17a–d AlphaGenome tiling scan, matched control region, contact maps and nominated target loci ·
-S18 claim-by-claim replication record of the previous version.
+S18 claim-by-claim replication record of the previous version · S19 curated clinical labels and
+the rule test · S20 single-cell cell-type assignments and programme scores · S21 target
+expression by cell type · S22 retention in malignant cells · S23 programme tests in malignant
+versus all cells. S19b gives the rule test under three label scenarios with leave-one-out
+sensitivity.

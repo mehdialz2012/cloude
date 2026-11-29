@@ -1,0 +1,10 @@
+{
+ "n_active": 4,
+ "n_inactive": 5,
+ "auc_retention_score": 0.45,
+ "auc_abundance": 0.5,
+ "auc_contrast": 0.8,
+ "auc_tumour_specificity": 0.04999999999999999,
+ "auc_n_core": 0.575,
+ "auc_enrichment": 0.35
+}

@@ -1,0 +1,298 @@
+{
+ "n_malignant": 810,
+ "folh1_detect_malignant": 0.18024691358024691,
+ "celltype_fractions": {
+  "PLAUR": {
+   "frac_malignant": 0.0104,
+   "frac_myeloid": 0.7178,
+   "frac_stromal": 0.0652,
+   "frac_lymphoid": 0.08,
+   "pct_malignant_cells_pos": 0.0741,
+   "mean_malignant": 0.1099,
+   "mean_myeloid": 1.542
+  },
+  "CD276": {
+   "frac_malignant": 0.1374,
+   "frac_myeloid": 0.049,
+   "frac_stromal": 0.5936,
+   "frac_lymphoid": 0.0748,
+   "pct_malignant_cells_pos": 0.1432,
+   "mean_malignant": 0.1163,
+   "mean_myeloid": 0.0084
+  },
+  "FOLH1": {
+   "frac_malignant": 0.7955,
+   "frac_myeloid": 0.0112,
+   "frac_stromal": 0.1551,
+   "frac_lymphoid": 0.0249,
+   "pct_malignant_cells_pos": 0.1802,
+   "mean_malignant": 0.2629,
+   "mean_myeloid": 0.0008
+  },
+  "STEAP1": {
+   "frac_malignant": 0.7175,
+   "frac_myeloid": 0.0149,
+   "frac_stromal": 0.1763,
+   "frac_lymphoid": 0.0096,
+   "pct_malignant_cells_pos": 0.3358,
+   "mean_malignant": 0.4908,
+   "mean_myeloid": 0.0021
+  },
+  "TACSTD2": {
+   "frac_malignant": 0.7164,
+   "frac_myeloid": 0.1281,
+   "frac_stromal": 0.0924,
+   "frac_lymphoid": 0.0436,
+   "pct_malignant_cells_pos": 0.1753,
+   "mean_malignant": 0.1725,
+   "mean_myeloid": 0.0062
+  },
+  "SLC16A3": {
+   "frac_malignant": 0.0144,
+   "frac_myeloid": 0.5086,
+   "frac_stromal": 0.1137,
+   "frac_lymphoid": 0.1937,
+   "pct_malignant_cells_pos": 0.0568,
+   "mean_malignant": 0.0585,
+   "mean_myeloid": 0.4171
+  },
+  "SLC7A5": {
+   "frac_malignant": 0.0271,
+   "frac_myeloid": 0.3105,
+   "frac_stromal": 0.0813,
+   "frac_lymphoid": 0.4374,
+   "pct_malignant_cells_pos": 0.063,
+   "mean_malignant": 0.0531,
+   "mean_myeloid": 0.1231
+  },
+  "MRC2": {
+   "frac_malignant": 0.0082,
+   "frac_myeloid": 0.0216,
+   "frac_stromal": 0.815,
+   "frac_lymphoid": 0.0397,
+   "pct_malignant_cells_pos": 0.0086,
+   "mean_malignant": 0.005,
+   "mean_myeloid": 0.0027
+  },
+  "VCAN": {
+   "frac_malignant": 0.0079,
+   "frac_myeloid": 0.7163,
+   "frac_stromal": 0.1357,
+   "frac_lymphoid": 0.0343,
+   "pct_malignant_cells_pos": 0.0617,
+   "mean_malignant": 0.0935,
+   "mean_myeloid": 1.7213
+  },
+  "ADAM19": {
+   "frac_malignant": 0.0109,
+   "frac_myeloid": 0.2328,
+   "frac_stromal": 0.1211,
+   "frac_lymphoid": 0.5232,
+   "pct_malignant_cells_pos": 0.0136,
+   "mean_malignant": 0.0126,
+   "mean_myeloid": 0.0545
+  },
+  "EPCAM": {
+   "frac_malignant": 0.6098,
+   "frac_myeloid": 0.0063,
+   "frac_stromal": 0.0539,
+   "frac_lymphoid": 0.0159,
+   "pct_malignant_cells_pos": 0.3432,
+   "mean_malignant": 0.4133,
+   "mean_myeloid": 0.0009
+  }
+ },
+ "patient_folh1": {
+  "BMET6": 0.0,
+  "BMET7": 0.0,
+  "BMET8": 0.0,
+  "BMET10": 0.0175,
+  "BMET3": 0.0205,
+  "BMET1": 0.061,
+  "BMET5": 0.1847,
+  "BMET11": 0.6934,
+  "BMET2": 0.8881
+ },
+ "psma_low_patients": [
+  "BMET6",
+  "BMET7",
+  "BMET8",
+  "BMET10"
+ ],
+ "psma_high_patients": [
+  "BMET1",
+  "BMET5",
+  "BMET11",
+  "BMET2"
+ ],
+ "programmes": {
+  "EMT": {
+   "malignant_rbc": -0.1285,
+   "malignant_p": 0.0051,
+   "patient_level_p": 0.8857,
+   "allcell_rbc": 0.0249,
+   "mean_low": -0.3784,
+   "mean_high": -0.1828
+  },
+  "inflammation": {
+   "malignant_rbc": -0.2164,
+   "malignant_p": 0.0,
+   "patient_level_p": 0.3429,
+   "allcell_rbc": 0.0361,
+   "mean_low": -0.2166,
+   "mean_high": -0.1975
+  },
+  "hypoxia": {
+   "malignant_rbc": -0.315,
+   "malignant_p": 0.0,
+   "patient_level_p": 0.0286,
+   "allcell_rbc": -0.0023,
+   "mean_low": -0.1369,
+   "mean_high": 0.1443
+  },
+  "proliferation": {
+   "malignant_rbc": -0.0705,
+   "malignant_p": 0.121,
+   "patient_level_p": 0.8857,
+   "allcell_rbc": 0.1181,
+   "mean_low": 0.0378,
+   "mean_high": 0.097
+  },
+  "AR_axis": {
+   "malignant_rbc": -0.0861,
+   "malignant_p": 0.0615,
+   "patient_level_p": 0.3429,
+   "allcell_rbc": 0.1636,
+   "mean_low": 0.7742,
+   "mean_high": 1.1723
+  },
+  "NE": {
+   "malignant_rbc": -0.6766,
+   "malignant_p": 0.0,
+   "patient_level_p": 0.4857,
+   "allcell_rbc": -0.6108,
+   "mean_low": 0.0515,
+   "mean_high": 0.1468
+  }
+ },
+ "programme_correlations": {
+  "EMT": {
+   "rho_malignant_only": -0.1526,
+   "p_mal": 0.6952,
+   "rho_all_cells": 0.2543,
+   "p_all": 0.5091
+  },
+  "inflammation": {
+   "rho_malignant_only": -0.4916,
+   "p_mal": 0.1789,
+   "rho_all_cells": -0.6781,
+   "p_all": 0.0447
+  },
+  "hypoxia": {
+   "rho_malignant_only": 0.7628,
+   "p_mal": 0.0168,
+   "rho_all_cells": 0.4068,
+   "p_all": 0.2772
+  },
+  "proliferation": {
+   "rho_malignant_only": -0.1865,
+   "p_mal": 0.631,
+   "rho_all_cells": -0.1865,
+   "p_all": 0.631
+  },
+  "AR_axis": {
+   "rho_malignant_only": 0.6272,
+   "p_mal": 0.0706,
+   "rho_all_cells": -0.0339,
+   "p_all": 0.931
+  },
+  "NE": {
+   "rho_malignant_only": 0.2712,
+   "p_mal": 0.4802,
+   "rho_all_cells": 0.2204,
+   "p_all": 0.5688
+  }
+ },
+ "retention": {
+  "FOLH1": {
+   "pct_pos_all_malignant": 0.1802,
+   "pct_pos_PSMAlow": 0.0091,
+   "pct_pos_PSMAhigh": 0.2554,
+   "mean_PSMAlow": 0.008,
+   "mean_PSMAhigh": 0.376,
+   "p": 0.0
+  },
+  "CD276": {
+   "pct_pos_all_malignant": 0.1432,
+   "pct_pos_PSMAlow": 0.1598,
+   "pct_pos_PSMAhigh": 0.1446,
+   "mean_PSMAlow": 0.0791,
+   "mean_PSMAhigh": 0.1372,
+   "p": 0.9765
+  },
+  "STEAP1": {
+   "pct_pos_all_malignant": 0.3358,
+   "pct_pos_PSMAlow": 0.3105,
+   "pct_pos_PSMAhigh": 0.3643,
+   "mean_PSMAlow": 0.4851,
+   "mean_PSMAhigh": 0.5202,
+   "p": 0.364
+  },
+  "STEAP2": {
+   "pct_pos_all_malignant": 0.2914,
+   "pct_pos_PSMAlow": 0.3242,
+   "pct_pos_PSMAhigh": 0.2911,
+   "mean_PSMAlow": 0.3347,
+   "mean_PSMAhigh": 0.43,
+   "p": 0.8171
+  },
+  "TACSTD2": {
+   "pct_pos_all_malignant": 0.1753,
+   "pct_pos_PSMAlow": 0.2055,
+   "pct_pos_PSMAhigh": 0.1714,
+   "mean_PSMAlow": 0.1435,
+   "mean_PSMAhigh": 0.1927,
+   "p": 0.5976
+  },
+  "SLC7A5": {
+   "pct_pos_all_malignant": 0.063,
+   "pct_pos_PSMAlow": 0.1233,
+   "pct_pos_PSMAhigh": 0.0411,
+   "mean_PSMAlow": 0.0871,
+   "mean_PSMAhigh": 0.0388,
+   "p": 0.0
+  },
+  "SLC16A3": {
+   "pct_pos_all_malignant": 0.0568,
+   "pct_pos_PSMAlow": 0.1005,
+   "pct_pos_PSMAhigh": 0.0411,
+   "mean_PSMAlow": 0.0836,
+   "mean_PSMAhigh": 0.0499,
+   "p": 0.0019
+  },
+  "PLAUR": {
+   "pct_pos_all_malignant": 0.0741,
+   "pct_pos_PSMAlow": 0.0868,
+   "pct_pos_PSMAhigh": 0.0714,
+   "mean_PSMAlow": 0.1194,
+   "mean_PSMAhigh": 0.1065,
+   "p": 0.4937
+  },
+  "GPC2": {
+   "pct_pos_all_malignant": 0.0148,
+   "pct_pos_PSMAlow": 0.0365,
+   "pct_pos_PSMAhigh": 0.0071,
+   "mean_PSMAlow": 0.0152,
+   "mean_PSMAhigh": 0.0033,
+   "p": 0.0028
+  },
+  "EPCAM": {
+   "pct_pos_all_malignant": 0.3432,
+   "pct_pos_PSMAlow": 0.2831,
+   "pct_pos_PSMAhigh": 0.3804,
+   "mean_PSMAlow": 0.2023,
+   "mean_PSMAhigh": 0.513,
+   "p": 0.0
+  }
+ }
+}

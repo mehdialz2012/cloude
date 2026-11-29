@@ -1,0 +1,17 @@
+{
+ "A_contrast": 0.8,
+ "A_abundance": 0.5,
+ "A_tumour_specificity": 0.05,
+ "A_retention_score": 0.45,
+ "A_enrichment": 0.35,
+ "B_contrast": 1.0,
+ "B_abundance": 0.633,
+ "B_tumour_specificity": 0.0,
+ "B_retention_score": 0.6,
+ "B_enrichment": 0.467,
+ "C_contrast": 1.0,
+ "C_abundance": 0.694,
+ "C_tumour_specificity": 0.0,
+ "C_retention_score": 0.667,
+ "C_enrichment": 0.556
+}

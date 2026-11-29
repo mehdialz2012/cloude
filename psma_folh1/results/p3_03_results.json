@@ -1,0 +1,99 @@
+{
+ "malfrac_vs_immune": -0.3176939872896548,
+ "malfrac_vs_stromal": 0.04265629029314823,
+ "malfrac_vs_hepatocyte": -0.030908261453766937,
+ "malfrac_vs_osteoblast": -0.049572561153470265,
+ "malfrac_vs_NE": -0.002635301398083603,
+ "malfrac_vs_AR": 0.0018788043732434355,
+ "malfrac_vs_folh1": 1.7541035567541832e-05,
+ "model_counts": {
+  "M1 crude": 6438,
+  "M2 marker-based composition + site": 4653,
+  "M2d deconvolved composition + site": 5545,
+  "M3 marker-based + NE": 1557,
+  "M3d deconvolved + NE": 3854
+ },
+ "m3_agreement": 0.800385112914696,
+ "crude": 6438,
+ "survive_deconvolved": 3086,
+ "targets": {
+  "FOLH1": {
+   "beta_M3_marker": 2.7089,
+   "beta_M3_deconvolved": 2.7089,
+   "beta_crude": 2.7089,
+   "shrink_vs_crude_pct": 0.0
+  },
+  "CD276": {
+   "beta_M3_marker": 0.1986,
+   "beta_M3_deconvolved": 0.1836,
+   "beta_crude": 0.3722,
+   "shrink_vs_crude_pct": 50.6814
+  },
+  "STEAP1": {
+   "beta_M3_marker": 0.7902,
+   "beta_M3_deconvolved": 0.9267,
+   "beta_crude": 1.4669,
+   "shrink_vs_crude_pct": 36.829
+  },
+  "STEAP2": {
+   "beta_M3_marker": 0.7812,
+   "beta_M3_deconvolved": 0.9449,
+   "beta_crude": 1.53,
+   "shrink_vs_crude_pct": 38.2433
+  },
+  "TACSTD2": {
+   "beta_M3_marker": 0.2177,
+   "beta_M3_deconvolved": 0.3134,
+   "beta_crude": 0.7651,
+   "shrink_vs_crude_pct": 59.0438
+  },
+  "PLAUR": {
+   "beta_M3_marker": -0.0718,
+   "beta_M3_deconvolved": -0.2303,
+   "beta_crude": -0.3268,
+   "shrink_vs_crude_pct": 29.5312
+  },
+  "SLC16A3": {
+   "beta_M3_marker": -0.2321,
+   "beta_M3_deconvolved": -0.3316,
+   "beta_crude": -0.4175,
+   "shrink_vs_crude_pct": 20.5812
+  },
+  "SLC7A5": {
+   "beta_M3_marker": -0.4722,
+   "beta_M3_deconvolved": -0.5045,
+   "beta_crude": -0.6285,
+   "shrink_vs_crude_pct": 19.7329
+  },
+  "GPC2": {
+   "beta_M3_marker": -0.1903,
+   "beta_M3_deconvolved": -0.1457,
+   "beta_crude": -0.3681,
+   "shrink_vs_crude_pct": 60.4182
+  },
+  "MRC2": {
+   "beta_M3_marker": -0.0699,
+   "beta_M3_deconvolved": -0.3704,
+   "beta_crude": -0.2487,
+   "shrink_vs_crude_pct": -48.9572
+  },
+  "VCAN": {
+   "beta_M3_marker": -0.0188,
+   "beta_M3_deconvolved": -0.3148,
+   "beta_crude": -0.2249,
+   "shrink_vs_crude_pct": -39.9606
+  },
+  "ATP2B4": {
+   "beta_M3_marker": -0.1911,
+   "beta_M3_deconvolved": -0.3664,
+   "beta_crude": -0.3783,
+   "shrink_vs_crude_pct": 3.16
+  },
+  "MUC1": {
+   "beta_M3_marker": -0.4305,
+   "beta_M3_deconvolved": -0.5433,
+   "beta_crude": -0.4681,
+   "shrink_vs_crude_pct": -16.0545
+  }
+ }
+}

@@ -1,3 +1,7 @@
+> **Superseded working draft.** The manuscript of record is
+> `deliverables_v2/manuscript/manuscript_psma_low_v2.md`, which adds the single-cell
+> validation and the rule test. This file is kept for the revision history only.
+
 # What distinguishes PSMA-low metastatic prostate cancer, and which surface targets remain available in it
 
 **Draft v2 — restructured after review.** This replaces the v1.1 manuscript *"An externally
@@ -26,8 +30,9 @@ benchmarked against PSMA's own, tumour-cell specificity from single-cell data, a
 evidence from immunohistochemistry. DepMap was used only for exploratory hypothesis generation,
 and TCGA-PRAD (n=497 tumours) only to ask whether the programme is specific to advanced disease.
 
-**Results.** Of 6,438 genes associated with FOLH1 in crude analysis, 2,140 are explained by tumour
-composition or biopsy site and a further 3,232 by neuroendocrine differentiation; 1,557 remain.
+**Results.** Of 6,438 genes associated with FOLH1 in crude analysis, 2,192 are explained by tumour
+composition or biopsy site and a further 2,893 by neuroendocrine differentiation, leaving 1,353;
+with 152 emergent associations the adjusted model contains 1,557.
 Of these, 251 reproduce in an independent patient cohort, and 191 reproduce in all three. The
 validated programme is narrow: proliferation up (E2F NES +2.9, G2M +2.6), androgen response and
 oxidative phosphorylation down. Epithelial-mesenchymal transition, inflammation and hypoxia —
@@ -139,8 +144,9 @@ hepatocyte score ρ=−0.13, stromal content ρ=−0.11, and biopsy site differs
 levels (Kruskal p=1.2e-7).
 
 Adjusting for these in turn removes most of the apparent programme. Of 6,438 genes associated with
-FOLH1 in crude analysis, 2,140 do not survive adjustment for composition and biopsy site, and a
-further 3,232 do not survive adjustment for neuroendocrine differentiation. **1,557 genes (24%)
+FOLH1 in crude analysis, 2,192 do not survive adjustment for composition and biopsy site, and a
+further 2,893 do not survive adjustment for neuroendocrine differentiation, leaving 1,353 (21%);
+with 152 emergent associations the adjusted model contains **1,557 genes
 remain.** Median effect sizes shrink by 23.5% and a further 35.4% across the two adjustments.
 
 The programme-level consequences are specific. Proliferation (E2F NES +2.9, G2M +2.6) and loss of
