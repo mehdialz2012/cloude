@@ -1,0 +1,1006 @@
+{
+  "generated_utc": "2026-11-29T20:35:09Z",
+  "glycan_geometry": [
+    {
+      "glytoucan_id": "G16476DW",
+      "glycoshape_id": "GS00024",
+      "iupac": "Neu5Ac(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc(b1-2)Man(a1-3)[Gal(b1-4)GlcNAc(b1-2)[Gal(b1-4)GlcNAc(b1-6)]Man(a1-6)]Man(b1-4)GlcNAc(b1-4)[Fuc(a1-6)]GlcNAc",
+      "n_conformers": 5,
+      "n_sialic_per_glycan": 1,
+      "per_conformer": [
+        {
+          "model": 1,
+          "weight": 0.33856614338566143,
+          "extent_A": 34.08983669658745,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 27.85445770428856
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 2,
+          "weight": 0.22637736226377364,
+          "extent_A": 28.758375093179374,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 28.10175732939134
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 3,
+          "weight": 0.20097990200979907,
+          "extent_A": 32.951330428375734,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 28.05091205290837
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 4,
+          "weight": 0.19378062193780624,
+          "extent_A": 28.22502324179734,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 27.294431923013164
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 5,
+          "weight": 0.04029597040295971,
+          "extent_A": 28.126171264500258,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 14.956682319284583
+            }
+          ],
+          "n_sialic": 1
+        }
+      ],
+      "tether_min_A": 14.956682319284583,
+      "tether_max_A": 28.10175732939134,
+      "tether_weighted_mean_A": 27.321673597468262,
+      "tether_weighted_sd_A": 2.5498739975239664,
+      "tether_span_A": 13.145075010106757,
+      "extent_min_A": 28.126171264500258,
+      "extent_max_A": 34.08983669658745,
+      "extent_weighted_mean_A": 31.277298719011625,
+      "note": "multiantennary, CORE-FUCOSYLATED, SLeX-capped -- the closest match to Pang's three genuine ZP N-glycan families"
+    },
+    {
+      "glytoucan_id": "G28600QE",
+      "glycoshape_id": "GS00026",
+      "iupac": "Neu5Ac(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc(b1-2)Man(a1-3)[Gal(b1-4)GlcNAc(b1-2)[Gal(b1-4)GlcNAc(b1-6)]Man(a1-6)]Man(b1-4)GlcNAc(b1-4)GlcNAc",
+      "n_conformers": 5,
+      "n_sialic_per_glycan": 1,
+      "per_conformer": [
+        {
+          "model": 1,
+          "weight": 0.39093909390939097,
+          "extent_A": 32.69170356527784,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 28.500358892477127
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 2,
+          "weight": 0.22032203220322036,
+          "extent_A": 33.23287813295743,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 26.620170754523723
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 3,
+          "weight": 0.16411641164116414,
+          "extent_A": 30.304457823891195,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 28.618827369408415
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 4,
+          "weight": 0.13821382138213822,
+          "extent_A": 30.089630456354893,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 27.295131104283048
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 5,
+          "weight": 0.08640864086408642,
+          "extent_A": 28.779453955904025,
+          "sialic_acids": [
+            {
+              "resid": 8,
+              "tether_A": 27.2724266247065
+            }
+          ],
+          "n_sialic": 1
+        }
+      ],
+      "tether_min_A": 26.620170754523723,
+      "tether_max_A": 28.618827369408415,
+      "tether_weighted_mean_A": 27.832871545751935,
+      "tether_weighted_sd_A": 0.8165049382286192,
+      "tether_span_A": 1.9986566148846912,
+      "extent_min_A": 28.779453955904025,
+      "extent_max_A": 33.23287813295743,
+      "extent_weighted_mean_A": 31.7214554016567,
+      "note": "same architecture without core fucose"
+    },
+    {
+      "glytoucan_id": "G33278DK",
+      "glycoshape_id": "GS00215",
+      "iupac": "Neu5Ac(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc(b1-6)[Gal(b1-3)]GalNAc",
+      "n_conformers": 5,
+      "n_sialic_per_glycan": 1,
+      "per_conformer": [
+        {
+          "model": 1,
+          "weight": 0.2914,
+          "extent_A": 22.29691519022306,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 17.559774286704258
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 2,
+          "weight": 0.2267,
+          "extent_A": 21.029056588444476,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 16.34970550193489
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 3,
+          "weight": 0.2147,
+          "extent_A": 21.799123468616806,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 16.55967858987607
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 4,
+          "weight": 0.19010000000000002,
+          "extent_A": 20.235866697524965,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 16.456014979332025
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 5,
+          "weight": 0.0771,
+          "extent_A": 21.10119622201547,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 16.83676578206159
+            }
+          ],
+          "n_sialic": 1
+        }
+      ],
+      "tether_min_A": 16.34970550193489,
+      "tether_max_A": 17.559774286704258,
+      "tether_weighted_mean_A": 16.80516254704862,
+      "tether_weighted_sd_A": 0.4991499595055182,
+      "tether_span_A": 1.2100687847693692,
+      "extent_min_A": 20.235866697524965,
+      "extent_max_A": 22.29691519022306,
+      "extent_weighted_mean_A": 21.41862051166028,
+      "note": "CORE-2 O-glycan carrying one SLeX -- Pang's O-glycan finding"
+    },
+    {
+      "glytoucan_id": "G45526DW",
+      "glycoshape_id": "GS00206",
+      "iupac": "Neu5Ac(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc(b1-2)Man",
+      "n_conformers": 5,
+      "n_sialic_per_glycan": 1,
+      "per_conformer": [
+        {
+          "model": 1,
+          "weight": 0.273861646234676,
+          "extent_A": 20.92989302409356,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 15.53182799930517
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 2,
+          "weight": 0.2517513134851138,
+          "extent_A": 17.075840037901504,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 14.520594237151592
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 3,
+          "weight": 0.22953152364273205,
+          "extent_A": 19.84058834813121,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 15.767429403678966
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 4,
+          "weight": 0.12773642732049037,
+          "extent_A": 17.654184603090563,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 14.647094899672085
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 5,
+          "weight": 0.11711908931698774,
+          "extent_A": 17.31854049855241,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 15.447059687849983
+            }
+          ],
+          "n_sialic": 1
+        }
+      ],
+      "tether_min_A": 14.520594237151592,
+      "tether_max_A": 15.767429403678966,
+      "tether_weighted_mean_A": 15.208385888040912,
+      "tether_weighted_sd_A": 0.5161326968499576,
+      "tether_span_A": 1.246835166527374,
+      "extent_min_A": 17.075840037901504,
+      "extent_max_A": 20.92989302409356,
+      "extent_weighted_mean_A": 18.86821475095714,
+      "note": "SLeX on a single antenna arm"
+    },
+    {
+      "glytoucan_id": "G33772BZ",
+      "glycoshape_id": "GS00018",
+      "iupac": "Neu5Ac(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc(b1-6)[Neu5Ac(a2-3)Gal(b1-3)]GalNAc",
+      "n_conformers": 5,
+      "n_sialic_per_glycan": 2,
+      "per_conformer": [
+        {
+          "model": 1,
+          "weight": 0.3248324832483248,
+          "extent_A": 22.003959916342332,
+          "sialic_acids": [
+            {
+              "resid": 4,
+              "tether_A": 9.757617588325544
+            },
+            {
+              "resid": 8,
+              "tether_A": 17.746010762985577
+            }
+          ],
+          "n_sialic": 2
+        },
+        {
+          "model": 2,
+          "weight": 0.23752375237523754,
+          "extent_A": 22.679696514724355,
+          "sialic_acids": [
+            {
+              "resid": 4,
+              "tether_A": 10.875706137993982
+            },
+            {
+              "resid": 8,
+              "tether_A": 17.98212245537217
+            }
+          ],
+          "n_sialic": 2
+        },
+        {
+          "model": 3,
+          "weight": 0.19201920192019203,
+          "extent_A": 22.26822520992636,
+          "sialic_acids": [
+            {
+              "resid": 4,
+              "tether_A": 10.593435184112849
+            },
+            {
+              "resid": 8,
+              "tether_A": 17.340851132513652
+            }
+          ],
+          "n_sialic": 2
+        },
+        {
+          "model": 4,
+          "weight": 0.17351735173517355,
+          "extent_A": 19.081112415160707,
+          "sialic_acids": [
+            {
+              "resid": 4,
+              "tether_A": 11.429839631420911
+            },
+            {
+              "resid": 8,
+              "tether_A": 15.73150447350793
+            }
+          ],
+          "n_sialic": 2
+        },
+        {
+          "model": 5,
+          "weight": 0.07210721072107211,
+          "extent_A": 19.754063531334506,
+          "sialic_acids": [
+            {
+              "resid": 4,
+              "tether_A": 11.165338731986594
+            },
+            {
+              "resid": 8,
+              "tether_A": 15.396973826047764
+            }
+          ],
+          "n_sialic": 2
+        }
+      ],
+      "tether_min_A": 9.757617588325544,
+      "tether_max_A": 17.98212245537217,
+      "tether_weighted_mean_A": 13.89035488041906,
+      "tether_weighted_sd_A": 3.40760436554628,
+      "tether_span_A": 8.224504867046626,
+      "extent_min_A": 19.081112415160707,
+      "extent_max_A": 22.679696514724355,
+      "extent_weighted_mean_A": 21.54580890891138,
+      "note": "core-2 O-glycan, two sialic acids"
+    },
+    {
+      "glytoucan_id": "G87205VF",
+      "glycoshape_id": "GS00014",
+      "iupac": "Neu5Ac(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc",
+      "n_conformers": 5,
+      "n_sialic_per_glycan": 1,
+      "per_conformer": [
+        {
+          "model": 1,
+          "weight": 0.29999999999999993,
+          "extent_A": 14.897632764973098,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 11.479444237418464
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 2,
+          "weight": 0.29259999999999997,
+          "extent_A": 16.529025893863196,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 11.516230416242982
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 3,
+          "weight": 0.24539999999999995,
+          "extent_A": 15.731815979091543,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 11.70866081155313
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 4,
+          "weight": 0.12059999999999998,
+          "extent_A": 16.736769282032895,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 11.296107913790483
+            }
+          ],
+          "n_sialic": 1
+        },
+        {
+          "model": 5,
+          "weight": 0.04139999999999999,
+          "extent_A": 13.84894512228278,
+          "sialic_acids": [
+            {
+              "resid": 5,
+              "tether_A": 12.14803379152363
+            }
+          ],
+          "n_sialic": 1
+        }
+      ],
+      "tether_min_A": 11.296107913790483,
+      "tether_max_A": 12.14803379152363,
+      "tether_weighted_mean_A": 11.552026867545583,
+      "tether_weighted_sd_A": 0.1748742917210723,
+      "tether_span_A": 0.851925877733148,
+      "extent_min_A": 13.84894512228278,
+      "extent_max_A": 16.736769282032895,
+      "extent_weighted_mean_A": 15.758071150781037,
+      "note": "standalone SLeX tetrasaccharide (reference)"
+    }
+  ],
+  "primary_design_glycan": {
+    "glytoucan_id": "G16476DW",
+    "glycoshape_id": "GS00024",
+    "iupac": "Neu5Ac(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc(b1-2)Man(a1-3)[Gal(b1-4)GlcNAc(b1-2)[Gal(b1-4)GlcNAc(b1-6)]Man(a1-6)]Man(b1-4)GlcNAc(b1-4)[Fuc(a1-6)]GlcNAc",
+    "n_conformers": 5,
+    "n_sialic_per_glycan": 1,
+    "per_conformer": [
+      {
+        "model": 1,
+        "weight": 0.33856614338566143,
+        "extent_A": 34.08983669658745,
+        "sialic_acids": [
+          {
+            "resid": 8,
+            "tether_A": 27.85445770428856
+          }
+        ],
+        "n_sialic": 1
+      },
+      {
+        "model": 2,
+        "weight": 0.22637736226377364,
+        "extent_A": 28.758375093179374,
+        "sialic_acids": [
+          {
+            "resid": 8,
+            "tether_A": 28.10175732939134
+          }
+        ],
+        "n_sialic": 1
+      },
+      {
+        "model": 3,
+        "weight": 0.20097990200979907,
+        "extent_A": 32.951330428375734,
+        "sialic_acids": [
+          {
+            "resid": 8,
+            "tether_A": 28.05091205290837
+          }
+        ],
+        "n_sialic": 1
+      },
+      {
+        "model": 4,
+        "weight": 0.19378062193780624,
+        "extent_A": 28.22502324179734,
+        "sialic_acids": [
+          {
+            "resid": 8,
+            "tether_A": 27.294431923013164
+          }
+        ],
+        "n_sialic": 1
+      },
+      {
+        "model": 5,
+        "weight": 0.04029597040295971,
+        "extent_A": 28.126171264500258,
+        "sialic_acids": [
+          {
+            "resid": 8,
+            "tether_A": 14.956682319284583
+          }
+        ],
+        "n_sialic": 1
+      }
+    ],
+    "tether_min_A": 14.956682319284583,
+    "tether_max_A": 28.10175732939134,
+    "tether_weighted_mean_A": 27.321673597468262,
+    "tether_weighted_sd_A": 2.5498739975239664,
+    "tether_span_A": 13.145075010106757,
+    "extent_min_A": 28.126171264500258,
+    "extent_max_A": 34.08983669658745,
+    "extent_weighted_mean_A": 31.277298719011625,
+    "note": "multiantennary, CORE-FUCOSYLATED, SLeX-capped -- the closest match to Pang's three genuine ZP N-glycan families"
+  },
+  "density_sweep_inputs": {
+    "sequons_per_repeat": [
+      6.0,
+      8.0,
+      10.0
+    ],
+    "occupancy": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "slex_per_glycan": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "accessibility": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "density_by_contact_depth_nm": {
+    "11": {
+      "subunit_levels_per_um2": [
+        284.51157597706117,
+        479.10223273088576,
+        881.7354191621804
+      ],
+      "summary": {
+        "n_combinations": 576,
+        "min": 42.67673639655918,
+        "p05": 207.94798476018548,
+        "p25": 677.4462278516189,
+        "median": 1707.069455862367,
+        "geometric_mean": 1582.3735667079213,
+        "p75": 3834.839965307896,
+        "p95": 11409.960675697148,
+        "max": 35269.416766487215,
+        "log10_span": 2.9172070776371486
+      },
+      "sensitivity": {
+        "subunits_per_um2": {
+          "levels": [
+            284.51157597706117,
+            479.10223273088576,
+            881.7354191621804
+          ],
+          "geometric_mean_at_low": 912.2631939266867,
+          "geometric_mean_at_high": 2827.212801169223,
+          "fold_effect": 3.0991196619475034
+        },
+        "sequons_per_repeat": {
+          "levels": [
+            6.0,
+            8.0,
+            10.0
+          ],
+          "geometric_mean_at_low": 1212.587789738511,
+          "geometric_mean_at_high": 2020.9796495641829,
+          "fold_effect": 1.666666666666665
+        },
+        "occupancy": {
+          "levels": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "geometric_mean_at_low": 714.9179626682678,
+          "geometric_mean_at_high": 2859.6718506730667,
+          "fold_effect": 3.999999999999994
+        },
+        "slex_per_glycan": {
+          "levels": [
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "geometric_mean_at_low": 714.9179626682678,
+          "geometric_mean_at_high": 2859.6718506730667,
+          "fold_effect": 3.999999999999994
+        },
+        "accessibility": {
+          "levels": [
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "geometric_mean_at_low": 473.24007688267346,
+          "geometric_mean_at_high": 4732.400768826731,
+          "fold_effect": 9.999999999999993
+        }
+      },
+      "nn_spacing_nm_at_median": {
+        "hex": 26.008127665431424,
+        "square": 24.20328998159823,
+        "random": 12.101644990799114
+      }
+    },
+    "25": {
+      "subunit_levels_per_um2": [
+        646.4831069175181,
+        1088.6180139073917,
+        2003.6324132831835
+      ],
+      "summary": {
+        "n_combinations": 576,
+        "min": 96.97246603762773,
+        "p05": 472.50854903184313,
+        "p25": 1539.3506699421296,
+        "median": 3878.8986415051086,
+        "geometric_mean": 3595.5924567818824,
+        "p75": 8713.588569290974,
+        "p95": 25926.20129096989,
+        "max": 80145.29653132735,
+        "log10_span": 2.917229600113331
+      },
+      "sensitivity": {
+        "subunits_per_um2": {
+          "levels": [
+            646.4831069175181,
+            1088.6180139073917,
+            2003.6324132831835
+          ],
+          "geometric_mean_at_low": 2072.895424064477,
+          "geometric_mean_at_high": 6424.484130459849,
+          "fold_effect": 3.099280386206312
+        },
+        "sequons_per_repeat": {
+          "levels": [
+            6.0,
+            8.0,
+            10.0
+          ],
+          "geometric_mean_at_low": 2755.336414675062,
+          "geometric_mean_at_high": 4592.227357791769,
+          "fold_effect": 1.6666666666666663
+        },
+        "occupancy": {
+          "levels": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "geometric_mean_at_low": 1624.492274056277,
+          "geometric_mean_at_high": 6497.969096225103,
+          "fold_effect": 3.9999999999999973
+        },
+        "slex_per_glycan": {
+          "levels": [
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "geometric_mean_at_low": 1624.492274056277,
+          "geometric_mean_at_high": 6497.969096225103,
+          "fold_effect": 3.9999999999999973
+        },
+        "accessibility": {
+          "levels": [
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "geometric_mean_at_low": 1075.332959603399,
+          "geometric_mean_at_high": 10753.329596033995,
+          "fold_effect": 10.000000000000004
+        }
+      },
+      "nn_spacing_nm_at_median": {
+        "hex": 17.253629524716,
+        "square": 16.056311472848158,
+        "random": 8.028155736424079
+      }
+    },
+    "50": {
+      "subunit_levels_per_um2": [
+        1292.487337481167,
+        2176.542630531674,
+        4006.151697475144
+      ],
+      "summary": {
+        "n_combinations": 576,
+        "min": 193.8731006221751,
+        "p05": 944.6783903863238,
+        "p25": 3077.6306507426907,
+        "median": 7754.924024887003,
+        "geometric_mean": 7188.867850943985,
+        "p75": 17421.400547188983,
+        "p95": 51833.87590762506,
+        "max": 160246.06789900575,
+        "log10_span": 2.9172698255971152
+      },
+      "sensitivity": {
+        "subunits_per_um2": {
+          "levels": [
+            1292.487337481167,
+            2176.542630531674,
+            4006.151697475144
+          ],
+          "geometric_mean_at_low": 4144.255370106397,
+          "geometric_mean_at_high": 12845.399103156895,
+          "fold_effect": 3.0995674629063967
+        },
+        "sequons_per_repeat": {
+          "levels": [
+            6.0,
+            8.0,
+            10.0
+          ],
+          "geometric_mean_at_low": 5508.89724240915,
+          "geometric_mean_at_high": 9181.495404015232,
+          "fold_effect": 1.6666666666666634
+        },
+        "occupancy": {
+          "levels": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "geometric_mean_at_low": 3247.93769689969,
+          "geometric_mean_at_high": 12991.750787598761,
+          "fold_effect": 4.000000000000001
+        },
+        "slex_per_glycan": {
+          "levels": [
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "geometric_mean_at_low": 3247.93769689969,
+          "geometric_mean_at_high": 12991.750787598761,
+          "fold_effect": 4.000000000000001
+        },
+        "accessibility": {
+          "levels": [
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "geometric_mean_at_low": 2149.972955853902,
+          "geometric_mean_at_high": 21499.729558539024,
+          "fold_effect": 10.000000000000002
+        }
+      },
+      "nn_spacing_nm_at_median": {
+        "hex": 12.2024183532784,
+        "square": 11.355629812357519,
+        "random": 5.677814906178759
+      }
+    },
+    "70": {
+      "subunit_levels_per_um2": [
+        1808.9460501886708,
+        3046.5413781189595,
+        5607.3658797260005
+      ],
+      "summary": {
+        "n_combinations": 576,
+        "min": 271.3419075283006,
+        "p05": 1322.1862910430234,
+        "p25": 4307.483992788233,
+        "median": 10853.676301132025,
+        "geometric_mean": 10061.994495163228,
+        "p75": 24384.44118810052,
+        "p95": 72547.62977437388,
+        "max": 224294.63518904,
+        "log10_span": 2.917302012239446
+      },
+      "sensitivity": {
+        "subunits_per_um2": {
+          "levels": [
+            1808.9460501886708,
+            3046.5413781189595,
+            5607.3658797260005
+          ],
+          "geometric_mean_at_low": 5800.238165069367,
+          "geometric_mean_at_high": 17979.56195415681,
+          "fold_effect": 3.099797188059395
+        },
+        "sequons_per_repeat": {
+          "levels": [
+            6.0,
+            8.0,
+            10.0
+          ],
+          "geometric_mean_at_low": 7710.601290335579,
+          "geometric_mean_at_high": 12851.002150559296,
+          "fold_effect": 1.6666666666666665
+        },
+        "occupancy": {
+          "levels": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "geometric_mean_at_low": 4546.019193070358,
+          "geometric_mean_at_high": 18184.07677228143,
+          "fold_effect": 4.0
+        },
+        "slex_per_glycan": {
+          "levels": [
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "geometric_mean_at_low": 4546.019193070358,
+          "geometric_mean_at_high": 18184.07677228143,
+          "fold_effect": 4.0
+        },
+        "accessibility": {
+          "levels": [
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "geometric_mean_at_low": 3009.2382409993866,
+          "geometric_mean_at_high": 30092.38240999395,
+          "fold_effect": 10.000000000000027
+        }
+      },
+      "nn_spacing_nm_at_median": {
+        "hex": 10.314454196048079,
+        "square": 9.598681193828382,
+        "random": 4.799340596914191
+      }
+    },
+    "100": {
+      "subunit_levels_per_um2": [
+        2583.05987925716,
+        4350.086686587641,
+        8007.8521157443465
+      ],
+      "summary": {
+        "n_combinations": 576,
+        "min": 387.45898188857404,
+        "p05": 1887.9798507409166,
+        "p25": 6150.9800543649535,
+        "median": 15498.35927554296,
+        "geometric_mean": 14368.221742640753,
+        "p75": 34818.347212018765,
+        "p95": 103592.31649724065,
+        "max": 320314.08462977386,
+        "log10_span": 2.9173503026283916
+      },
+      "sensitivity": {
+        "subunits_per_um2": {
+          "levels": [
+            2583.05987925716,
+            4350.086686587641,
+            8007.8521157443465
+          ],
+          "geometric_mean_at_low": 8282.371103750824,
+          "geometric_mean_at_high": 25676.525542111875,
+          "fold_effect": 3.1001418821337032
+        },
+        "sequons_per_repeat": {
+          "levels": [
+            6.0,
+            8.0,
+            10.0
+          ],
+          "geometric_mean_at_low": 11010.503848107728,
+          "geometric_mean_at_high": 18350.839746846243,
+          "fold_effect": 1.6666666666666694
+        },
+        "occupancy": {
+          "levels": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "geometric_mean_at_low": 6491.576977480355,
+          "geometric_mean_at_high": 25966.30790992147,
+          "fold_effect": 4.000000000000008
+        },
+        "slex_per_glycan": {
+          "levels": [
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "geometric_mean_at_low": 6491.576977480355,
+          "geometric_mean_at_high": 25966.30790992147,
+          "fold_effect": 4.000000000000008
+        },
+        "accessibility": {
+          "levels": [
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "geometric_mean_at_low": 4297.100574234824,
+          "geometric_mean_at_high": 42971.00574234814,
+          "fold_effect": 9.999999999999977
+        }
+      },
+      "nn_spacing_nm_at_median": {
+        "hex": 8.631610248814463,
+        "square": 8.03261843942222,
+        "random": 4.01630921971111
+      }
+    }
+  },
+  "headline_depth_nm": 11,
+  "stage4_projection": {
+    "epitopes_per_um2_plane": 1707.069455862367,
+    "r_outer_um": 78.5,
+    "contact_depth_nm": 11,
+    "assumptions": [
+      "CURVATURE: the zona's outer surface is treated as locally flat over the contact patch. For a patch of 1-10 um2 on a sphere of radius 70-90 um the area correction is <0.1%, so this is not a material approximation.",
+      "COMPLIANCE MISMATCH, and this one IS material: the zona is a soft hydrogel with a kPa-range Young's modulus, while a streptavidin-coated plate is effectively rigid. A compliant surface deforms around the sperm head and can recruit epitopes from a larger area into contact, and it lets bound epitopes move to share load. A rigid plate does neither. The plane-projected density is therefore an UPPER bound on what a rigid surface presents at the same nominal density.",
+      "DIMENSIONALITY: epitopes in the zona are displayed on filaments in a 3D mesh and are reachable from many directions; on a plate they are displayed on one side of a 2D surface. Matching areal density does not match presentation geometry.",
+      "TETHER MOBILITY: zona epitopes sit on glycans attached to a filament that is itself mobile within a hydrated mesh. A biotin-streptavidin-anchored glycan on a plate has a much shorter and stiffer effective tether unless a spacer is deliberately introduced -- which is why Stage 7 reports a tether length.",
+      "ORIENTATION: the native epitope's accessible solid angle is set by the filament surface it projects from; on a plate it is set by the anchor chemistry. Neither is isotropic, and they are not the same."
+    ]
+  }
+}
