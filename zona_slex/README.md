@@ -23,8 +23,9 @@ space. Public data only; no proprietary datasets.
 | Stage | Deliverable | Status |
 |---|---|---|
 | 1 | Data assembly + accession verification + gap report | ✅ **Done** — [`docs/01_stage1_verification.md`](docs/01_stage1_verification.md) |
-| 2 | Mouse filament patch + VALIDATION GATE 1 | ⛔ **Blocked** — no mouse filament template exists; 11 unverified numbers |
-| 3 | Human model, SLeX density, vertical envelope | ⛔ Blocked on Stage 2 + Pang 2011 SI |
+| 1b | Pang 2011 extraction + parameter tracing + filament build | ✅ **Done** — [`docs/02_pang_extraction_traced_params_filament.md`](docs/02_pang_extraction_traced_params_filament.md) |
+| 2 | Filament patch by symmetry + VALIDATION GATE 1 | 🟡 **Partial** — filament built from 8BQU, rise verified, GATE 1(c) passed; GATE 1(a) needs restating, 1(b) evidence is weak |
+| 3 | Human model, SLeX density, vertical envelope | ⛔ Blocked — site occupancy was never measured; needs capacity-bounded sweep |
 | 4 | Mesh-to-plane conversion | ⏳ Pending |
 | 5 | Sperm contact patch | ⛔ Blocked — contact area `NOT FOUND` |
 | 6 | Multivalent adhesion + discrimination map | ⛔ Blocked — kinetics unverified |

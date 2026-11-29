@@ -23,3 +23,5 @@ data/intermediate/
 zona_slex/data/external/
 zona_slex/.venv/
 .venv/
+# Regenerable derived coordinate arrays (rebuild with scripts/build_filament.py)
+zona_slex/data/derived/*.npy

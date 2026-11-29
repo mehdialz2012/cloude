@@ -170,6 +170,60 @@ def test_blocking_parameters_declare_what_they_block():
         assert p.blocks or p.notes, f"{p.param_id} blocks something but does not say what"
 
 
+# --------------------------------------------------------------------------
+# Stage 2 filament construction (needs the cached 8BQU coordinates)
+# --------------------------------------------------------------------------
+def _cif():
+    p = ROOT / "data" / "external" / "structures" / "8bqu.cif"
+    return p if p.exists() else None
+
+
+def test_8bqu_minimal_rise_screw_is_the_left_handed_one():
+    """
+    Two axial screws exist in P 3(2) 2 1 (+1/3 c and +2/3 c). The generator must be the
+    minimal-rise one; picking the other would double the rise and halve every areal
+    density computed downstream.
+    """
+    if _cif() is None:
+        return
+    from zona_slex.filament import load_structure, find_axial_screw, minimal_rise_screw
+    st = load_structure(str(_cif()))
+    ops = find_axial_screw(st)
+    assert len(ops) == 2
+    gen = minimal_rise_screw(ops)
+    assert gen.fold == 3
+    assert gen.handedness == "left"
+    assert abs(gen.twist_deg - (-120.0)) < 1e-6
+    assert abs(gen.rise_A - st.cell.c / 3) < 1e-3
+
+
+def test_built_filament_rise_matches_cell_constant():
+    """The rise realised in the built coordinates must equal c/3 to sub-milliangstrom."""
+    if _cif() is None:
+        return
+    from zona_slex.filament import load_structure, build_filament
+    st = load_structure(str(_cif()))
+    fil = build_filament(st, n_repeats=1)
+    assert fil["n_subunits"] == 3
+    predicted = st.cell.c / 3
+    assert abs(fil["mean_axial_step_A"] - predicted) < 1e-3
+    # every step must be equal, not just the mean
+    import numpy as np
+    assert np.allclose(fil["axial_steps_A"], predicted, atol=1e-3)
+
+
+def test_filament_radius_is_physically_plausible():
+    """Measured diameter must land in the nanometre range expected of a ZP filament."""
+    if _cif() is None:
+        return
+    from zona_slex.filament import load_structure, build_filament, filament_radius
+    st = load_structure(str(_cif()))
+    fil = build_filament(st, n_repeats=1)
+    rad = filament_radius(fil["coords"])
+    d_nm = rad["diameter_p99_A"] / 10.0
+    assert 5.0 < d_nm < 25.0, f"implausible filament diameter {d_nm} nm"
+
+
 def test_filament_rise_parameter_matches_the_arithmetic():
     """The stored 158 A parameter must equal c/3 computed from the stored cell constant."""
     by_id = {p.param_id: p for p in ALL_PARAMS}

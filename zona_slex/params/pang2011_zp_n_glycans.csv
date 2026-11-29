@@ -1,0 +1,13 @@
+family,n_slex_antennae,mz_values,carries_extended_slex_lex_antenna,note,source,source_doi,locator,confidence
+biantennary,0,2966.6,False,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+biantennary,1,3140.7; 3589.9; 3764.0,True,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+biantennary,2,3314.8; 3764.0; 3938.1,True,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+triantennary,0,3777.1,False,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+triantennary,1,3951.2,False,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+triantennary,2,4125.2; 4574.8; 4748.6,True,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+triantennary,3,4299.3; 4748.6; 4922.6,True,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+tetraantennary,0,4587.5,False,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+tetraantennary,1,4761.6,False,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+tetraantennary,2,4935.8; 5384.9; 5559.0,True,,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+tetraantennary,3,5109.4; 5559.0; 5733.1,True,major portion of 5733.1,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim
+tetraantennary,4,5733.1,False,minor portion of 5733.1,"Pang et al., Science 2011, 333:1761-1764",10.1126/science.1207438,p.1762 col.1 (verbatim m/z assignments),primary_verbatim

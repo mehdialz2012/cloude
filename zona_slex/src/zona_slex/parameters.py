@@ -134,6 +134,44 @@ FILAMENT = [
         verification="Arithmetic in-repo.",
     ),
     Param(
+        param_id="fil.rise_realised_in_built_coords", stage="2",
+        name="Helical rise realised in the filament actually built by symmetry propagation",
+        value=157.973, unit="angstrom", confidence="derived",
+        source="Filament generated from PDB 8BQU by applying its own screw operator",
+        source_id="PDB:8BQU",
+        derivation="7 asymmetric units generated with the -x+y,-x,z+1/3 operator; axial "
+                   "displacement between consecutive subunit centroids measured in the "
+                   "built Cartesian coordinates. All six steps = 157.973 A.",
+        verification="scripts/build_filament.py. |realised - predicted from c/3| = "
+                     "0.0000 A. This is the self-consistency check that the propagation "
+                     "was performed correctly rather than merely asserted.",
+        notes="gemmi supplies the space-group operators, so the operator list is not "
+              "hand-typed. Two axial screws exist (+2/3 c, right-handed, 315.946 A and "
+              "+1/3 c, left-handed, 157.973 A); they describe the same physical helix, and "
+              "the minimal-rise one is the subunit-to-neighbour step. Selecting the wrong "
+              "one would double the rise and halve every areal density.",
+    ),
+    Param(
+        param_id="fil.deposited_glycan_is_buried", stage="2,3 (accessible layer)",
+        name="Radial position of the experimentally resolved fZP3 N-glycan in the filament",
+        value="buried: glycan tip 4.87 A INSIDE the outermost protein atom",
+        unit="categorical", confidence="derived",
+        source="Chain D of PDB 8BQU (7-sugar N-glycan: NAG-NAG-BMA-MAN-NAG-GAL-MAN)",
+        source_id="PDB:8BQU",
+        derivation="Radial distance from the screw axis: glycan max r = 56.35 A; protein "
+                   "p95 r = 50.18 A, protein max r = 61.22 A. Tip is +6.17 A beyond the "
+                   "protein p95 surface but -4.87 A relative to the outermost protein atom.",
+        verification="scripts/build_filament.py",
+        notes="DIRECTLY RELEVANT TO THE ACCESSIBLE-LAYER DEFINITION. The only "
+              "experimentally resolved N-glycan on an egg-coat filament does NOT reach the "
+              "filament's outer surface -- consistent with the source paper reporting it as "
+              "architectural and protected from digestion in the native complex. So an "
+              "occupied sequon does not imply a presented epitope, and Stage 3 must not "
+              "treat occupancy as sufficient for accessibility. Caveat: this is a short "
+              "structural fish glycan, not a human bi-/tri-/tetra-antennary SLeX glycan, "
+              "which are far longer and may well project; it is a caution, not a rule.",
+    ),
+    Param(
         param_id="fil.architecture", stage="2,3",
         name="Filament architecture",
         value="two interlocking protofilaments; type I = ZP3, type II = ZP1/ZP2/ZP4; "
@@ -250,6 +288,138 @@ GLYCAN = [
               "which is what the vertical-envelope calculation in Stage 3 needs. "
               "MD: GLYCAM_06j, GROMACS, 300 K, 1 bar, 150 mM salt. Licence CC BY 4.0.",
     ),
+    # --- from Pang et al. 2011 Science (user-supplied PDF; see src/zona_slex/pang2011.py) ---
+    Param(
+        param_id="glyc.slex_per_n_glycan_max", stage="3",
+        name="Maximum SLeX epitopes carried by one human ZP N-glycan",
+        value=4, unit="epitopes/glycan", confidence="primary_verbatim",
+        value_low=0, value_high=4,
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1762 col.1, verbatim m/z assignments per antenna count",
+        verification="Every assigned species transcribed into src/zona_slex/pang2011.py "
+                     "with its m/z; bounds computed from that table, not asserted.",
+        notes="Per family: biantennary 0-2, triantennary 0-3, tetraantennary 0-4. This is "
+              "the factor that converts occupied sequons into epitopes. The MOLAR weighting "
+              "is NOT available (it lives only in the Fig. 1 peak intensities), so Stage 3 "
+              "must sweep it rather than use a mean.",
+    ),
+    Param(
+        param_id="glyc.extended_antenna_adds_epitope", stage="3",
+        name="Does the extended sialyl-Lewis-x-Lewis-x antenna add a second epitope?",
+        value="no -- the Lewis-x is internal; one terminal SLeX per antenna",
+        unit="categorical", confidence="primary_verbatim",
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1762 col.2, sequence NeuAca2-3Galb1-4(Fuca1-3)GlcNAcb1-3Galb1-4"
+                       "(Fuca1-3)GlcNAc; found in 8 species (p.1763 col.1)",
+        verification="Sequence transcribed verbatim; the internal position of the Lewis-x "
+                     "is read directly from that sequence.",
+        notes="GEOMETRICALLY IMPORTANT and easy to get wrong. The extended antenna roughly "
+              "DOUBLES the tether length of the terminal epitope without increasing epitope "
+              "count. It therefore raises the vertical envelope (Stage 3) and the required "
+              "synthetic tether length (Stage 7), not the density.",
+    ),
+    Param(
+        param_id="glyc.o_glycan_core2_slex", stage="3",
+        name="SLeX epitopes per core-2 O-glycan on human ZP",
+        value=1, unit="epitopes/glycan", confidence="primary_verbatim",
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1763 col.1: 'a limited number of core 1 and core 2 O-glycans were "
+                       "observed, the latter carrying a single sialyl-Lewis-x epitope'",
+        verification="Verbatim quotation from the supplied PDF.",
+        notes="Confirms the brief exactly: core-1 carries none, core-2 carries exactly one. "
+              "'A limited number' is not quantified, so the O-glycan contribution to total "
+              "density stays bounded, not point-estimated.",
+    ),
+    Param(
+        param_id="glyc.slex_sulfation", stage="3",
+        name="Sulfation of SLeX on human ZP",
+        value="trace on N-glycans; none detected on O-glycans; MECA-79 negative",
+        unit="categorical", confidence="primary_verbatim",
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1763 col.1",
+        verification="Verbatim quotation from the supplied PDF.",
+        notes="Rules out 6-sulfo-SLeX as a design target, so GlycoShape GS00805 should NOT "
+              "be used for the human surface. Matters for Stage 6 too: sulfation strongly "
+              "modulates selectin binding, so the proxy kinetics must be the UNSULFATED ones.",
+    ),
+    Param(
+        param_id="glyc.slex_density_vs_somatic", stage="3 (sanity check)",
+        name="ZP SLeX epitope density relative to somatic-cell selectin-ligand levels",
+        value=100.0, unit="fold (lower bound)", confidence="primary_verbatim",
+        value_low=100.0, value_high=None,
+        source="Pang et al., Science 2011, 333:1761, citing Babu et al., Glycoconj. J. 26:975",
+        source_id="doi:10.1126/science.1207438",
+        source_locator="p.1761 col.2: 'at least two orders of magnitude higher than levels "
+                       "of selectin-ligand expressed on somatic cells'",
+        verification="Verbatim quotation from the supplied PDF.",
+        notes="A RELATIVE anchor, and the only density statement in the paper. Useful as an "
+              "order-of-magnitude cross-check on the Stage 3 absolute density. The somatic "
+              "baseline (<1% of N-glycans carrying SLeX, never more than one antenna) is "
+              "their ref. 11, which has not itself been retrieved.",
+    ),
+    Param(
+        param_id="rec.receptor_identity", stage="6",
+        name="Identity of the human sperm SLeX receptor",
+        value="unidentified lectin; human spermatozoa do NOT express selectins",
+        unit="categorical", confidence="primary_verbatim",
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1764 col.2",
+        verification="Verbatim quotation from the supplied PDF.",
+        is_assumption=False,
+        notes="This is the formal justification for the brief's instruction to use "
+              "selectin-SLeX kinetics as an EXPLICIT PROXY and to label all absolute "
+              "Stage 6 outputs uncertain. The receptor is not a selectin, so selectin "
+              "rate constants carry no claim to be the right ones.",
+    ),
+    Param(
+        param_id="adh.slex_inhibition_free", stage="6",
+        name="Free SLeX oligosaccharide concentrations that significantly inhibit sperm-ZP binding",
+        value=None, unit="uM", confidence="primary_verbatim",
+        value_low=100.0, value_high=500.0,
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1763 col.2 (Fig. 4A): significant at 100, 200 and 500 uM",
+        verification="Verbatim; p-values transcribed in src/zona_slex/pang2011.py.",
+        notes="NOT a Kd and must never be reported as one -- these are competition-assay "
+              "inhibitory concentrations in a hemizona assay. They do, however, bracket the "
+              "weak monovalent potency the brief expects (sub-mM to mM) with a real "
+              "measurement on the real system, which is stronger than the selectin proxy.",
+    ),
+    Param(
+        param_id="sperm.slex_binds_head", stage="5",
+        name="Localisation of SLeX-BSA binding on capacitated human spermatozoa",
+        value="sperm HEAD", unit="categorical", confidence="primary_verbatim",
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1763 col.2 (Fig. 4B)",
+        verification="Verbatim quotation from the supplied PDF.",
+        notes="Supports the Stage 5 premise that the head is the contact patch. Note the "
+              "paper reports head binding without resolving acrosomal vs postacrosomal "
+              "distribution, so the brief's 20%-over-the-acrosomal-cap topography (a mouse "
+              "ZP3 figure) remains unverified and species-mismatched.",
+    ),
+    Param(
+        param_id="prov.pang_sample_size", stage="1,3",
+        name="Number of human oocytes pooled for the ZP glycomics",
+        value=195, unit="oocytes", confidence="primary_verbatim",
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1761 col.3",
+        verification="Verbatim quotation from the supplied PDF.",
+        notes="The entire human ZP glycome rests on ONE pooled preparation of 195 oocytes, "
+              "analysed once. There is no replicate and no inter-individual variance, so no "
+              "Stage 3 uncertainty band can be derived from biological scatter -- the "
+              "uncertainty has to be imposed as an assumption and said to be such.",
+    ),
+    Param(
+        param_id="glyc.contaminant_family_excluded", stage="3",
+        name="Non-core-fucosylated, a2-6 sialylated N-glycan family",
+        value="excluded as follicular-fluid contamination",
+        unit="categorical", confidence="primary_verbatim",
+        source="Pang et al., Science 2011, 333:1761", source_id="doi:10.1126/science.1207438",
+        source_locator="p.1762 col.3 - p.1763 col.1",
+        verification="Verbatim quotation from the supplied PDF.",
+        notes="One of four observed N-glycan families is not ZP. Including it would dilute "
+              "the apparent SLeX fraction; the three core-fucosylated families (Fig. 1 "
+              "yellow/green/pink) are the genuine ZP glycome.",
+    ),
     Param(
         param_id="slex.rotatable_bonds", stage="3,7",
         name="Rotatable bonds in the SLeX tetrasaccharide",
@@ -262,6 +432,177 @@ GLYCAN = [
 ]
 
 # ===========================================================================
+# STAGE 6  ADHESION AND RECEPTOR PARAMETERS TRACED TO PRIMARY SOURCES.
+# Each of these was an UNVERIFIED_BRIEF assertion and has now been checked
+# against the paper that reports it. Where the brief rounded or restated a
+# value, the measured value is recorded and the difference noted.
+# ===========================================================================
+ADHESION = [
+    Param(
+        param_id="adh.shear_threshold_site_density", stage="6",
+        name="L-selectin site density at which the shear-threshold effect is maximal",
+        value=800.0, unit="sites/um2", confidence="primary_verbatim",
+        source="Greenberg, Brunk & Hammer, Biophys J 2000, 79:2391-2402",
+        source_id="PMID:11053118; doi:10.1016/S0006-3495(00)76484-8",
+        source_locator="Abstract: 'At a density of L-selectin of 800 sites/microm(2), the "
+                       "rolling flux of sLe(x) coated microspheres goes through a clear "
+                       "maximum with respect to shear stress at 0.7 dyne/cm(2)'",
+        verification="Abstract retrieved from Europe PMC/PMC1301126 and quoted.",
+        notes="CONFIRMS the brief. Cell-free system: sLeX-coated microspheres on an "
+              "L-selectin substrate -- i.e. the ligand-density-titration geometry this "
+              "project is building, which makes it the single most transferable anchor.",
+    ),
+    Param(
+        param_id="adh.rolling_flux_max_shear", stage="6,7",
+        name="Wall shear stress at maximum rolling flux",
+        value=0.7, unit="dyn/cm2", confidence="primary_verbatim",
+        value_low=0.7, value_high=1.2,
+        source="Greenberg et al., Biophys J 2000, 79:2391 (0.7); cf. Rodgers/Hammer, "
+               "Langmuir 2002, 18:5881 (1.2 at reduced site densities)",
+        source_id="PMID:11053118; doi:10.1021/la015766j",
+        source_locator="Abstract, as quoted above",
+        verification="0.7 quoted verbatim from the Biophys J abstract. The 1.2 dyn/cm2 "
+                     "figure comes from the companion Langmuir study at reduced site "
+                     "density and has NOT been read in full text.",
+        notes="Reported as a RANGE, not a point value: two studies from the same lab give "
+              "0.7 and 1.2 dyn/cm2 under different site densities. Stage 7's wash-shear "
+              "recommendation must sweep this range rather than pick one.",
+    ),
+    Param(
+        param_id="adh.shear_threshold_vanishes", stage="6",
+        name="L-selectin site density at which the shear-threshold effect disappears",
+        value=None, unit="sites/um2", confidence="UNVERIFIED_BRIEF",
+        value_low=1500.0, value_high=2000.0,
+        source="Project brief; the Greenberg 2000 abstract says only that the effect "
+               "'gradually diminishes with increasing L-selectin site density'",
+        source_id="PMID:11053118",
+        blocks="Upper bound of the Stage 6 density sweep",
+        verification="Abstract retrieved; it does NOT state a disappearance density. The "
+                     "1500-2000 figure would be in the figures, which are not open access.",
+        notes="PARTIALLY verified. The qualitative behaviour (effect weakens as density "
+              "rises) is confirmed; the specific 1500-2000 endpoint is not. Treat the "
+              "upper end of the sweep as soft.",
+    ),
+    Param(
+        param_id="adh.stable_rolling_min_shear", stage="6,7",
+        name="Minimum wall shear stress for stable rolling on L-selectin",
+        value=0.4, unit="dyn/cm2", confidence="primary_cited",
+        source="Reported for neutrophils on purified L-selectin substrates; exact primary "
+               "citation not yet pinned down",
+        source_locator="quoted as 'shear stress above a threshold level of ~0.4 dyn/cm2 was "
+                       "required for stable rolling on L-selectin'",
+        verification="Located in secondary sources only; the originating paper has NOT yet "
+                     "been retrieved and read.",
+        blocks="Lower bound of the Stage 7 rinse protocol",
+        notes="One citation step removed. Pin to the primary before it sets a protocol "
+              "parameter that an experimenter will actually dial in.",
+    ),
+    Param(
+        param_id="adh.fut5_zp_kd", stage="6",
+        name="Sperm FUT5 - solubilized human ZP dissociation constant",
+        value=42.82, unit="nM", confidence="primary_verbatim",
+        source="Chiu et al., J Cell Sci 2007, 120:33-44",
+        source_id="doi:10.1242/jcs.03258",
+        source_locator="Kd 42.82 pmol/ml by Scatchard analysis (1 pmol/ml = 1 nM)",
+        verification="Value located in the paper record; unit conversion is explicit.",
+        notes="The brief's '~50 nM' is a rounding of 42.82 nM. FUT5 is a CANDIDATE receptor, "
+              "not an established one -- Pang 2011 states the human sperm SLeX receptor is "
+              "an unidentified lectin. Do not let this Kd masquerade as the receptor's.",
+    ),
+    Param(
+        param_id="rec.mouse_zp3_bmax", stage="6",
+        name="Mouse sperm ZP3 receptor Bmax",
+        value=185000.0, unit="sites/sperm", confidence="primary_verbatim",
+        source="Kerr, Hanna, Shaper & Wright, Biol Reprod 2002, 66:1585-1595",
+        source_id="PMID:12021035; doi:10.1095/biolreprod66.6.1585",
+        source_locator="Abstract: 'B(max) approximately 185 000 sites per sperm; "
+                       "K(d) approximately 67 nM'",
+        verification="Abstract retrieved from Europe PMC and quoted.",
+        notes="CONFIRMS the brief exactly. Measured on living, capacitated, acrosome-intact "
+              "mouse sperm by quantitative image analysis of fluorochrome-labelled ZP3.",
+    ),
+    Param(
+        param_id="rec.mouse_zp3_kd", stage="6",
+        name="Mouse sperm ZP3 receptor Kd",
+        value=67.0, unit="nM", confidence="primary_verbatim",
+        source="Kerr et al., Biol Reprod 2002, 66:1585", source_id="PMID:12021035",
+        source_locator="Abstract, as quoted above",
+        verification="Abstract retrieved and quoted.",
+    ),
+    Param(
+        param_id="rec.mouse_zp2_bmax", stage="6",
+        name="Mouse sperm ZP2 receptor Bmax",
+        value=500000.0, unit="sites/sperm", confidence="primary_verbatim",
+        source="Kerr et al., Biol Reprod 2002, 66:1585", source_id="PMID:12021035",
+        source_locator="Abstract: 'ZP2 (B(max) approximately 500 000 sites per sperm; "
+                       "K(d) approximately 200 nM)'",
+        verification="Abstract retrieved and quoted.",
+    ),
+    Param(
+        param_id="rec.mouse_zp2_kd", stage="6",
+        name="Mouse sperm ZP2 receptor Kd",
+        value=200.0, unit="nM", confidence="primary_verbatim",
+        source="Kerr et al., Biol Reprod 2002, 66:1585", source_id="PMID:12021035",
+        source_locator="Abstract, as quoted above",
+        verification="Abstract retrieved and quoted.",
+    ),
+    Param(
+        param_id="rec.zp3_acrosomal_fraction", stage="5,6",
+        name="Fraction of mouse sperm ZP3 binding sites over the acrosomal cap",
+        value=0.20, unit="fraction", confidence="primary_verbatim",
+        source="Kerr et al., Biol Reprod 2002, 66:1585", source_id="PMID:12021035",
+        source_locator="Abstract: 'Approximately 20% of the ZP3 binding sites were found "
+                       "over the acrosomal cap, and the remaining sites were located over "
+                       "the postacrosomal region of the head. In contrast, ZP2 binding "
+                       "sites were detected only over the postacrosomal region.'",
+        verification="Abstract retrieved and quoted.",
+        notes="CONFIRMS the brief. Directly constrains Stage 5: if only ~20% of receptors "
+              "sit on the apical/acrosomal cap, the receptors available to a flat-plate "
+              "contact patch are a minority of Bmax. MOUSE, not human -- species transfer "
+              "is an assumption.",
+    ),
+    # --- the mouse sperm-ZP binding kinetics, which the brief did not include ---
+    Param(
+        param_id="adh.mouse_zp_kon", stage="6",
+        name="On-rate for 125I-ZP association to the mouse sperm surface",
+        value=3.2e6, unit="M-1 min-1", confidence="primary_verbatim",
+        source="Thaler & Cardullo, J Biol Chem 1996, 271:23289-23297",
+        source_id="PMID:8798528; doi:10.1074/jbc.271.38.23289",
+        source_locator="Abstract",
+        verification="Abstract retrieved from Europe PMC and quoted.",
+        notes="NOT in the brief. A real on-rate for the actual sperm-ZP system, which is a "
+              "better Stage 6 anchor than a selectin proxy for the association step.",
+    ),
+    Param(
+        param_id="adh.mouse_zp_koff_high_affinity", stage="6",
+        name="Off-rate of the high-affinity mouse sperm-ZP interaction",
+        value=0.0023, unit="min-1", confidence="primary_verbatim",
+        source="Thaler & Cardullo, J Biol Chem 1996, 271:23289", source_id="PMID:8798528",
+        source_locator="Abstract: biphasic dissociation, koff 0.161 min-1 (low affinity) "
+                       "and 0.0023 min-1 (high affinity); Kd 50 nM and 0.72 nM respectively",
+        verification="Abstract retrieved and quoted.",
+        notes="NOT in the brief, and important: dissociation is BIPHASIC, with a bond "
+              "lifetime of ~7 min for the high-affinity state. The authors conclude the "
+              "initial adhesion 'is a high affinity event which is sufficient to tether a "
+              "sperm to the extracellular matrix'. Beware a coincidence: their low-affinity "
+              "Kd is also ~50 nM, the number the brief attaches to FUT5. Different "
+              "measurements, different systems -- do not merge them.",
+    ),
+    Param(
+        param_id="adh.mouse_zp_hill_coefficient", stage="6",
+        name="Hill coefficient of mouse sperm-ZP binding",
+        value=1.72, unit="dimensionless", confidence="primary_verbatim",
+        source="Thaler & Cardullo, J Biol Chem 1996, 271:23289", source_id="PMID:8798528",
+        source_locator="Abstract",
+        verification="Abstract retrieved and quoted.",
+        notes="NOT in the brief. Direct experimental evidence of MULTIVALENT/cooperative "
+              "engagement in the real system (n > 1), which is the central premise of the "
+              "Stage 6 multivalent adhesion model. Strongest single justification the "
+              "project has for modelling adhesion as multivalent rather than 1:1.",
+    ),
+]
+
+# ===========================================================================
 # ASSERTIONS TAKEN FROM THE PROJECT BRIEF THAT ARE NOT YET TRACED TO A SOURCE.
 # These are listed so that nothing silently enters a calculation unverified.
 # The brief's STRUCTURAL assertions were largely mischaracterised on checking, so
@@ -269,22 +610,51 @@ GLYCAN = [
 # ===========================================================================
 UNVERIFIED = [
     Param(param_id="gate1.mouse_zp3_functional_density", stage="2 (GATE 1a)",
-          name="Mouse ZP3 functional sperm-binding site density",
-          value=300.0, unit="molecules/um2", confidence="UNVERIFIED_BRIEF",
-          source="Project brief (primary source not yet identified)",
-          blocks="GATE 1(a)",
-          notes="Brief also states ~30,000 sites per zona and >1e9 total ZP3 copies. "
-                "Must be traced to the original saturation-binding paper. NOTE the brief's "
-                "own warning: this is a FUNCTIONAL density, not a structural one."),
+          name="Mouse ZP3 'functional sperm-binding site density' as framed by the brief",
+          value=None, unit="molecules/um2", confidence="NOT_FOUND",
+          source="No source found that reports a ZONA-side ZP3 site density of ~300/um2",
+          source_id="cf. PMID:8798528 (Thaler & Cardullo 1996)",
+          blocks="GATE 1(a) AS WRITTEN -- the gate needs restating, see notes",
+          verification="Traced the '~30,000 sites' figure to Thaler & Cardullo, J Biol Chem "
+                       "1996, 271:23289 (abstract retrieved): 'the saturation binding "
+                       "isotherm revealed that there are approximately 30,000 binding "
+                       "sites, ascribed to ZP3, with an EC50 of 1.29 nM'. Those are sites "
+                       "on the SPERM, titrated with solubilized ZP. Searched for a "
+                       "zona-side 300/um2 figure and did not find one.",
+          notes="CATEGORY-ERROR WARNING. The brief asks for a computed ZONA structural "
+                "ligand density to be compared against ~300 molecules/um2, expecting the "
+                "structural number to exceed it so the ratio gives a 'productively-engaged "
+                "fraction'. But the 30,000 figure is sites PER SPERM, and 30,000 divided by "
+                "a mouse sperm head area of order 100 um2 is ~300/um2 -- i.e. 300/um2 is a "
+                "SPERM-SIDE RECEPTOR density, not a zona ligand density. Dividing a zona "
+                "ligand density by it does not yield an engaged fraction; it divides two "
+                "sides of the same interaction. Compare also Kerr 2002's 185,000 "
+                "sites/sperm, ~6x higher than Thaler's 30,000 for the same quantity. "
+                "PROPOSED RESTATEMENT: (i) validate zona structural density against the "
+                "zona-side copy number (the brief's >1e9 ZP3 copies, still to be traced) "
+                "divided by zona surface area; (ii) carry 300/um2 and 185,000 sites/sperm "
+                "into STAGE 6 as the receptor-side density, where they belong."),
     Param(param_id="gate1.pore_exclusion_size", stage="2 (GATE 1b)",
-          name="Nanoparticle size excluded by the human zona",
-          value=None, unit="nm", confidence="UNVERIFIED_BRIEF",
+          name="Nanoparticle size excluded by the zona pellucida",
+          value=None, unit="nm", confidence="primary_cited",
           value_low=40.0, value_high=100.0,
-          source="Project brief (primary source not yet identified)",
-          blocks="GATE 1(b) -- the hard geometry gate",
-          notes="Stated as 'impermeable to 40-100 nm nanoparticles'. Value left None "
-                "because the brief gives a range whose endpoints mean different things "
-                "(smallest excluded vs largest tested). Needs the primary paper."),
+          source="Hum Reprod 2022, 37(Suppl 1), abstract P-257 -- CONFERENCE ABSTRACT ONLY",
+          source_id="doi:10.1093/humrep/deac107.247",
+          source_locator="'ZPs of all species and stages blocked efficiently the pass of "
+                         "100 nm-sized nanospheres'; 40 nm blocked in all species except "
+                         "rabbit zygotes lacking ZP4",
+          blocks="GATE 1(b) -- and this is the brief's HARD geometry gate",
+          verification="Located the supporting study; it is a conference abstract, not a "
+                       "peer-reviewed full paper, and was not retrievable in full.",
+          notes="WEAK EVIDENCE FOR A HARD GATE. The 100 nm exclusion is reported, and 40 nm "
+                "exclusion is ZP4-dependent -- which matters here because ZP4 was Pang "
+                "2011's most abundant human ZP protein. Counter-evidence exists: ~28 nm ZnO "
+                "particles may cross, though that is an inference from observed particles "
+                "rather than a controlled permeability test. Older work frames permeability "
+                "in molecular weight (mouse oocytes permeable to ~170 kDa), which does not "
+                "map cleanly onto a particle diameter. RECOMMENDATION: keep (b) as a gate "
+                "but demote it from pass/fail to a graded check, and treat a modelled pore "
+                "above ~100 nm as a hard failure while 40-100 nm is flagged for review."),
     Param(param_id="gate1.zona_thickness", stage="2 (GATE 1c)",
           name="Human zona pellucida thickness",
           value=None, unit="um", confidence="UNVERIFIED_BRIEF",
@@ -293,40 +663,37 @@ UNVERIFIED = [
           blocks="GATE 1(c)",
           notes="Brief: 10-31 um, typically 13-18 um."),
     Param(param_id="gate1.filament_diameter", stage="2 (GATE 1c)",
-          name="Zona filament diameter",
-          value=None, unit="nm", confidence="UNVERIFIED_BRIEF",
-          value_low=10.0, value_high=14.0,
-          source="Project brief (primary source not yet identified)",
-          blocks="GATE 1(c)",
-          notes="Can be cross-checked directly against the deposited filament models."),
+          name="Egg-coat filament diameter",
+          value=10.9, unit="nm", confidence="derived",
+          value_low=10.07, value_high=12.24,
+          source="Measured from the filament built by symmetry propagation of PDB 8BQU",
+          source_id="PDB:8BQU",
+          source_locator="7 asymmetric units generated by the -x+y,-x,z+1/3 screw operator",
+          derivation="Radial distance of all 66,430 atoms from the 3(2) screw axis at "
+                     "Cartesian x=y=0; diameter = 2r. p95 = 10.07 nm, p99 = 10.94 nm, "
+                     "max (single outermost atom) = 12.24 nm.",
+          verification="scripts/build_filament.py. GATE 1(c) PASSES: the measured diameter "
+                       "falls inside the brief's quoted 10-14 nm range, and this is now a "
+                       "measurement from coordinates rather than a quoted figure.",
+          notes="Value reported as the p99; the range spans p95 to the outermost atom. The "
+                "maximum is one atom (a side chain or glycan tip) and is not a sensible "
+                "diameter on its own. Medaka filament -- the mammalian diameter is assumed "
+                "equal, which is part of the cross-species assumption."),
     Param(param_id="glyc.slex_fraction_of_n_glycans", stage="3",
           name="Fraction of human ZP N-glycans carrying terminal SLeX",
           value=0.85, unit="fraction", confidence="UNVERIFIED_BRIEF",
           source="Project brief, attributed to 'one review'",
           blocks="Stage 3 SLeX epitope density",
-          notes="A single-source review figure driving the headline epitope count. Must be "
-                "traced and given an uncertainty range before use."),
-    Param(param_id="adh.shear_threshold_site_density", stage="6",
-          name="L-selectin site density at which the shear-threshold effect appears",
-          value=800.0, unit="sites/um2", confidence="UNVERIFIED_BRIEF",
-          source="Project brief (primary source not yet identified)",
-          blocks="Stage 6 adhesion model calibration",
-          notes="Brief also states the effect disappears at 1500-2000 sites/um2."),
-    Param(param_id="adh.rolling_flux_max_shear", stage="6",
-          name="Wall shear stress at maximum rolling flux",
-          value=0.7, unit="dyn/cm2", confidence="UNVERIFIED_BRIEF",
-          source="Project brief (primary source not yet identified)",
-          blocks="Stage 6 / Stage 7 wash-shear recommendation"),
-    Param(param_id="adh.stable_rolling_min_shear", stage="6",
-          name="Minimum shear for stable rolling",
-          value=0.4, unit="dyn/cm2", confidence="UNVERIFIED_BRIEF",
-          source="Project brief (primary source not yet identified)",
-          blocks="Stage 6 / Stage 7"),
-    Param(param_id="adh.fut5_zp_kd", stage="6",
-          name="Sperm FUT5 - solubilized ZP dissociation constant",
-          value=50.0, unit="nM", confidence="UNVERIFIED_BRIEF",
-          source="Project brief (primary source not yet identified)",
-          blocks="Stage 6 absolute affinity scale"),
+          notes="STILL UNVERIFIED after reading Pang 2011 in full. The 85% figure is NOT in "
+                "that paper. What Pang 2011 does say is qualitative -- SLeX is 'the dominant "
+                "antenna sequence' and 'the most abundant terminal sequence' -- plus the "
+                "quantitative statement that OTHER antigens are 'substantially less than 1% "
+                "of the glycome' (p.1764 col.1), which bounds competitors, not SLeX itself. "
+                "Note the three genuine ZP families all contain members with ZERO SLeX "
+                "antennae (m/z 2966.6, 3777.1, 4587.5), so the fraction is strictly below 1 "
+                "and cannot be inferred from the family assignment alone. Resolve either by "
+                "finding the review the brief means, or by digitising the Fig. 1 peak "
+                "intensities -- which would make it a derived value with stated error."),
     Param(param_id="adh.monovalent_slex_affinity", stage="6",
           name="Monovalent SLeX-selectin affinity",
           value=None, unit="M", confidence="UNVERIFIED_BRIEF",
@@ -335,13 +702,6 @@ UNVERIFIED = [
           blocks="Stage 6 -- sets the multivalency requirement",
           notes="Range is the brief's qualitative statement rendered numerically; both "
                 "endpoints need a primary source."),
-    Param(param_id="rec.mouse_zp3_bmax", stage="6",
-          name="Mouse sperm ZP3 receptor Bmax",
-          value=185000.0, unit="sites/sperm", confidence="UNVERIFIED_BRIEF",
-          source="Project brief (primary source not yet identified)",
-          blocks="Stage 6 receptor-density scale",
-          notes="Brief pairs this with Kd ~67 nM, and ZP2 ~500,000 sites/sperm at Kd ~200 nM; "
-                "~20% of ZP3 sites over the acrosomal cap, ZP2 sites postacrosomal only."),
     Param(param_id="sperm.contact_patch_area", stage="5",
           name="Human sperm apical/acrosomal contact area",
           value=None, unit="um2", confidence="NOT_FOUND",
@@ -360,7 +720,7 @@ UNVERIFIED = [
                 "capacity range, never a single nominal ratio."),
 ]
 
-ALL_PARAMS: list[Param] = FILAMENT + SEQUONS + GLYCAN + UNVERIFIED
+ALL_PARAMS: list[Param] = FILAMENT + SEQUONS + GLYCAN + ADHESION + UNVERIFIED
 
 
 def to_csv(path: Path, params: list[Param] | None = None) -> Path:

@@ -1,0 +1,119 @@
+{
+  "generated_utc": "2026-11-29T20:13:09Z",
+  "deposited_n_glycan": {
+    "chain": "D",
+    "residues": [
+      "NAG",
+      "NAG",
+      "BMA",
+      "MAN",
+      "NAG",
+      "GAL",
+      "MAN"
+    ],
+    "n_atoms": 162,
+    "protein_radius_A": {
+      "r_median_A": 38.58917355348186,
+      "r_p95_A": 50.180569431250724,
+      "r_p99_A": 54.60050335847833,
+      "r_max_A": 61.22436686873046
+    },
+    "glycan_radius_A": {
+      "r_median_A": 45.75262316544473,
+      "r_p95_A": 54.4319077592722,
+      "r_p99_A": 55.701613636370574,
+      "r_max_A": 56.350989165242694
+    },
+    "glycan_tip_minus_protein_p95_A": 6.17041973399197,
+    "glycan_tip_minus_protein_max_A": -4.873377703487769,
+    "surface_presented": false,
+    "verdict": "BURIED -- the glycan does not reach the filament's outer surface",
+    "axial_span_A": 13.373549999999994
+  },
+  "pdb_id": "8BQU",
+  "space_group": "P 32 2 1",
+  "cell": {
+    "a": 59.059,
+    "b": 59.059,
+    "c": 473.919,
+    "alpha": 90.0,
+    "beta": 90.0,
+    "gamma": 120.0
+  },
+  "asu_chains": [
+    [
+      "A",
+      298
+    ],
+    [
+      "B",
+      165
+    ],
+    [
+      "C",
+      159
+    ],
+    [
+      "D",
+      7
+    ]
+  ],
+  "axial_screw_operations": [
+    {
+      "triplet": "-y,x-y,z+2/3",
+      "fold": 3,
+      "frac_translation": 0.6666666666666666,
+      "rise_A": 315.94599999999997,
+      "twist_deg": 120.00000000000001,
+      "handedness": "right"
+    },
+    {
+      "triplet": "-x+y,-x,z+1/3",
+      "fold": 3,
+      "frac_translation": 0.3333333333333333,
+      "rise_A": 157.97299999999998,
+      "twist_deg": -120.00000000000001,
+      "handedness": "left"
+    }
+  ],
+  "generator": {
+    "triplet": "-x+y,-x,z+1/3",
+    "fold": 3,
+    "rise_A": 157.97299999999998,
+    "twist_deg": -120.00000000000001,
+    "handedness": "left"
+  },
+  "rise_predicted_from_cell_A": 157.97299999999998,
+  "rise_realised_in_built_coords_A": 157.9729999999996,
+  "rise_axial_steps_A": [
+    157.9729999999994,
+    157.97299999999902,
+    157.97299999999962,
+    157.9729999999998,
+    157.97300000000115,
+    157.97299999999868
+  ],
+  "rise_consistent": true,
+  "n_subunits_built": 7,
+  "n_atoms_built": 66430,
+  "radial": {
+    "r_max_A": 61.22436686873048,
+    "r_p99_A": 54.70310121313771,
+    "r_p95_A": 50.339276974100464,
+    "r_median_A": 38.741249099555525,
+    "diameter_max_A": 122.44873373746096,
+    "diameter_p99_A": 109.40620242627541,
+    "diameter_p95_A": 100.67855394820093,
+    "n_atoms": 66430
+  },
+  "gate1c_filament_diameter": {
+    "brief_range_nm": [
+      10.0,
+      14.0
+    ],
+    "measured_p95_nm": 10.067855394820093,
+    "measured_p99_nm": 10.940620242627542,
+    "measured_max_nm": 12.244873373746096,
+    "within_brief_range": true
+  }
+}

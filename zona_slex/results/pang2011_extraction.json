@@ -1,0 +1,241 @@
+{
+  "generated_utc": "2026-11-29T20:05:32Z",
+  "citation": "Pang et al., Science 2011, 333:1761-1764",
+  "doi": "10.1126/science.1207438",
+  "pmid": 21852454,
+  "n_glycan_species": [
+    {
+      "family": "biantennary",
+      "n_slex_antennae": 0,
+      "mz_values": "2966.6",
+      "carries_extended_slex_lex_antenna": false,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "biantennary",
+      "n_slex_antennae": 1,
+      "mz_values": "3140.7; 3589.9; 3764.0",
+      "carries_extended_slex_lex_antenna": true,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "biantennary",
+      "n_slex_antennae": 2,
+      "mz_values": "3314.8; 3764.0; 3938.1",
+      "carries_extended_slex_lex_antenna": true,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "triantennary",
+      "n_slex_antennae": 0,
+      "mz_values": "3777.1",
+      "carries_extended_slex_lex_antenna": false,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "triantennary",
+      "n_slex_antennae": 1,
+      "mz_values": "3951.2",
+      "carries_extended_slex_lex_antenna": false,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "triantennary",
+      "n_slex_antennae": 2,
+      "mz_values": "4125.2; 4574.8; 4748.6",
+      "carries_extended_slex_lex_antenna": true,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "triantennary",
+      "n_slex_antennae": 3,
+      "mz_values": "4299.3; 4748.6; 4922.6",
+      "carries_extended_slex_lex_antenna": true,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "tetraantennary",
+      "n_slex_antennae": 0,
+      "mz_values": "4587.5",
+      "carries_extended_slex_lex_antenna": false,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "tetraantennary",
+      "n_slex_antennae": 1,
+      "mz_values": "4761.6",
+      "carries_extended_slex_lex_antenna": false,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "tetraantennary",
+      "n_slex_antennae": 2,
+      "mz_values": "4935.8; 5384.9; 5559.0",
+      "carries_extended_slex_lex_antenna": true,
+      "note": "",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "tetraantennary",
+      "n_slex_antennae": 3,
+      "mz_values": "5109.4; 5559.0; 5733.1",
+      "carries_extended_slex_lex_antenna": true,
+      "note": "major portion of 5733.1",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    },
+    {
+      "family": "tetraantennary",
+      "n_slex_antennae": 4,
+      "mz_values": "5733.1",
+      "carries_extended_slex_lex_antenna": false,
+      "note": "minor portion of 5733.1",
+      "source": "Pang et al., Science 2011, 333:1761-1764",
+      "source_doi": "10.1126/science.1207438",
+      "locator": "p.1762 col.1 (verbatim m/z assignments)",
+      "confidence": "primary_verbatim"
+    }
+  ],
+  "extended_antenna_iupac": "NeuAc(a2-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc(b1-3)Gal(b1-4)[Fuc(a1-3)]GlcNAc",
+  "extended_antenna_adds_epitope": false,
+  "statements": {
+    "slex_is_dominant": {
+      "quote": "sialyl-Lewis-x is the dominant antenna sequence",
+      "locator": "p.1761 col.2"
+    },
+    "slex_density_vs_somatic": {
+      "quote": "This epitope is present at densities that are at least two orders of magnitude higher than levels of selectin-ligand expressed on somatic cells",
+      "locator": "p.1761 col.2 (their ref. 11 = Babu et al., Glycoconj. J. 26, 975 (2009))"
+    },
+    "somatic_comparator": {
+      "quote": "fewer than 1% of the N-glycans carry sialyl-Lewis-x and none has been found to carry more than one sialyl-Lewis-x antenna",
+      "locator": "p.1763 col.1 -- this describes SOMATIC cells, NOT the ZP"
+    },
+    "o_glycan_cores": {
+      "quote": "A limited number of core 1 and core 2 O-glycans were observed (fig. S4), the latter carrying a single sialyl-Lewis-x epitope",
+      "locator": "p.1763 col.1"
+    },
+    "n_glycan_sulfation": {
+      "quote": "Only trace levels of sulfated N-glycans were observed",
+      "locator": "p.1763 col.1"
+    },
+    "o_glycan_sulfation": {
+      "quote": "No sulfated O-glycans were detected in the MS experiments ... [MECA-79] No immunoreactivity was observed",
+      "locator": "p.1763 col.1"
+    },
+    "other_antigens_below_1pct": {
+      "quote": "only the sialyl-Lewis-x antigen is expressed at physicochemically confirmable levels on ZP ... other antigens must be substantially less than 1% of the glycome",
+      "locator": "p.1764 col.1"
+    },
+    "contaminant_family": {
+      "quote": "we concluded that this fourth glycan family was largely derived from the follicular fluid constituents that copurify with ZP",
+      "locator": "p.1762 col.3 / p.1763 col.1"
+    },
+    "receptor_not_a_selectin": {
+      "quote": "Because human spermatozoa do not express selectins, the major egg-binding protein is very likely a lectin with a binding specificity that overlaps with the selectins",
+      "locator": "p.1764 col.2 -- the basis for using selectin kinetics only as a PROXY"
+    },
+    "sperm_head_localisation": {
+      "quote": "Fluorescently labeled sialyl-Lewis-x-BSA was bound to the head of capacitated spermatozoa but not to the hemizona",
+      "locator": "p.1763 col.2 (Fig. 4B)"
+    },
+    "sample": {
+      "quote": "ZP from 195 unfertilized human oocytes was isolated for glycan sequencing",
+      "locator": "p.1761 col.3"
+    },
+    "zp_abundance_order": {
+      "quote": "Human ZP4 was identified as the top hit in the Mascot search ... ZP1, ZP2, and ZP3 were third, fifth, and sixth, respectively",
+      "locator": "p.1761 col.3 -- RANK ORDER ONLY, not stoichiometry"
+    }
+  },
+  "inhibition": {
+    "free_slex_oligosaccharide_uM": {
+      "significant_at": [
+        100.0,
+        200.0,
+        500.0
+      ],
+      "p_values": [
+        0.0019,
+        3.2e-05,
+        6.9e-09
+      ],
+      "locator": "p.1763 col.2 (Fig. 4A)"
+    },
+    "slex_bsa_conjugate_mM": {
+      "significant_at": [
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "p_values": [
+        0.00033,
+        9.4e-06,
+        3.7e-08,
+        1.2e-07
+      ],
+      "locator": "p.1763 col.2 (Fig. 4A)"
+    },
+    "negative_controls": {
+      "no_significant_inhibition": [
+        "Lewis-x",
+        "sialyl-N-acetyllactosamine",
+        "Lewis-x-BSA",
+        "sialyl-N-acetyllactosamine-BSA",
+        "BSA"
+      ],
+      "exception": "sialyl-N-acetyllactosamine oligosaccharide showed inhibition at the highest concentration only",
+      "locator": "p.1763 col.2"
+    }
+  },
+  "slex_per_glycan_bounds": {
+    "min": 0,
+    "max": 4,
+    "max_biantennary": 2,
+    "max_triantennary": 3,
+    "max_tetraantennary": 4
+  },
+  "unweighted_mean_slex_per_glycan": 1.5833333333333333
+}
