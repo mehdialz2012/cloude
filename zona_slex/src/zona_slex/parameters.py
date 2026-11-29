@@ -603,6 +603,149 @@ ADHESION = [
 ]
 
 # ===========================================================================
+# ZONA-SCALE AND SPERM MORPHOMETRY (Stages 2, 4, 5)
+# ===========================================================================
+MORPHOMETRY = [
+    Param(
+        param_id="zona.mouse_protein_mass", stage="2 (GATE 1a)",
+        name="Total glycoprotein mass per mouse zona pellucida",
+        value=3.5, unit="ng/zona", confidence="primary_cited",
+        value_low=3.0, value_high=4.8,
+        source="Reviews citing ~3.5 ng (most common figure); Bleil & Wassarman, Dev Biol "
+               "1980, 76:185 report 4.8 ng (>=80% of zona dry weight)",
+        source_id="doi:10.1016/0012-1606(80)90371-1",
+        source_locator="'~3.5 ng of glycoprotein' in later reviews; '4.8 ng of protein' in "
+                       "the 1980 primary",
+        blocks="",
+        verification="Located in secondary reviews and the 1980 abstract; the primary "
+                     "table was not retrieved in full.",
+        notes="Range spans the 1980 primary (4.8 ng) and the modern review consensus "
+              "(~3.5 ng). This is the quantity that converts a structural model into an "
+              "absolute copy number, so the ~40% spread propagates directly into the "
+              "GATE 1(a) copy-number check and must be swept.",
+    ),
+    Param(
+        param_id="zona.mouse_zp_mass_fractions", stage="2",
+        name="Mass fractions of ZP1 : ZP2 : ZP3 in the mouse zona",
+        value="36 : 47 : 17 %", unit="percent of total zona protein",
+        confidence="primary_verbatim",
+        source="Bleil & Wassarman, Dev Biol 1980, 76:185",
+        source_id="doi:10.1016/0012-1606(80)90371-1",
+        source_locator="'ZP1, ZP2, and ZP3 represent about 36, 47, and 17%, respectively, "
+                       "of the total protein of the zona pellucida'; apparent MW 200,000 / "
+                       "120,000 / 83,000 on SDS-PAGE",
+        verification="Quoted from the paper record.",
+        notes="STOICHIOMETRY WARNING. Converted to molar terms these fractions give a "
+              "type-II : type-I ratio of roughly 3-4 : 1, NOT the 1:1 implied by a "
+              "ZP3/ZP1-type heteropolymer. Possible explanations: the apparent MWs are "
+              "SDS-PAGE estimates for heavily glycosylated proteins, the percentages are "
+              "staining-based rather than stoichiometric, and ZP1's 200 kDa band is a "
+              "disulfide-linked dimer. Do not use these fractions to set filament "
+              "stoichiometry; use them only for the mass-based copy-number cross-check.",
+    ),
+    Param(
+        param_id="zona.mouse_thickness", stage="2",
+        name="Mouse zona pellucida thickness",
+        value=6.2, unit="um", confidence="primary_cited",
+        source="Reviews of mouse ZP structure ('the mouse egg ZP is ~6.2 um thick')",
+        verification="Located in review text; primary measurement not retrieved.",
+        notes="MOUSE, and much thinner than human. The brief's 10-31 um is a HUMAN figure; "
+              "using it for the mouse GATE-1 model would inflate the zona volume ~3x and "
+              "deflate the predicted volume fraction and copy number correspondingly.",
+    ),
+    Param(
+        param_id="gate1.zona_thickness_human", stage="2 (GATE 1c)",
+        name="Human zona pellucida thickness",
+        value=17.0, unit="um", confidence="primary_cited",
+        value_low=11.0, value_high=25.0,
+        source="Sci Rep 2026 (ICSI oocytes, measured): 11-25 um; reviews give 15-20 um, "
+               "clinical normal 17-18 um, mature oocytes 15.2 +/- 2.8 um",
+        source_id="doi:10.1038/s41598-026-36595-y",
+        source_locator="'ZP thickness ranging from 11 to 25 um', oocyte diameter 135-180 um",
+        verification="Range located across several independent sources that agree; one "
+                     "ICSI cohort reports ~37 um, which is a methodological outlier and is "
+                     "excluded.",
+        notes="CONFIRMS the brief's 'typically 13-18 um' and sits inside its 10-31 um "
+              "bound. GATE 1(c) PASSES on thickness. The same source gives oocyte diameter "
+              "135-180 um, which is needed to build the zona as a spherical shell.",
+    ),
+    Param(
+        param_id="oocyte.human_diameter", stage="2,4",
+        name="Human oocyte diameter including zona",
+        value=157.0, unit="um", confidence="primary_cited",
+        value_low=135.0, value_high=180.0,
+        source="Sci Rep 2026 (ICSI oocytes, measured alongside ZP thickness)",
+        source_id="doi:10.1038/s41598-026-36595-y",
+        verification="Quoted from the same measurement set as the thickness.",
+    ),
+    Param(
+        param_id="sperm.head_length", stage="5",
+        name="Human sperm head length (WHO reference, Papanicolaou-stained)",
+        value=4.2, unit="um", confidence="primary_cited",
+        value_low=3.7, value_high=4.7,
+        source="WHO laboratory manual 5th/6th editions, as cited in Asian J Androl 2024",
+        source_locator="L: 3.7-4.7 um",
+        verification="WHO values reached through a 2024 morphometric study that cites them; "
+                     "the WHO manual page itself was not retrieved.",
+        notes="Stain-dependent: Papanicolaou gives the smallest heads, Wright-Giemsa the "
+              "largest, and the WHO reference values are Papanicolaou-based. The looser "
+              "'4-5 x 2.5-3.5 um' figure common in secondary sources is NOT the WHO "
+              "reference.",
+    ),
+    Param(
+        param_id="sperm.head_width", stage="5",
+        name="Human sperm head width (WHO reference, Papanicolaou-stained)",
+        value=2.85, unit="um", confidence="primary_cited",
+        value_low=2.5, value_high=3.2,
+        source="WHO laboratory manual 5th/6th editions, as cited in Asian J Androl 2024",
+        source_locator="W: 2.5-3.2 um",
+        verification="As above.",
+    ),
+    Param(
+        param_id="sperm.head_thickness", stage="5",
+        name="Human sperm head thickness",
+        value=None, unit="um", confidence="primary_cited",
+        value_low=0.25, value_high=1.5,
+        source="ScienceDirect overview (~1.5 um for a 5 x 3 um head); near-field optical "
+               "study of a single head (~250 nm frontal, ~950 nm posterior)",
+        verification="Two independent sources with different methods and different scopes "
+                     "(whole-head average vs local regional measurement).",
+        notes="Value left None because the sources measure different things. The head is a "
+              "flattened spatula, and crucially the APICAL/frontal region -- the part that "
+              "would touch a plate first -- is the thinnest (~250 nm). That asymmetry "
+              "matters for the Stage 5 contact-area estimate far more than the mean.",
+    ),
+    Param(
+        param_id="sperm.acrosome_head_fraction", stage="5",
+        name="Fraction of the sperm head area covered by the acrosome",
+        value=0.55, unit="fraction", confidence="primary_cited",
+        value_low=0.40, value_high=0.70,
+        source="WHO morphology criteria, as reported consistently across clinical sources",
+        source_locator="acrosome covers 40-70% of the head; <30% or >70% is scored abnormal",
+        verification="Consistent across multiple independent clinical sources.",
+        notes="Defines the acrosomal sub-area of the projected head area for Stage 5.",
+    ),
+    Param(
+        param_id="adh.monovalent_slex_selectin_kd", stage="6",
+        name="Monovalent SLeX - E-selectin dissociation constant",
+        value=None, unit="M", confidence="primary_verbatim",
+        value_low=1.07e-4, value_high=2.0e-3,
+        source="Fluorescence polarization: 107 +/- 26 uM (fluorescent sLeX) and 120 +/- 31 "
+               "uM (free sugar), Biochemistry 1995; transferred-NOE NMR: ~1.1-2.0 mM, 1994",
+        source_id="PMID:7530048 (fluorescence); doi:10.1021/bi00201a004 (NMR)",
+        verification="Both values located in the paper records. They disagree by roughly "
+                     "an order of magnitude, which is a method difference, not a "
+                     "reconcilable discrepancy.",
+        notes="CONFIRMS the brief's 'sub-millimolar to millimolar', now with numbers and an "
+              "honest method-dependent spread of ~20x. Value left None deliberately: there "
+              "is no single defensible point estimate, and Stage 6 must sweep the range. "
+              "Reassuring cross-check: Pang 2011's functional inhibition by free SLeX at "
+              "100-500 uM sits right on the fluorescence-polarization Kd, which is the "
+              "closer method to a true equilibrium constant.",
+    ),
+]
+
+# ===========================================================================
 # ASSERTIONS TAKEN FROM THE PROJECT BRIEF THAT ARE NOT YET TRACED TO A SOURCE.
 # These are listed so that nothing silently enters a calculation unverified.
 # The brief's STRUCTURAL assertions were largely mischaracterised on checking, so
@@ -655,13 +798,6 @@ UNVERIFIED = [
                 "map cleanly onto a particle diameter. RECOMMENDATION: keep (b) as a gate "
                 "but demote it from pass/fail to a graded check, and treat a modelled pore "
                 "above ~100 nm as a hard failure while 40-100 nm is flagged for review."),
-    Param(param_id="gate1.zona_thickness", stage="2 (GATE 1c)",
-          name="Human zona pellucida thickness",
-          value=None, unit="um", confidence="UNVERIFIED_BRIEF",
-          value_low=10.0, value_high=31.0,
-          source="Project brief (primary source not yet identified)",
-          blocks="GATE 1(c)",
-          notes="Brief: 10-31 um, typically 13-18 um."),
     Param(param_id="gate1.filament_diameter", stage="2 (GATE 1c)",
           name="Egg-coat filament diameter",
           value=10.9, unit="nm", confidence="derived",
@@ -694,14 +830,6 @@ UNVERIFIED = [
                 "and cannot be inferred from the family assignment alone. Resolve either by "
                 "finding the review the brief means, or by digitising the Fig. 1 peak "
                 "intensities -- which would make it a derived value with stated error."),
-    Param(param_id="adh.monovalent_slex_affinity", stage="6",
-          name="Monovalent SLeX-selectin affinity",
-          value=None, unit="M", confidence="UNVERIFIED_BRIEF",
-          value_low=1e-4, value_high=1e-2,
-          source="Project brief: 'sub-millimolar to millimolar'",
-          blocks="Stage 6 -- sets the multivalency requirement",
-          notes="Range is the brief's qualitative statement rendered numerically; both "
-                "endpoints need a primary source."),
     Param(param_id="sperm.contact_patch_area", stage="5",
           name="Human sperm apical/acrosomal contact area",
           value=None, unit="um2", confidence="NOT_FOUND",
@@ -720,7 +848,8 @@ UNVERIFIED = [
                 "capacity range, never a single nominal ratio."),
 ]
 
-ALL_PARAMS: list[Param] = FILAMENT + SEQUONS + GLYCAN + ADHESION + UNVERIFIED
+ALL_PARAMS: list[Param] = (FILAMENT + SEQUONS + GLYCAN + ADHESION
+              + MORPHOMETRY + UNVERIFIED)
 
 
 def to_csv(path: Path, params: list[Param] | None = None) -> Path:
