@@ -1,0 +1,11 @@
+tau_dyn_cm2,fixture,factor,medium,viscosity_dyn_s_cm2,flow_mL_min,flow_uL_min,formula,label
+0.4,sticky-Slide I 0.2 Luer,330.4,medium 37 C,0.0072,0.1681463545870326,168.1463545870326,tau = eta * factor * Phi  (manufacturer channel factor),stable-rolling floor
+0.4,mu-Slide I 0.2 Luer,512.9,medium 37 C,0.0072,0.10831654426897165,108.31654426897165,tau = eta * factor * Phi  (manufacturer channel factor),stable-rolling floor
+1.2,sticky-Slide I 0.2 Luer,330.4,medium 37 C,0.0072,0.5044390637610977,504.4390637610977,tau = eta * factor * Phi  (manufacturer channel factor),rolling-flux max
+1.2,mu-Slide I 0.2 Luer,512.9,medium 37 C,0.0072,0.32494963280691497,324.94963280691496,tau = eta * factor * Phi  (manufacturer channel factor),rolling-flux max
+5.412016838531009,sticky-Slide I 0.2 Luer,330.4,medium 37 C,0.0072,2.275027255906565,2275.027255906565,tau = eta * factor * Phi  (manufacturer channel factor),slip-bond ridge
+5.412016838531009,mu-Slide I 0.2 Luer,512.9,medium 37 C,0.0072,1.46552740368791,1465.52740368791,tau = eta * factor * Phi  (manufacturer channel factor),slip-bond ridge
+20.0,sticky-Slide I 0.2 Luer,330.4,medium 37 C,0.0072,8.407317729351629,8407.31772935163,tau = eta * factor * Phi  (manufacturer channel factor),mid scan
+20.0,mu-Slide I 0.2 Luer,512.9,medium 37 C,0.0072,5.4158272134485825,5415.827213448582,tau = eta * factor * Phi  (manufacturer channel factor),mid scan
+78.6805190375672,sticky-Slide I 0.2 Luer,330.4,medium 37 C,0.0072,33.074606132956355,33074.60613295635,tau = eta * factor * Phi  (manufacturer channel factor),catch-bond ridge
+78.6805190375672,mu-Slide I 0.2 Luer,512.9,medium 37 C,0.0072,21.306004808595784,21306.004808595782,tau = eta * factor * Phi  (manufacturer channel factor),catch-bond ridge

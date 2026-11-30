@@ -1,0 +1,4 @@
+input_fragmentation_pct,recovered_fragmentation_pct,change_pct_points,retained_fraction_of_input,enrichment_high_capacity,scenario,frag_low_pct,frag_high_pct
+16.0,10.05497251374313,-5.945027486256871,0.50025,1.743128435782109,high-capacity sperm have LOWER fragmentation,24.0,8.0
+16.0,16.0,0.0,0.50025,1.743128435782109,no association between capacity and fragmentation,16.0,16.0
+16.0,21.945027486256873,5.945027486256873,0.50025,1.743128435782109,high-capacity sperm have HIGHER fragmentation,8.0,24.0

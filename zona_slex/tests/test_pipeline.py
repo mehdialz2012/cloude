@@ -422,6 +422,111 @@ def test_rinse_flow_rate_scales_with_shear():
     assert abs(b / a - 10.0) < 1e-6
 
 
+
+# --------------------------------------------------------------------------
+# Stage 8 kit specification
+# --------------------------------------------------------------------------
+def test_coating_series_holds_total_biotin_constant():
+    """Only the SLeX:filler ratio may vary; total biotin must stay fixed."""
+    from zona_slex.kit import coating_series
+    lv = coating_series([76.0, 740.0, 7249.0], 60_000.0, total_biotin_nM=1000.0)
+    for x in lv:
+        assert abs((x.ligand_nM + x.filler_nM) - 1000.0) < 1e-6
+        assert abs((x.ligand_volume_uL_per_mL + x.filler_volume_uL_per_mL) - 100.0) < 1e-6
+
+
+def test_coating_fraction_is_target_over_saturation():
+    from zona_slex.kit import coating_series
+    lv = coating_series([6000.0], 60_000.0)[0]
+    assert abs(lv.ligand_mole_fraction - 0.1) < 1e-9
+
+
+def test_coating_rejects_target_above_saturation():
+    """A target the surface cannot hold must raise, not silently clip to 100%."""
+    from zona_slex.kit import coating_series
+    try:
+        coating_series([70_000.0], 60_000.0)
+    except ValueError as e:
+        assert "exceeds" in str(e)
+    else:
+        raise AssertionError("expected ValueError for an unachievable target")
+
+
+def test_sialic_acid_amount_scales_with_density_and_area():
+    from zona_slex.kit import sialic_acid_fmol
+    a = sialic_acid_fmol(1000.0, 1.0)
+    assert abs(sialic_acid_fmol(2000.0, 1.0) - 2 * a) < 1e-9
+    assert abs(sialic_acid_fmol(1000.0, 3.0) - 3 * a) < 1e-9
+    # 1000/um2 over 1 cm2 = 1e11 molecules = 0.166 pmol = 166 fmol
+    assert abs(a - 166.1) < 1.0
+
+
+def test_low_density_is_below_commercial_kit_lod_in_one_well():
+    """
+    The binding constraint on the whole experiment: the lowest arms are not
+    measurable in a single well with a commercial-kit assay.
+    """
+    from zona_slex.kit import assay_feasibility
+    f = assay_feasibility(76.0, 0.24, lod_fmol=57.0)
+    assert not f["measurable"]
+    g = assay_feasibility(76.0, 18.0, lod_fmol=0.32)
+    assert g["measurable"] and g["margin_over_lod"] > 100
+
+
+def test_area_needed_falls_as_density_rises():
+    from zona_slex.kit import area_needed_cm2
+    a = area_needed_cm2(76.0, lod_fmol=57.0)
+    b = area_needed_cm2(7249.0, lod_fmol=57.0)
+    assert b < a
+    assert abs(a / b - 7249.0 / 76.0) < 1e-6
+
+
+def test_flow_uses_the_sticky_slide_factor_not_the_mu_slide_one():
+    """Confusing the two factors overstates shear by ~55%."""
+    from zona_slex.kit import flow_for_shear, IBIDI_FACTORS
+    assert IBIDI_FACTORS["sticky-Slide I 0.2 Luer"] == 330.4
+    assert IBIDI_FACTORS["mu-Slide I 0.2 Luer"] == 512.9
+    s = flow_for_shear(5.41, fixture="sticky-Slide I 0.2 Luer")
+    m = flow_for_shear(5.41, fixture="mu-Slide I 0.2 Luer")
+    assert s["flow_mL_min"] > m["flow_mL_min"]
+    # tau = eta * factor * Phi
+    assert abs(s["tau_dyn_cm2"]
+               - s["viscosity_dyn_s_cm2"] * s["factor"] * s["flow_mL_min"]) < 1e-9
+
+
+def test_flow_scales_linearly_with_shear():
+    from zona_slex.kit import flow_for_shear
+    a = flow_for_shear(1.0)["flow_mL_min"]
+    b = flow_for_shear(10.0)["flow_mL_min"]
+    assert abs(b / a - 10.0) < 1e-9
+
+
+def test_no_capacity_difference_means_no_fragmentation_change():
+    """
+    The control that decides the project: if receptor capacity and DNA integrity are
+    unrelated, perfect sorting by capacity must move the readout by exactly zero.
+    """
+    from zona_slex.kit import recovered_fragmentation
+    r = recovered_fragmentation(16.0, 16.0, 0.129, 0.872)
+    assert abs(r["change_pct_points"]) < 1e-9
+
+
+def test_fragmentation_moves_in_the_expected_direction():
+    from zona_slex.kit import recovered_fragmentation
+    good = recovered_fragmentation(24.0, 8.0, 0.129, 0.872)
+    bad = recovered_fragmentation(8.0, 24.0, 0.129, 0.872)
+    assert good["change_pct_points"] < 0      # recovered population is cleaner
+    assert bad["change_pct_points"] > 0       # and dirtier in the adverse case
+    assert abs(good["change_pct_points"] + bad["change_pct_points"]) < 1e-9
+
+
+def test_equal_retention_cannot_enrich():
+    from zona_slex.kit import recovered_fragmentation
+    r = recovered_fragmentation(24.0, 8.0, 0.5, 0.5)
+    assert abs(r["change_pct_points"]) < 1e-9
+    assert abs(r["enrichment_high_capacity"] - 1.0) < 1e-9
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     failed = 0

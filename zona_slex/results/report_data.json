@@ -1,0 +1,1069 @@
+{
+ "density_by_depth": {
+  "11": {
+   "median": 1707.069455862367,
+   "p05": 207.94798476018548,
+   "p95": 11409.960675697148,
+   "nn": {
+    "hex": 26.008127665431424,
+    "square": 24.20328998159823,
+    "random": 12.101644990799114
+   }
+  },
+  "25": {
+   "median": 3878.8986415051086,
+   "p05": 472.50854903184313,
+   "p95": 25926.20129096989,
+   "nn": {
+    "hex": 17.253629524716,
+    "square": 16.056311472848158,
+    "random": 8.028155736424079
+   }
+  },
+  "50": {
+   "median": 7754.924024887003,
+   "p05": 944.6783903863238,
+   "p95": 51833.87590762506,
+   "nn": {
+    "hex": 12.2024183532784,
+    "square": 11.355629812357519,
+    "random": 5.677814906178759
+   }
+  },
+  "70": {
+   "median": 10853.676301132025,
+   "p05": 1322.1862910430234,
+   "p95": 72547.62977437388,
+   "nn": {
+    "hex": 10.314454196048079,
+    "square": 9.598681193828382,
+    "random": 4.799340596914191
+   }
+  },
+  "100": {
+   "median": 15498.35927554296,
+   "p05": 1887.9798507409166,
+   "p95": 103592.31649724065,
+   "nn": {
+    "hex": 8.631610248814463,
+    "square": 8.03261843942222,
+    "random": 4.01630921971111
+   }
+  }
+ },
+ "sens": {
+  "subunits_per_um2": 3.0991196619475034,
+  "sequons_per_repeat": 1.666666666666665,
+  "occupancy": 3.999999999999994,
+  "slex_per_glycan": 3.999999999999994,
+  "accessibility": 9.999999999999993
+ },
+ "glycans": [
+  {
+   "glycoshape_id": "GS00024",
+   "n_sialic_per_glycan": 1,
+   "tether_weighted_mean_A": 27.321673597468262,
+   "tether_min_A": 14.956682319284583,
+   "tether_max_A": 28.10175732939134,
+   "extent_max_A": 34.08983669658745,
+   "tether_span_A": 13.145075010106757
+  },
+  {
+   "glycoshape_id": "GS00026",
+   "n_sialic_per_glycan": 1,
+   "tether_weighted_mean_A": 27.832871545751935,
+   "tether_min_A": 26.620170754523723,
+   "tether_max_A": 28.618827369408415,
+   "extent_max_A": 33.23287813295743,
+   "tether_span_A": 1.9986566148846912
+  },
+  {
+   "glycoshape_id": "GS00215",
+   "n_sialic_per_glycan": 1,
+   "tether_weighted_mean_A": 16.80516254704862,
+   "tether_min_A": 16.34970550193489,
+   "tether_max_A": 17.559774286704258,
+   "extent_max_A": 22.29691519022306,
+   "tether_span_A": 1.2100687847693692
+  },
+  {
+   "glycoshape_id": "GS00206",
+   "n_sialic_per_glycan": 1,
+   "tether_weighted_mean_A": 15.208385888040912,
+   "tether_min_A": 14.520594237151592,
+   "tether_max_A": 15.767429403678966,
+   "extent_max_A": 20.92989302409356,
+   "tether_span_A": 1.246835166527374
+  },
+  {
+   "glycoshape_id": "GS00018",
+   "n_sialic_per_glycan": 2,
+   "tether_weighted_mean_A": 13.89035488041906,
+   "tether_min_A": 9.757617588325544,
+   "tether_max_A": 17.98212245537217,
+   "extent_max_A": 22.679696514724355,
+   "tether_span_A": 8.224504867046626
+  },
+  {
+   "glycoshape_id": "GS00014",
+   "n_sialic_per_glycan": 1,
+   "tether_weighted_mean_A": 11.552026867545583,
+   "tether_min_A": 11.296107913790483,
+   "tether_max_A": 12.14803379152363,
+   "extent_max_A": 16.736769282032895,
+   "tether_span_A": 0.851925877733148
+  }
+ ],
+ "contact": {
+  "min": 0.19373154697137057,
+  "median": 1.913648805056663,
+  "max": 8.268671864248336
+ },
+ "epc": [
+  {
+   "approach_nm": 10.0,
+   "contact_area_um2": 0.501398187512931,
+   "epitopes_p05": 104.2647426557236,
+   "epitopes_median": 855.9215311280761,
+   "epitopes_p95": 5720.933602388367
+  },
+  {
+   "approach_nm": 25.0,
+   "contact_area_um2": 1.2534954687823276,
+   "epitopes_p05": 260.661856639309,
+   "epitopes_median": 2139.8038278201907,
+   "epitopes_p95": 14302.33400597092
+  },
+  {
+   "approach_nm": 50.0,
+   "contact_area_um2": 2.5069909375646553,
+   "epitopes_p05": 521.323713278618,
+   "epitopes_median": 4279.607655640381,
+   "epitopes_p95": 28604.66801194184
+  },
+  {
+   "approach_nm": 100.0,
+   "contact_area_um2": 5.013981875129311,
+   "epitopes_p05": 1042.647426557236,
+   "epitopes_median": 8559.215311280763,
+   "epitopes_p95": 57209.33602388368
+  }
+ ],
+ "rec": [
+  {
+   "receptor": "ZP3 (Kerr 2002)",
+   "mean_density_per_um2": 8792.252935562647,
+   "acrosomal_density_per_um2": 3197.182885659144
+  },
+  {
+   "receptor": "ZP2 (Kerr 2002)",
+   "mean_density_per_um2": 23762.84577179094,
+   "acrosomal_density_per_um2": 0.0
+  },
+  {
+   "receptor": "ZP3 (Thaler 1996)",
+   "mean_density_per_um2": 1425.7707463074564,
+   "acrosomal_density_per_um2": 518.4620895663477
+  }
+ ],
+ "ridges": {
+  "slip": {
+   "density": 6090.992079332949,
+   "shear": 5.412016838531009,
+   "retention_high": 0.872,
+   "retention_low": 0.1285,
+   "difference": 0.7435,
+   "ratio": 6.785992217898833
+  },
+  "catch": {
+   "density": 19116.995704345827,
+   "shear": 78.6805190375672,
+   "retention_high": 0.8955,
+   "retention_low": 0.157,
+   "difference": 0.7384999999999999,
+   "ratio": 5.703821656050955
+  }
+ },
+ "per_shear_slip": [
+  {
+   "tau_dyn_cm2": 0.049999999999999996,
+   "best_density": 1940.6911569302083,
+   "retention_high": 0.9955,
+   "retention_low": 0.875,
+   "difference": 0.12050000000000005,
+   "ratio": 1.1377142857142857
+  },
+  {
+   "tau_dyn_cm2": 0.09763308753514388,
+   "best_density": 1940.6911569302083,
+   "retention_high": 0.992,
+   "retention_low": 0.863,
+   "difference": 0.129,
+   "ratio": 1.149478563151796
+  },
+  {
+   "tau_dyn_cm2": 0.1906443956329014,
+   "best_density": 2841.4082005478954,
+   "retention_high": 0.999,
+   "retention_low": 0.8615,
+   "difference": 0.13749999999999996,
+   "ratio": 1.1596053395240857
+  },
+  {
+   "tau_dyn_cm2": 0.37226401933823344,
+   "best_density": 2841.4082005478954,
+   "retention_high": 0.997,
+   "retention_low": 0.831,
+   "difference": 0.16600000000000004,
+   "ratio": 1.1997593261131168
+  },
+  {
+   "tau_dyn_cm2": 0.7269057117246848,
+   "best_density": 1940.6911569302083,
+   "retention_high": 0.985,
+   "retention_low": 0.7655,
+   "difference": 0.21950000000000003,
+   "ratio": 1.286740692357936
+  },
+  {
+   "tau_dyn_cm2": 1.4194009796522444,
+   "best_density": 1940.6911569302083,
+   "retention_high": 0.962,
+   "retention_low": 0.634,
+   "difference": 0.32799999999999996,
+   "ratio": 1.5173501577287065
+  },
+  {
+   "tau_dyn_cm2": 2.771610001877133,
+   "best_density": 2841.4082005478954,
+   "retention_high": 0.9545,
+   "retention_low": 0.4,
+   "difference": 0.5545,
+   "ratio": 2.38625
+  },
+  {
+   "tau_dyn_cm2": 5.412016838531009,
+   "best_density": 6090.992079332949,
+   "retention_high": 0.872,
+   "retention_low": 0.1285,
+   "difference": 0.7435,
+   "ratio": 6.785992217898833
+  },
+  {
+   "tau_dyn_cm2": 10.567838274759414,
+   "best_density": 13056.971012944521,
+   "retention_high": 0.5325,
+   "retention_low": 0.0125,
+   "difference": 0.52,
+   "ratio": 42.599999999999994
+  },
+  {
+   "tau_dyn_cm2": 20.635413586736597,
+   "best_density": 8917.95419476491,
+   "retention_high": 0.123,
+   "retention_low": 0.0,
+   "difference": 0.123,
+   "ratio": 246.0
+  },
+  {
+   "tau_dyn_cm2": 40.29398282075503,
+   "best_density": 13056.971012944521,
+   "retention_high": 0.0105,
+   "retention_low": 0.0,
+   "difference": 0.0105,
+   "ratio": 21.0
+  },
+  {
+   "tau_dyn_cm2": 78.6805190375672,
+   "best_density": 13056.971012944521,
+   "retention_high": 0.009,
+   "retention_low": 0.0,
+   "difference": 0.009,
+   "ratio": 18.0
+  },
+  {
+   "tau_dyn_cm2": 153.63644005010724,
+   "best_density": 8917.95419476491,
+   "retention_high": 0.006,
+   "retention_low": 0.0,
+   "difference": 0.006,
+   "ratio": 12.0
+  },
+  {
+   "tau_dyn_cm2": 300.0000000000001,
+   "best_density": 13056.971012944521,
+   "retention_high": 0.006,
+   "retention_low": 0.0,
+   "difference": 0.006,
+   "ratio": 12.0
+  }
+ ],
+ "window": {
+  "low": 2225.379598711364,
+  "high": 20369.982667454606,
+  "centre": 6732.825844640389,
+  "criterion": ">=50% of maximum retention difference",
+  "recommended_shear_dyn_cm2": 5.412016838531009,
+  "max_difference": 0.7425,
+  "window_over_native_median": 3.944084302790797
+ },
+ "six": [
+  75.52833750659642,
+  236.40390515614857,
+  739.9448765596919,
+  2316.029508841208,
+  7249.178764183963,
+  22689.94956864289
+ ],
+ "curve": [
+  {
+   "index": 1,
+   "epitopes_per_um2": 75.52833750659642,
+   "norm_discrimination_median": 0.0,
+   "norm_discrimination_p16": 0.0,
+   "norm_discrimination_p84": 0.0,
+   "fraction_of_draws_optimal": 0.0
+  },
+  {
+   "index": 2,
+   "epitopes_per_um2": 236.40390515614857,
+   "norm_discrimination_median": 0.0,
+   "norm_discrimination_p16": 0.0,
+   "norm_discrimination_p84": 0.0,
+   "fraction_of_draws_optimal": 0.0
+  },
+  {
+   "index": 3,
+   "epitopes_per_um2": 739.9448765596919,
+   "norm_discrimination_median": 0.0,
+   "norm_discrimination_p16": 0.0,
+   "norm_discrimination_p84": 0.0,
+   "fraction_of_draws_optimal": 0.012658227848101266
+  },
+  {
+   "index": 4,
+   "epitopes_per_um2": 2316.029508841208,
+   "norm_discrimination_median": 0.42024539877300615,
+   "norm_discrimination_p16": 0.10517706993346568,
+   "norm_discrimination_p84": 0.7572301392301393,
+   "fraction_of_draws_optimal": 0.10126582278481013
+  },
+  {
+   "index": 5,
+   "epitopes_per_um2": 7249.178764183963,
+   "norm_discrimination_median": 1.0,
+   "norm_discrimination_p16": 0.9858983050847459,
+   "norm_discrimination_p84": 1.0,
+   "fraction_of_draws_optimal": 0.8354430379746836
+  },
+  {
+   "index": 6,
+   "epitopes_per_um2": 22689.94956864289,
+   "norm_discrimination_median": 0.003246753246753247,
+   "norm_discrimination_p16": 0.0,
+   "norm_discrimination_p84": 0.055999226006191956,
+   "fraction_of_draws_optimal": 0.05063291139240506
+  }
+ ],
+ "ceiling": 23884.15744067675,
+ "optshear": {
+  "median": 15.954887690834965,
+  "p16": 0.5817682342460573,
+  "p84": 60.0
+ },
+ "achdiff": {
+  "median": 0.676,
+  "p16": 0.2004,
+  "p84": 0.7710400000000001
+ },
+ "coating": [
+  {
+   "level": 1,
+   "target_per_um2": 75.52833750659642,
+   "ligand_mole_fraction": 0.0012588056251099401,
+   "ligand_nM": 1.2588056251099402,
+   "filler_nM": 998.74119437489,
+   "ligand_volume_uL_per_mL": 0.125880562510994,
+   "filler_volume_uL_per_mL": 99.874119437489,
+   "buffer_volume_uL_per_mL": 900.0
+  },
+  {
+   "level": 2,
+   "target_per_um2": 236.40390515614857,
+   "ligand_mole_fraction": 0.003940065085935809,
+   "ligand_nM": 3.9400650859358093,
+   "filler_nM": 996.0599349140642,
+   "ligand_volume_uL_per_mL": 0.39400650859358094,
+   "filler_volume_uL_per_mL": 99.60599349140642,
+   "buffer_volume_uL_per_mL": 900.0
+  },
+  {
+   "level": 3,
+   "target_per_um2": 739.9448765596919,
+   "ligand_mole_fraction": 0.012332414609328199,
+   "ligand_nM": 12.332414609328199,
+   "filler_nM": 987.6675853906718,
+   "ligand_volume_uL_per_mL": 1.23324146093282,
+   "filler_volume_uL_per_mL": 98.76675853906717,
+   "buffer_volume_uL_per_mL": 900.0
+  },
+  {
+   "level": 4,
+   "target_per_um2": 2316.029508841208,
+   "ligand_mole_fraction": 0.03860049181402014,
+   "ligand_nM": 38.60049181402014,
+   "filler_nM": 961.3995081859798,
+   "ligand_volume_uL_per_mL": 3.860049181402014,
+   "filler_volume_uL_per_mL": 96.13995081859798,
+   "buffer_volume_uL_per_mL": 900.0
+  },
+  {
+   "level": 5,
+   "target_per_um2": 7249.178764183963,
+   "ligand_mole_fraction": 0.12081964606973271,
+   "ligand_nM": 120.81964606973271,
+   "filler_nM": 879.1803539302673,
+   "ligand_volume_uL_per_mL": 12.081964606973271,
+   "filler_volume_uL_per_mL": 87.91803539302673,
+   "buffer_volume_uL_per_mL": 900.0
+  },
+  {
+   "level": 6,
+   "target_per_um2": 22689.94956864289,
+   "ligand_mole_fraction": 0.37816582614404814,
+   "ligand_nM": 378.16582614404814,
+   "filler_nM": 621.8341738559518,
+   "ligand_volume_uL_per_mL": 37.816582614404815,
+   "filler_volume_uL_per_mL": 62.18341738559518,
+   "buffer_volume_uL_per_mL": 900.0
+  }
+ ],
+ "flow": [
+  {
+   "tau_dyn_cm2": 0.4,
+   "fixture": "sticky-Slide I 0.2 Luer",
+   "factor": 330.4,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 0.1681463545870326,
+   "flow_uL_min": 168.1463545870326,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "stable-rolling floor"
+  },
+  {
+   "tau_dyn_cm2": 0.4,
+   "fixture": "mu-Slide I 0.2 Luer",
+   "factor": 512.9,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 0.10831654426897165,
+   "flow_uL_min": 108.31654426897165,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "stable-rolling floor"
+  },
+  {
+   "tau_dyn_cm2": 1.2,
+   "fixture": "sticky-Slide I 0.2 Luer",
+   "factor": 330.4,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 0.5044390637610977,
+   "flow_uL_min": 504.4390637610977,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "rolling-flux max"
+  },
+  {
+   "tau_dyn_cm2": 1.2,
+   "fixture": "mu-Slide I 0.2 Luer",
+   "factor": 512.9,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 0.32494963280691497,
+   "flow_uL_min": 324.94963280691496,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "rolling-flux max"
+  },
+  {
+   "tau_dyn_cm2": 5.412016838531009,
+   "fixture": "sticky-Slide I 0.2 Luer",
+   "factor": 330.4,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 2.275027255906565,
+   "flow_uL_min": 2275.027255906565,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "slip-bond ridge"
+  },
+  {
+   "tau_dyn_cm2": 5.412016838531009,
+   "fixture": "mu-Slide I 0.2 Luer",
+   "factor": 512.9,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 1.46552740368791,
+   "flow_uL_min": 1465.52740368791,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "slip-bond ridge"
+  },
+  {
+   "tau_dyn_cm2": 20.0,
+   "fixture": "sticky-Slide I 0.2 Luer",
+   "factor": 330.4,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 8.407317729351629,
+   "flow_uL_min": 8407.31772935163,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "mid scan"
+  },
+  {
+   "tau_dyn_cm2": 20.0,
+   "fixture": "mu-Slide I 0.2 Luer",
+   "factor": 512.9,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 5.4158272134485825,
+   "flow_uL_min": 5415.827213448582,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "mid scan"
+  },
+  {
+   "tau_dyn_cm2": 78.6805190375672,
+   "fixture": "sticky-Slide I 0.2 Luer",
+   "factor": 330.4,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 33.074606132956355,
+   "flow_uL_min": 33074.60613295635,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "catch-bond ridge"
+  },
+  {
+   "tau_dyn_cm2": 78.6805190375672,
+   "fixture": "mu-Slide I 0.2 Luer",
+   "factor": 512.9,
+   "medium": "medium 37 C",
+   "viscosity_dyn_s_cm2": 0.0072,
+   "flow_mL_min": 21.306004808595784,
+   "flow_uL_min": 21306.004808595782,
+   "formula": "tau = eta * factor * Phi  (manufacturer channel factor)",
+   "label": "catch-bond ridge"
+  }
+ ],
+ "pilot": [
+  {
+   "input_fragmentation_pct": 16.0,
+   "recovered_fragmentation_pct": 10.05497251374313,
+   "change_pct_points": -5.945027486256871,
+   "retained_fraction_of_input": 0.50025,
+   "enrichment_high_capacity": 1.743128435782109,
+   "scenario": "high-capacity sperm have LOWER fragmentation",
+   "frag_low_pct": 24.0,
+   "frag_high_pct": 8.0
+  },
+  {
+   "input_fragmentation_pct": 16.0,
+   "recovered_fragmentation_pct": 16.0,
+   "change_pct_points": 0.0,
+   "retained_fraction_of_input": 0.50025,
+   "enrichment_high_capacity": 1.743128435782109,
+   "scenario": "no association between capacity and fragmentation",
+   "frag_low_pct": 16.0,
+   "frag_high_pct": 16.0
+  },
+  {
+   "input_fragmentation_pct": 16.0,
+   "recovered_fragmentation_pct": 21.945027486256873,
+   "change_pct_points": 5.945027486256873,
+   "retained_fraction_of_input": 0.50025,
+   "enrichment_high_capacity": 1.743128435782109,
+   "scenario": "high-capacity sperm have HIGHER fragmentation",
+   "frag_low_pct": 8.0,
+   "frag_high_pct": 24.0
+  }
+ ],
+ "feas": [
+  {
+   "target_per_um2": 75.52833750659642,
+   "format": "one ProPlate well (7 x 7 mm)",
+   "area_cm2": 0.49,
+   "fmol_on_column": 3.0727350001556792,
+   "margin_over_lod": 0.053907631581678585,
+   "measurable": false,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 75.52833750659642,
+   "format": "pooled 8 wells",
+   "area_cm2": 3.92,
+   "fmol_on_column": 24.581880001245434,
+   "margin_over_lod": 0.4312610526534287,
+   "measurable": false,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 75.52833750659642,
+   "format": "ibidi channel floor (50 x 5 mm)",
+   "area_cm2": 2.5,
+   "fmol_on_column": 15.677219388549386,
+   "margin_over_lod": 0.2750389366412173,
+   "measurable": false,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 75.52833750659642,
+   "format": "whole slide active area (~18 cm2)",
+   "area_cm2": 18.0,
+   "fmol_on_column": 112.87597959755558,
+   "margin_over_lod": 1.9802803438167647,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 236.40390515614857,
+   "format": "one ProPlate well (7 x 7 mm)",
+   "area_cm2": 0.49,
+   "fmol_on_column": 9.617669043534015,
+   "margin_over_lod": 0.16873103585147395,
+   "measurable": false,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 236.40390515614857,
+   "format": "pooled 8 wells",
+   "area_cm2": 3.92,
+   "fmol_on_column": 76.94135234827212,
+   "margin_over_lod": 1.3498482868117916,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 236.40390515614857,
+   "format": "ibidi channel floor (50 x 5 mm)",
+   "area_cm2": 2.5,
+   "fmol_on_column": 49.069740018030686,
+   "margin_over_lod": 0.8608726318952752,
+   "measurable": false,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 236.40390515614857,
+   "format": "whole slide active area (~18 cm2)",
+   "area_cm2": 18.0,
+   "fmol_on_column": 353.30212812982097,
+   "margin_over_lod": 6.198282949645982,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 739.9448765596919,
+   "format": "one ProPlate well (7 x 7 mm)",
+   "area_cm2": 0.49,
+   "fmol_on_column": 30.103330689521204,
+   "margin_over_lod": 0.5281286085880913,
+   "measurable": false,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 739.9448765596919,
+   "format": "pooled 8 wells",
+   "area_cm2": 3.92,
+   "fmol_on_column": 240.82664551616963,
+   "margin_over_lod": 4.22502886870473,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 739.9448765596919,
+   "format": "ibidi channel floor (50 x 5 mm)",
+   "area_cm2": 2.5,
+   "fmol_on_column": 153.58842188531224,
+   "margin_over_lod": 2.6945337172861796,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 739.9448765596919,
+   "format": "whole slide active area (~18 cm2)",
+   "area_cm2": 18.0,
+   "fmol_on_column": 1105.836637574248,
+   "margin_over_lod": 19.400642764460493,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 2316.029508841208,
+   "format": "one ProPlate well (7 x 7 mm)",
+   "area_cm2": 0.49,
+   "fmol_on_column": 94.22350826387792,
+   "margin_over_lod": 1.6530440046294372,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 2316.029508841208,
+   "format": "pooled 8 wells",
+   "area_cm2": 3.92,
+   "fmol_on_column": 753.7880661110233,
+   "margin_over_lod": 13.224352037035498,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 2316.029508841208,
+   "format": "ibidi channel floor (50 x 5 mm)",
+   "area_cm2": 2.5,
+   "fmol_on_column": 480.7321850197852,
+   "margin_over_lod": 8.43389798280325,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 2316.029508841208,
+   "format": "whole slide active area (~18 cm2)",
+   "area_cm2": 18.0,
+   "fmol_on_column": 3461.2717321424543,
+   "margin_over_lod": 60.72406547618341,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 7249.178764183963,
+   "format": "one ProPlate well (7 x 7 mm)",
+   "area_cm2": 0.49,
+   "fmol_on_column": 294.9198412999351,
+   "margin_over_lod": 5.174032303507634,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 7249.178764183963,
+   "format": "pooled 8 wells",
+   "area_cm2": 3.92,
+   "fmol_on_column": 2359.358730399481,
+   "margin_over_lod": 41.39225842806107,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 7249.178764183963,
+   "format": "ibidi channel floor (50 x 5 mm)",
+   "area_cm2": 2.5,
+   "fmol_on_column": 1504.693067856812,
+   "margin_over_lod": 26.39812399748793,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 7249.178764183963,
+   "format": "whole slide active area (~18 cm2)",
+   "area_cm2": 18.0,
+   "fmol_on_column": 10833.790088569045,
+   "margin_over_lod": 190.06649278191307,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 22689.94956864289,
+   "format": "one ProPlate well (7 x 7 mm)",
+   "area_cm2": 0.49,
+   "fmol_on_column": 923.0999184279292,
+   "margin_over_lod": 16.194735411016303,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 22689.94956864289,
+   "format": "pooled 8 wells",
+   "area_cm2": 3.92,
+   "fmol_on_column": 7384.799347423434,
+   "margin_over_lod": 129.55788328813043,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 22689.94956864289,
+   "format": "ibidi channel floor (50 x 5 mm)",
+   "area_cm2": 2.5,
+   "fmol_on_column": 4709.6934613669855,
+   "margin_over_lod": 82.62620107661378,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  },
+  {
+   "target_per_um2": 22689.94956864289,
+   "format": "whole slide active area (~18 cm2)",
+   "area_cm2": 18.0,
+   "fmol_on_column": 33909.7929218423,
+   "margin_over_lod": 594.9086477516194,
+   "measurable": true,
+   "lod_fmol": 57.0,
+   "lod_label": "DMB-FLD, commercial kit (57 fmol)"
+  }
+ ],
+ "area_needed": [
+  {
+   "target_per_um2": 75.52833750659642,
+   "assay": "DMB-FLD, commercial kit (57 fmol)",
+   "lod_fmol": 57.0,
+   "area_needed_cm2": 90.89622111436535
+  },
+  {
+   "target_per_um2": 75.52833750659642,
+   "assay": "DMB-FLD, research method (0.32 fmol)",
+   "lod_fmol": 0.32,
+   "area_needed_cm2": 0.5102945746771388
+  },
+  {
+   "target_per_um2": 75.52833750659642,
+   "assay": "DMB-MS, research method (32 fmol)",
+   "lod_fmol": 32.0,
+   "area_needed_cm2": 51.029457467713875
+  },
+  {
+   "target_per_um2": 236.40390515614857,
+   "assay": "DMB-FLD, commercial kit (57 fmol)",
+   "lod_fmol": 57.0,
+   "area_needed_cm2": 29.040300590065968
+  },
+  {
+   "target_per_um2": 236.40390515614857,
+   "assay": "DMB-FLD, research method (0.32 fmol)",
+   "lod_fmol": 0.32,
+   "area_needed_cm2": 0.1630332664705458
+  },
+  {
+   "target_per_um2": 236.40390515614857,
+   "assay": "DMB-MS, research method (32 fmol)",
+   "lod_fmol": 32.0,
+   "area_needed_cm2": 16.30332664705458
+  },
+  {
+   "target_per_um2": 739.9448765596919,
+   "assay": "DMB-FLD, commercial kit (57 fmol)",
+   "lod_fmol": 57.0,
+   "area_needed_cm2": 9.278043113588847
+  },
+  {
+   "target_per_um2": 739.9448765596919,
+   "assay": "DMB-FLD, research method (0.32 fmol)",
+   "lod_fmol": 0.32,
+   "area_needed_cm2": 0.0520872595850602
+  },
+  {
+   "target_per_um2": 739.9448765596919,
+   "assay": "DMB-MS, research method (32 fmol)",
+   "lod_fmol": 32.0,
+   "area_needed_cm2": 5.20872595850602
+  },
+  {
+   "target_per_um2": 2316.029508841208,
+   "assay": "DMB-FLD, commercial kit (57 fmol)",
+   "lod_fmol": 57.0,
+   "area_needed_cm2": 2.96422840909092
+  },
+  {
+   "target_per_um2": 2316.029508841208,
+   "assay": "DMB-FLD, research method (0.32 fmol)",
+   "lod_fmol": 0.32,
+   "area_needed_cm2": 0.01664128229665078
+  },
+  {
+   "target_per_um2": 2316.029508841208,
+   "assay": "DMB-MS, research method (32 fmol)",
+   "lod_fmol": 32.0,
+   "area_needed_cm2": 1.664128229665078
+  },
+  {
+   "target_per_um2": 7249.178764183963,
+   "assay": "DMB-FLD, commercial kit (57 fmol)",
+   "lod_fmol": 57.0,
+   "area_needed_cm2": 0.9470369940825728
+  },
+  {
+   "target_per_um2": 7249.178764183963,
+   "assay": "DMB-FLD, research method (0.32 fmol)",
+   "lod_fmol": 0.32,
+   "area_needed_cm2": 0.005316698914147777
+  },
+  {
+   "target_per_um2": 7249.178764183963,
+   "assay": "DMB-MS, research method (32 fmol)",
+   "lod_fmol": 32.0,
+   "area_needed_cm2": 0.5316698914147777
+  },
+  {
+   "target_per_um2": 22689.94956864289,
+   "assay": "DMB-FLD, commercial kit (57 fmol)",
+   "lod_fmol": 57.0,
+   "area_needed_cm2": 0.30256746255124517
+  },
+  {
+   "target_per_um2": 22689.94956864289,
+   "assay": "DMB-FLD, research method (0.32 fmol)",
+   "lod_fmol": 0.32,
+   "area_needed_cm2": 0.0016986243511648853
+  },
+  {
+   "target_per_um2": 22689.94956864289,
+   "assay": "DMB-MS, research method (32 fmol)",
+   "lod_fmol": 32.0,
+   "area_needed_cm2": 0.16986243511648852
+  }
+ ],
+ "gate1": {
+  "a_restated": {
+   "basis": "zona-side ZP3 copy number vs the brief's >1e9",
+   "zp3_copies_min": 3700351551.3253016,
+   "zp3_copies_max": 5920562482.120482,
+   "threshold": 1000000000.0,
+   "verdict": "PASS",
+   "note": "The brief's ~300 molecules/um2 is a sperm-side receptor density and cannot validate a zona ligand density; gate restated."
+  },
+  "b_graded": {
+   "ogston_available_diameter_nm": [
+    23.235488198335702,
+    41.30913152640611
+   ],
+   "fibre_spacing_nm": [
+    31.439332834946644,
+    45.533569765079754
+   ],
+   "grading": "pore >100 nm HARD FAIL; 40-100 nm FLAG; <40 nm PASS",
+   "verdict": "PASS over 25/27 of the sweep, FLAG at the upper end",
+   "sweep_grades": {
+    "PASS": 25,
+    "FLAG": 2,
+    "HARD_FAIL": 0
+   },
+   "evidence_quality": "conference abstract only (Hum Reprod 2022 P-257)"
+  },
+  "c": {
+   "filament_diameter_nm": [
+    10.07,
+    10.94
+   ],
+   "brief_range_nm": [
+    10.0,
+    14.0
+   ],
+   "human_zona_thickness_um": [
+    11.0,
+    25.0
+   ],
+   "brief_thickness_um": [
+    10.0,
+    31.0
+   ],
+   "verdict": "PASS"
+  }
+ },
+ "mouse_ref": {
+  "protein_ng": 3.5,
+  "oocyte_diameter_um": 80.0,
+  "radius_key": "p99",
+  "filament_radius_nm": 5.47,
+  "zona_volume_um3": 106334.65102973071,
+  "zp3_copies": 4317076809.8795185,
+  "filament_length_m": 68.19815748870973,
+  "volume_fraction": 0.060286817268600856,
+  "subunits_per_um3": 40598.96532384803,
+  "ogston_available_radius_nm": 16.807997351880367,
+  "ogston_available_diameter_nm": 33.615994703760734,
+  "fibre_spacing_nm": 39.48672219680325
+ },
+ "filament": {
+  "space_group": "P 32 2 1",
+  "cell": {
+   "a": 59.059,
+   "b": 59.059,
+   "c": 473.919,
+   "alpha": 90.0,
+   "beta": 90.0,
+   "gamma": 120.0
+  },
+  "generator": {
+   "triplet": "-x+y,-x,z+1/3",
+   "fold": 3,
+   "rise_A": 157.97299999999998,
+   "twist_deg": -120.00000000000001,
+   "handedness": "left"
+  },
+  "rise_predicted_from_cell_A": 157.97299999999998,
+  "rise_realised_in_built_coords_A": 157.9729999999996,
+  "n_atoms_built": 66430,
+  "radial": {
+   "r_max_A": 61.22436686873048,
+   "r_p99_A": 54.70310121313771,
+   "r_p95_A": 50.339276974100464,
+   "r_median_A": 38.741249099555525,
+   "diameter_max_A": 122.44873373746096,
+   "diameter_p99_A": 109.40620242627541,
+   "diameter_p95_A": 100.67855394820093,
+   "n_atoms": 66430
+  },
+  "gate1c_filament_diameter": {
+   "brief_range_nm": [
+    10.0,
+    14.0
+   ],
+   "measured_p95_nm": 10.067855394820093,
+   "measured_p99_nm": 10.940620242627542,
+   "measured_max_nm": 12.244873373746096,
+   "within_brief_range": true
+  }
+ },
+ "glycan_buried": {
+  "chain": "D",
+  "residues": [
+   "NAG",
+   "NAG",
+   "BMA",
+   "MAN",
+   "NAG",
+   "GAL",
+   "MAN"
+  ],
+  "n_atoms": 162,
+  "protein_radius_A": {
+   "r_median_A": 38.58917355348186,
+   "r_p95_A": 50.180569431250724,
+   "r_p99_A": 54.60050335847833,
+   "r_max_A": 61.22436686873046
+  },
+  "glycan_radius_A": {
+   "r_median_A": 45.75262316544473,
+   "r_p95_A": 54.4319077592722,
+   "r_p99_A": 55.701613636370574,
+   "r_max_A": 56.350989165242694
+  },
+  "glycan_tip_minus_protein_p95_A": 6.17041973399197,
+  "glycan_tip_minus_protein_max_A": -4.873377703487769,
+  "surface_presented": false,
+  "verdict": "BURIED -- the glycan does not reach the filament's outer surface",
+  "axial_span_A": 13.373549999999994
+ }
+}
