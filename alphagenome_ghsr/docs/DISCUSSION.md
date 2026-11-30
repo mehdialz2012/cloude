@@ -99,10 +99,13 @@ possible interpretation of why the present study, like the meta-analysis of
 Lee et al. (59), found no consistent relationship between the ghrelin-GHSR
 system and bone mineral density.
 
-Two caveats apply. First, these are predicted and not measured expression
-levels, and *GHSR* expression in human osteoblasts has been reported
-experimentally; a model trained predominantly on bulk assays may underestimate
-expression in cell types that are sparsely represented in its training data.
+This prediction is in line with the report that ghrelin stimulates human
+osteoblast growth in the absence of GHS-R1a, with only the GHS-R1b transcript
+detected in human bone and osteoblasts (56). Two caveats apply. First, these
+are predicted and not measured expression levels, and GHS-R1a expression has
+been described in osteoblasts in animal studies (55); a model trained
+predominantly on bulk assays may also underestimate expression in cell types
+that are sparsely represented in its training data.
 Second, no osteoclast or osteoclast-precursor condition exists in the model's
 condition set, so the osteoclast arm of the hypothesis could not be assessed
 directly, and blood monocyte was used only as a declared surrogate.

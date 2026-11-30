@@ -307,9 +307,10 @@ rs2922126, so it could not have detected a small effect regardless of what the
 model predicts.
 
 The *GHSR*-not-expressed-in-bone prediction does offer a mechanistic reading
-of why the bone associations were null — but it is a prediction, and *GHSR*
-has been reported experimentally in human osteoblasts, so it should be stated
-as a possibility, not a conclusion.
+of why the bone associations were null. It agrees with the human data the
+manuscript already cites (ref. 56: ghrelin acts on human osteoblasts in the
+absence of GHS-R1a), but GHS-R1a has been reported in rodent osteoblasts
+(ref. 55), so it should be stated as a possibility, not a conclusion.
 
 ### 6.6 Which findings are weak, inconclusive or contradictory?
 
@@ -325,9 +326,10 @@ as a possibility, not a conclusion.
 * **Contradictory with the hypothesis:** the only stable signal (CTCF) is
   cell-type-invariant, which argues against cell-type-specific regulation.
 * **Not contradictory, but important:** *GHSR* predicted unexpressed in
-  osteoblasts conflicts with published experimental reports of *GHSR* in human
-  osteoblasts. The model may be wrong here; bulk-assay training data
-  under-represent such cell types.
+  osteoblasts agrees with the human report cited by the manuscript (ref. 56:
+  GHS-R1a not detected in human bone or osteoblasts) but differs from rodent
+  data (ref. 55: GHS-R1a in rat osteoblasts). Bulk-assay training data
+  under-represent such cell types, so this remains a prediction.
 
 ### 6.7 What experiments would actually test this?
 

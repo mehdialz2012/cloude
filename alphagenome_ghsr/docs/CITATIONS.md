@@ -73,9 +73,11 @@ to the target journal's style):
 * **dbSNP** - Sherry ST, Ward MH, Kholodov M, Baker J, Phan L, Smigielski EM,
   Sirotkin K. dbSNP: the NCBI database of genetic variation. *Nucleic Acids
   Research* 2001;29(1):308-311.
-* **Ensembl** - the current Ensembl database paper for the release served on
-  the access date (Ensembl publishes an annual database update in *Nucleic
-  Acids Research*).
+* **Ensembl** - Yates AD, et al. Ensembl 2026. *Nucleic Acids Research*
+  2026;54(D1):D1053-D1060. doi:10.1093/nar/gkaf1239.
+* **AlphaGenome 2 announcement** - Gayoso A, Latysheva N, Kohli P, Avsec Ž.
+  AlphaGenome 2: Deciphering how cells read DNA to better understand disease.
+  Google DeepMind blog, 11 November 2026.
 * **Ensembl VEP** - McLaren W, Gil L, Hunt SE, Riat HS, Ritchie GRS,
   Thormann A, Flicek P, Cunningham F. The Ensembl Variant Effect Predictor.
   *Genome Biology* 2016;17:122.
