@@ -1,9 +1,14 @@
-# PSMA-low metastatic prostate cancer — deliverables v2.2
+# PSMA-low metastatic prostate cancer — deliverables v2.3
 
 Restructured after peer review. Version 1.1 asked what predicts PSMA expression; this version asks
 what distinguishes PSMA-low disease and which cell-surface targets remain available in it.
 
-**v2.2 supersedes v2.1 and v2.0.** v2.2 adds the AlphaGenome 2 work described in the Headline
+**v2.3 is v2.2 with an editorial pass only — no result, number or conclusion has changed.** The
+abstract's Results section was cut by half (643 to 302 words), and two references that had lost
+their in-text citations during revision were re-cited. If you have read v2.2, you do not need to
+re-read the paper; the science is identical.
+
+**v2.2 superseded v2.1 and v2.0.** v2.2 added the AlphaGenome 2 work described in the Headline
 below. v2.1 corrected an arithmetic error in the attrition figures, **withdrew the
 single-cell retention claim** for B7-H3, STEAP1 and STEAP2 (it rested on a non-significant
 cell-level difference and does not survive patient-level analysis), accounted for a

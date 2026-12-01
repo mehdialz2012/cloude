@@ -29,51 +29,27 @@ tumour-cell specificity from single-cell data, and protein-level immunohistochem
 with metastatic disease.
 
 **Results.** Of 6,438 genes associated with FOLH1 in crude analysis, 2,140 were explained by
-tumour composition or biopsy site and a further 2,893 by neuroendocrine differentiation, leaving
-1,405 (22%); with 152 associations that emerged only after adjustment, the fully adjusted model
-contained 1,557 genes. Epithelial–mesenchymal transition, inflammatory response and hypoxia — all
-prominent before adjustment — reversed sign after it (EMT normalised enrichment score +1.72 →
-−1.23), and are properties of the biopsy rather than of the tumour cells. The adjusted programme
-is narrow: proliferation up (E2F +2.95, G2M +2.59) and androgen response (−2.34), protein
-secretion (−1.80) and oxidative phosphorylation (−1.65) down. In independent validation, 251 of
-715 testable genes reproduced in GSE126078, 161 of these also at patient level and 114 also in
-Beltran adenocarcinoma; programme-level agreement between discovery and validation was ρ=0.61. PSMA-low disease was overwhelmingly AR-low or AR-negative:
-only 6 of 60 AR-positive, non-neuroendocrine metastases fell in the cohort's bottom FOLH1
-quartile. On the surfaceome, 55 genes were enriched, 186 lost and 1,184 unchanged; 782 of the
-unchanged and 146 of the lost genes remained expressed in at least half of PSMA-low tumours.
-Of 36 established and newly nominated targets, only B7-H3 (CD276) satisfied all four suitability
-criteria: retained in 92.5% of PSMA-low tumours, tumour-to-normal contrast within 1.2 log2 units
-of PSMA's own, 14% of single-cell expression in non-tumour cells *of normal tissue*, and positive
-by immunohistochemistry in all 32 prostate cancers tested, each at medium or high intensity. The
-specificity criterion does not survive being re-measured in metastatic tissue (below). uPAR
-lost significance entirely after adjustment, drew 40% of its single-cell expression from immune
-and stromal cells and was undetectable in 9 of 9 prostate cancers; LAT1 and GPC2 reproduced in no
-independent cohort. Rescoring DepMap with the validated programme removed the selenocysteine/
-thioredoxin axis from the top of the dependency ranking (TXNRD1 rank 2 → 1,709 of 17,293) and
-nominated nucleotide biosynthesis and p53 status instead. The programme was already present in
-treatment-naive primary tumours, where 242 of 247 testable genes (98%) kept their direction. In
-16,890 single cells from nine bone metastases, of which 810 are malignant, the composition
-interpretation was confirmed directly, and it survived restriction to the four patients whose
-malignant calls were confirmed by inferred copy number: uPAR drew 1.0% of its expression from
-malignant cells and 71.8% from myeloid cells (0.6% and 63.7% in the validated subset) against
-79.6% malignant for FOLH1. Hypoxia was lower in malignant PSMA-low cells (p=0.029) and EMT and
-inflammation did not differ. FOLH1 positivity was 25.4 percentage points lower in PSMA-low
-patients after standardisation for sequencing depth (p=0.029), the gap widest in the
-best-sequenced cells (2.0% against 48.5%). Three findings qualified the bulk analysis: B7-H3 drew
-only 14% of its expression from malignant cells in metastatic tissue against 59% from stroma and
-endothelium, so the specificity criterion it met in normal tissue fails there; retention of
-B7-H3, STEAP1 and STEAP2 could not be established, all three declining on the point estimate with
-95% intervals 55 to 110 percentage points wide; and the proliferation signal was not resolvable.
-Scoring the published archetype signatures of an independent cohort of over 150,000 malignant
-cells in these cells reproduced that cohort's report of lower FOLH1 in inflammation-high tumour
-populations under its between-group design, while the within-cell correlation was positive
-(ρ=+0.14), locating the discrepancy in the grouping rather than in the biology. The compartment
-result was reproduced by a sequence model conditioned only on cell type, which had seen none of
-these data: its predicted luminal-over-macrophage preference across six targets tracked the
-observed malignant-over-myeloid shares at ρ=+0.89, and it placed uPAR, B7-H3 and ROR1 — and no
-other target — on the fibroblast side of the tumour-epithelium contrast. Across eight surface
-targets with prostate-cancer trial read-outs, tumour-to-normal contrast separated clinically
-active from inactive targets (AUC 1.00, p=0.036) whereas enrichment did not (AUC 0.47).
+tumour composition or biopsy site and 2,893 more by neuroendocrine differentiation, leaving 1,405;
+with 152 emerging only after adjustment, the adjusted model contained 1,557. Epithelial–mesenchymal
+transition, inflammatory response and hypoxia reversed sign on adjustment and belong to the biopsy
+rather than to the tumour cells. Of 715 testable genes, 251 reproduced in GSE126078. PSMA-low
+disease was overwhelmingly AR-low: only 6 of 60 AR-positive, non-neuroendocrine metastases fell in
+the cohort's bottom FOLH1 quartile. Most surface antigens were retained rather than lost; of 36
+candidates only B7-H3 (CD276) met all four suitability criteria, while uPAR lost significance
+entirely after adjustment. In 16,890 single cells from nine bone metastases, 810 of them malignant,
+uPAR drew 1.0% of its expression from malignant cells and 71.8% from myeloid cells, against 79.6%
+malignant for FOLH1 — unchanged in the four patients whose malignant calls were confirmed by
+inferred copy number. Three results qualified the bulk analysis: B7-H3 drew only 14% of its
+expression from malignant cells in metastatic tissue against 59% from stroma, so the specificity
+criterion it met in normal tissue fails there; retention of B7-H3, STEAP1 and STEAP2 could not be
+established, with 95% confidence intervals 55 to 110 percentage points wide; and the proliferation
+signal was not resolvable. An apparent conflict with an independent cohort of over 150,000
+malignant cells resolved into a difference of study design rather than of biology, and a sequence
+model conditioned only on cell type reproduced the compartment result (ρ=+0.89 across six targets),
+placing uPAR, B7-H3 and ROR1 — and no other target — on the fibroblast side of the
+tumour-epithelium contrast. Across eight targets with prostate-cancer trial read-outs,
+tumour-to-normal contrast separated clinically active from inactive targets (AUC 1.00, p=0.036)
+whereas enrichment did not (AUC 0.47).
 
 **Conclusions.** The PSMA-low metastatic compartment is, in the main, AR-low or neuroendocrine
 disease with an AR-axis-low transcriptional programme that is already detectable in primary
@@ -553,7 +529,7 @@ with matched whole genomes in 34 metastatic lesions from nine rapid-autopsy pati
 available here. Several of their findings bear on ours, and one appears to contradict them.
 
 They agree that FOLH1 is tumour-intrinsic — "FOLH1 expression in microenvironmental cells ... is
-rare" — and that the locus itself does not set expression: "genetic changes in the gene body of
+rare" — and that the locus itself does not set expression [32]: "genetic changes in the gene body of
 FOLH1 have a limited association with FOLH1 expression", which is the premise of the regulatory
 analysis in §3.6. They disagree on the programme: "the Inflammation and Glycolysis signatures were
 associated with lower FOLH1 levels (Wilcoxon p < 2.2 × 10⁻¹⁶)", where we find neither elevated in
@@ -703,7 +679,9 @@ The reframing this implies is that **alternative targets for PSMA-low disease sh
 among antigens that are retained, not among antigens that are enriched.** Enrichment within a
 compartment defined by loss of a luminal marker selects for genes that are high in non-luminal
 cells, which in a bulk biopsy includes stroma and immune infiltrate — exactly the pattern seen for
-uPAR, MRC2 and versican here. Retention combined with contrast is the property that matters, and
+uPAR, MRC2 and versican here. The point is not academic for uPAR, which has been carried as far as
+PET/MRI imaging in prostate cancer [31]: an antigen drawing 1% of its expression from malignant
+cells will image and dose the infiltrate rather than the tumour. Retention combined with contrast is the property that matters, and
 on that basis B7-H3 leads in this dataset, with STEAP1 and STEAP2 behind it. That B7-H3 is
 *reduced* in PSMA-low tumours is not an argument against it: it is retained in 93% of them at a
 contrast close to PSMA's own, and clinically active agents against it already exist [28]. STEAP1

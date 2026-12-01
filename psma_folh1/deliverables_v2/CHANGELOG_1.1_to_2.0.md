@@ -1,4 +1,12 @@
-# What changed between version 1.1 and version 2.2
+# What changed between version 1.1 and version 2.3
+
+**v2.3 (editorial only).** The abstract's Results section was compressed from 643 to 302 words,
+removing detail that is fully stated in the Results proper: the Hallmark enrichment scores, the
+per-cohort validation breakdown, the surfaceome state counts, the four B7-H3 criterion values and
+the DepMap and TCGA exploratory sentences. No number, result or conclusion changed. Two
+references, Fosbøl et al. (uPAR PET/MRI) and Raychaudhuri et al. (genomic correlates of PSMA
+expression), were listed but had lost their in-text citations during the Phase 3-5 revisions and
+are now cited where they belong. All 37 references are now both cited and listed.
 
 *Sections 1–5 below cover 1.1 → 2.0. The two Phase 4 sections near the end cover 2.0 → 2.1, which
 corrects an arithmetic error, withdraws the single-cell retention claim, and adds the
