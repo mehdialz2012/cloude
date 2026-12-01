@@ -1,0 +1,160 @@
+{
+ "psma_low_patients": [
+  "BMET6",
+  "BMET7",
+  "BMET8",
+  "BMET10"
+ ],
+ "psma_high_patients": [
+  "BMET1",
+  "BMET5",
+  "BMET11",
+  "BMET2"
+ ],
+ "n_assignments": 70,
+ "min_attainable_two_sided_p": 0.02857142857142857,
+ "per_patient_positivity": {
+  "FOLH1": {
+   "BMET1": 0.03333,
+   "BMET10": 0.02,
+   "BMET11": 0.43878,
+   "BMET2": 0.55435,
+   "BMET3": 0.03226,
+   "BMET5": 0.15161,
+   "BMET6": 0.0,
+   "BMET7": 0.0,
+   "BMET8": 0.0
+  },
+  "CD276": {
+   "BMET1": 0.3,
+   "BMET10": 0.33,
+   "BMET11": 0.09184,
+   "BMET2": 0.30435,
+   "BMET3": 0.0,
+   "BMET5": 0.08387,
+   "BMET6": 0.0625,
+   "BMET7": 0.0,
+   "BMET8": 0.0
+  },
+  "STEAP1": {
+   "BMET1": 0.63333,
+   "BMET10": 0.68,
+   "BMET11": 0.38776,
+   "BMET2": 0.32609,
+   "BMET3": 0.0,
+   "BMET5": 0.31613,
+   "BMET6": 0.0,
+   "BMET7": 0.0,
+   "BMET8": 0.0
+  },
+  "STEAP2": {
+   "BMET1": 0.4,
+   "BMET10": 0.71,
+   "BMET11": 0.38776,
+   "BMET2": 0.55435,
+   "BMET3": 0.06452,
+   "BMET5": 0.16129,
+   "BMET6": 0.0,
+   "BMET7": 0.0,
+   "BMET8": 0.0
+  },
+  "TACSTD2": {
+   "BMET1": 0.16667,
+   "BMET10": 0.44,
+   "BMET11": 0.28571,
+   "BMET2": 0.32609,
+   "BMET3": 0.03226,
+   "BMET5": 0.09032,
+   "BMET6": 0.03125,
+   "BMET7": 0.0,
+   "BMET8": 0.0
+  },
+  "PLAUR": {
+   "BMET1": 0.01667,
+   "BMET10": 0.03,
+   "BMET11": 0.31633,
+   "BMET2": 0.03261,
+   "BMET3": 0.03226,
+   "BMET5": 0.01613,
+   "BMET6": 0.1875,
+   "BMET7": 0.02174,
+   "BMET8": 0.21951
+  },
+  "EPCAM": {
+   "BMET1": 0.63333,
+   "BMET10": 0.52,
+   "BMET11": 0.5102,
+   "BMET2": 0.3913,
+   "BMET3": 0.09677,
+   "BMET5": 0.2871,
+   "BMET6": 0.0625,
+   "BMET7": 0.13043,
+   "BMET8": 0.04878
+  }
+ },
+ "bounds": {
+  "FOLH1": {
+   "pos_PSMAlow": 0.005,
+   "pos_PSMAhigh": 0.29452,
+   "observed_change": -0.28952,
+   "hodges_lehmann": -0.28519,
+   "exact_p": 0.02857,
+   "ci95_change_lo": -0.554,
+   "ci95_change_hi": -0.014
+  },
+  "CD276": {
+   "pos_PSMAlow": 0.09812,
+   "pos_PSMAhigh": 0.19501,
+   "observed_change": -0.09689,
+   "hodges_lehmann": -0.08785,
+   "exact_p": 0.31429,
+   "ci95_change_lo": -0.304,
+   "ci95_change_hi": 0.246
+  },
+  "STEAP1": {
+   "pos_PSMAlow": 0.17,
+   "pos_PSMAhigh": 0.41583,
+   "observed_change": -0.24583,
+   "hodges_lehmann": -0.32609,
+   "exact_p": 0.22857,
+   "ci95_change_lo": -0.632,
+   "ci95_change_hi": 0.362
+  },
+  "STEAP2": {
+   "pos_PSMAlow": 0.1775,
+   "pos_PSMAhigh": 0.37585,
+   "observed_change": -0.19835,
+   "hodges_lehmann": -0.38776,
+   "exact_p": 0.31429,
+   "ci95_change_lo": -0.554,
+   "ci95_change_hi": 0.548
+  },
+  "TACSTD2": {
+   "pos_PSMAlow": 0.11781,
+   "pos_PSMAhigh": 0.2172,
+   "observed_change": -0.09939,
+   "hodges_lehmann": -0.15104,
+   "exact_p": 0.42857,
+   "ci95_change_lo": -0.326,
+   "ci95_change_hi": 0.348
+  },
+  "PLAUR": {
+   "pos_PSMAlow": 0.11469,
+   "pos_PSMAhigh": 0.09543,
+   "observed_change": 0.01926,
+   "hodges_lehmann": 0.00947,
+   "exact_p": 0.8,
+   "ci95_change_lo": -0.294,
+   "ci95_change_hi": 0.202
+  },
+  "EPCAM": {
+   "pos_PSMAlow": 0.19043,
+   "pos_PSMAhigh": 0.45548,
+   "observed_change": -0.26506,
+   "hodges_lehmann": -0.29484,
+   "exact_p": 0.11429,
+   "ci95_change_lo": -0.584,
+   "ci95_change_hi": 0.232
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "score_vs_depth": {
+  "EMT": {
+   "raw_vs_depth": -0.05581,
+   "corrected_vs_depth": -0.3474
+  },
+  "inflammation": {
+   "raw_vs_depth": -0.14411,
+   "corrected_vs_depth": -0.57674
+  },
+  "hypoxia": {
+   "raw_vs_depth": 0.38441,
+   "corrected_vs_depth": 0.21725
+  },
+  "proliferation": {
+   "raw_vs_depth": 0.1071,
+   "corrected_vs_depth": -0.26919
+  },
+  "AR_axis": {
+   "raw_vs_depth": 0.35453,
+   "corrected_vs_depth": 0.30192
+  },
+  "NE": {
+   "raw_vs_depth": 0.10025,
+   "corrected_vs_depth": -0.34464
+  }
+ },
+ "within_cell": {
+  "EMT": {
+   "raw_within_patient_rho": -0.02168,
+   "raw_p": 0.69515,
+   "corrected_within_patient_rho": -0.25512,
+   "corrected_p": 0.0005,
+   "corrected_partial_depth": -0.06156
+  },
+  "inflammation": {
+   "raw_within_patient_rho": -0.04983,
+   "raw_p": 0.30435,
+   "corrected_within_patient_rho": -0.24163,
+   "corrected_p": 0.0005,
+   "corrected_partial_depth": -0.11967
+  },
+  "hypoxia": {
+   "raw_within_patient_rho": 0.10526,
+   "raw_p": 0.02749,
+   "corrected_within_patient_rho": 0.06088,
+   "corrected_p": 0.21339,
+   "corrected_partial_depth": 0.05309
+  },
+  "proliferation": {
+   "raw_within_patient_rho": 0.11261,
+   "raw_p": 0.03398,
+   "corrected_within_patient_rho": -0.17225,
+   "corrected_p": 0.0005,
+   "corrected_partial_depth": -0.21663
+  },
+  "AR_axis": {
+   "raw_within_patient_rho": 0.27559,
+   "raw_p": 0.0005,
+   "corrected_within_patient_rho": 0.19114,
+   "corrected_p": 0.0005,
+   "corrected_partial_depth": 0.36437
+  },
+  "NE": {
+   "raw_within_patient_rho": 0.06155,
+   "raw_p": 0.15442,
+   "corrected_within_patient_rho": -0.16596,
+   "corrected_p": 0.0005,
+   "corrected_partial_depth": -0.18962
+  }
+ },
+ "psma_low_vs_high": [
+  {
+   "programme": "EMT",
+   "score": "raw",
+   "psma_low": -0.24128,
+   "psma_high": -0.18357,
+   "difference": -0.05771,
+   "exact_p": 0.82857
+  },
+  {
+   "programme": "EMT",
+   "score": "ctrl",
+   "psma_low": -0.09297,
+   "psma_high": -0.14963,
+   "difference": 0.05666,
+   "exact_p": 0.6
+  },
+  {
+   "programme": "inflammation",
+   "score": "raw",
+   "psma_low": -0.1675,
+   "psma_high": -0.19942,
+   "difference": 0.03192,
+   "exact_p": 0.62857
+  },
+  {
+   "programme": "inflammation",
+   "score": "ctrl",
+   "psma_low": -0.18866,
+   "psma_high": -0.17877,
+   "difference": -0.00989,
+   "exact_p": 0.94286
+  },
+  {
+   "programme": "hypoxia",
+   "score": "raw",
+   "psma_low": -0.11439,
+   "psma_high": 0.23807,
+   "difference": -0.35246,
+   "exact_p": 0.02857
+  },
+  {
+   "programme": "hypoxia",
+   "score": "ctrl",
+   "psma_low": -0.0146,
+   "psma_high": 0.16426,
+   "difference": -0.17886,
+   "exact_p": 0.02857
+  },
+  {
+   "programme": "proliferation",
+   "score": "raw",
+   "psma_low": 0.00361,
+   "psma_high": 0.18425,
+   "difference": -0.18064,
+   "exact_p": 0.74286
+  },
+  {
+   "programme": "proliferation",
+   "score": "ctrl",
+   "psma_low": -0.00078,
+   "psma_high": 0.00535,
+   "difference": -0.00613,
+   "exact_p": 1.0
+  },
+  {
+   "programme": "AR_axis",
+   "score": "raw",
+   "psma_low": 0.75021,
+   "psma_high": 1.50988,
+   "difference": -0.75967,
+   "exact_p": 0.14286
+  },
+  {
+   "programme": "AR_axis",
+   "score": "ctrl",
+   "psma_low": 0.13554,
+   "psma_high": 0.45772,
+   "difference": -0.32217,
+   "exact_p": 0.2
+  },
+  {
+   "programme": "NE",
+   "score": "raw",
+   "psma_low": 0.06435,
+   "psma_high": 0.22177,
+   "difference": -0.15741,
+   "exact_p": 0.25714
+  },
+  {
+   "programme": "NE",
+   "score": "ctrl",
+   "psma_low": 0.00264,
+   "psma_high": 0.01433,
+   "difference": -0.01169,
+   "exact_p": 0.91429
+  }
+ ],
+ "psma_low_patients": [
+  "BMET6",
+  "BMET7",
+  "BMET8",
+  "BMET10"
+ ],
+ "psma_high_patients": [
+  "BMET1",
+  "BMET5",
+  "BMET11",
+  "BMET2"
+ ]
+}

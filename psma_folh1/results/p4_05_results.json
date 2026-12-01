@@ -1,0 +1,132 @@
+{
+ "signature_sizes": {
+  "AR": 25,
+  "Inflammation": 190,
+  "NE3": 112,
+  "NE4": 105,
+  "Cycling": 90,
+  "Glycolysis": 15
+ },
+ "FOLH1_in_AR_module": true,
+ "ROR1_in_Inflammation_module": true,
+ "targets_in_any_module": {
+  "CD276": [],
+  "STEAP1": [],
+  "STEAP2": [],
+  "TACSTD2": [],
+  "PLAUR": []
+ },
+ "n_malignant_scored": 810,
+ "fig7h_as_published": {
+  "AR": {
+   "n_cells": 512,
+   "mean_FOLH1": 0.40261,
+   "pct_pos": 0.27539,
+   "auc_vs_rest": 0.6295
+  },
+  "Glycolysis": {
+   "n_cells": 135,
+   "mean_FOLH1": 0.02761,
+   "pct_pos": 0.02222,
+   "auc_vs_rest": 0.40471
+  },
+  "NE4": {
+   "n_cells": 115,
+   "mean_FOLH1": 0.02689,
+   "pct_pos": 0.01739,
+   "auc_vs_rest": 0.40527
+  },
+  "Cycling": {
+   "n_cells": 22,
+   "mean_FOLH1": 0.0,
+   "pct_pos": 0.0,
+   "auc_vs_rest": 0.40736
+  },
+  "NE3": {
+   "n_cells": 17,
+   "mean_FOLH1": 0.0,
+   "pct_pos": 0.0,
+   "auc_vs_rest": 0.40794
+  }
+ },
+ "fig7h_FOLH1_removed": {
+  "AR": {
+   "n_cells": 515,
+   "mean_FOLH1": 0.37257,
+   "pct_pos": 0.25437,
+   "auc_vs_rest": 0.60201
+  },
+  "NE4": {
+   "n_cells": 112,
+   "mean_FOLH1": 0.08571,
+   "pct_pos": 0.0625,
+   "auc_vs_rest": 0.43129
+  },
+  "Glycolysis": {
+   "n_cells": 136,
+   "mean_FOLH1": 0.08443,
+   "pct_pos": 0.05882,
+   "auc_vs_rest": 0.42695
+  },
+  "Cycling": {
+   "n_cells": 22,
+   "mean_FOLH1": 0.0,
+   "pct_pos": 0.0,
+   "auc_vs_rest": 0.40736
+  },
+  "NE3": {
+   "n_cells": 16,
+   "mean_FOLH1": 0.0,
+   "pct_pos": 0.0,
+   "auc_vs_rest": 0.40806
+  }
+ },
+ "rho_FOLH1_AR_module_published": 0.49929416745307215,
+ "rho_FOLH1_AR_module_without_FOLH1": 0.4290368775127676,
+ "leakage_inflation": 0.07025728994030456,
+ "within_cell": {
+  "AR": {
+   "rho_pooled": 0.49929,
+   "rho_partial_given_depth": 0.45928,
+   "mean_within_patient_rho": 0.31952,
+   "p_perm": 0.0005
+  },
+  "Inflammation": {
+   "rho_pooled": 0.18503,
+   "rho_partial_given_depth": 0.17167,
+   "mean_within_patient_rho": 0.13933,
+   "p_perm": 0.002
+  },
+  "NE3": {
+   "rho_pooled": 0.28542,
+   "rho_partial_given_depth": 0.35107,
+   "mean_within_patient_rho": 0.20355,
+   "p_perm": 0.0005
+  },
+  "NE4": {
+   "rho_pooled": 0.20753,
+   "rho_partial_given_depth": 0.22235,
+   "mean_within_patient_rho": 0.18843,
+   "p_perm": 0.0005
+  },
+  "Cycling": {
+   "rho_pooled": -0.27888,
+   "rho_partial_given_depth": -0.25919,
+   "mean_within_patient_rho": -0.17606,
+   "p_perm": 0.0005
+  },
+  "Glycolysis": {
+   "rho_pooled": 0.07856,
+   "rho_partial_given_depth": -0.02964,
+   "mean_within_patient_rho": 0.12468,
+   "p_perm": 0.008
+  },
+  "AR_noFOLH1": {
+   "rho_pooled": 0.42904,
+   "rho_partial_given_depth": 0.38106,
+   "mean_within_patient_rho": 0.26613,
+   "p_perm": 0.0005
+  }
+ },
+ "scoring": "Seurat AddModuleScore with expression-bin-matched control genes"
+}

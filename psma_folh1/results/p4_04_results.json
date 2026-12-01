@@ -1,0 +1,128 @@
+{
+ "auc_malignant_vs_reference_pooled": 0.7555749832284543,
+ "median_cnv_rms_by_cell_type": {
+  "malignant_epithelial": 0.07179,
+  "myeloid": 0.05824,
+  "fibroblast_MSC": 0.05783,
+  "B_plasma": 0.05718,
+  "erythroid": 0.05679,
+  "osteoclast": 0.05652,
+  "T_NK": 0.05628,
+  "progenitor": 0.05404,
+  "endothelial": 0.05289
+ },
+ "n_cells_by_cell_type": {
+  "malignant_epithelial": 810,
+  "myeloid": 4000,
+  "fibroblast_MSC": 1251,
+  "B_plasma": 1998,
+  "erythroid": 835,
+  "osteoclast": 847,
+  "T_NK": 5368,
+  "progenitor": 873,
+  "endothelial": 908
+ },
+ "per_patient": {
+  "BMET1": {
+   "n_malignant": 60,
+   "auc": 0.88502,
+   "median_malignant": 0.07808,
+   "median_reference": 0.05338
+  },
+  "BMET10": {
+   "n_malignant": 100,
+   "auc": 0.95442,
+   "median_malignant": 0.0709,
+   "median_reference": 0.04674
+  },
+  "BMET11": {
+   "n_malignant": 98,
+   "auc": 0.58055,
+   "median_malignant": 0.05707,
+   "median_reference": 0.05459
+  },
+  "BMET2": {
+   "n_malignant": 92,
+   "auc": 0.88505,
+   "median_malignant": 0.08829,
+   "median_reference": 0.05757
+  },
+  "BMET3": {
+   "n_malignant": 31,
+   "auc": 0.53747,
+   "median_malignant": 0.07132,
+   "median_reference": 0.07134
+  },
+  "BMET5": {
+   "n_malignant": 310,
+   "auc": 0.89217,
+   "median_malignant": 0.08037,
+   "median_reference": 0.05874
+  },
+  "BMET6": {
+   "n_malignant": 32,
+   "auc": 0.55128,
+   "median_malignant": 0.0604,
+   "median_reference": 0.05972
+  },
+  "BMET7": {
+   "n_malignant": 46,
+   "auc": 0.39457,
+   "median_malignant": 0.05396,
+   "median_reference": 0.05747
+  },
+  "BMET8": {
+   "n_malignant": 41,
+   "auc": 0.3429,
+   "median_malignant": 0.05031,
+   "median_reference": 0.05368
+  }
+ },
+ "arm_deviation_malignant_minus_reference": {
+  "6p": -0.04842,
+  "10p": -0.03965,
+  "13q": -0.03739,
+  "12p": -0.03075,
+  "19q": -0.02535,
+  "18q": -0.02475,
+  "17p": -0.02048,
+  "16q": -0.02022,
+  "18p": -0.01759,
+  "6q": -0.01633,
+  "1q": -0.01415,
+  "2q": -0.00942,
+  "5q": -0.00879,
+  "22q": -0.0087,
+  "5p": -0.00867,
+  "1p": -0.00818,
+  "15q": -0.006,
+  "17q": -0.00379,
+  "11q": -0.00198,
+  "8p": -0.00195,
+  "9p": -0.00168,
+  "11p": -0.00017,
+  "4p": 0.00141,
+  "14q": 0.0015,
+  "2p": 0.00192,
+  "16p": 0.00835,
+  "7q": 0.00846,
+  "20q": 0.00957,
+  "12q": 0.0131,
+  "20p": 0.0136,
+  "4q": 0.01502,
+  "19p": 0.01519,
+  "10q": 0.01535,
+  "3p": 0.02283,
+  "9q": 0.02559,
+  "7p": 0.03265,
+  "3q": 0.03757,
+  "8q": 0.07621
+ },
+ "window_genes": 101,
+ "reference_cell_types": [
+  "T_NK",
+  "myeloid",
+  "B_plasma",
+  "erythroid"
+ ]
+}

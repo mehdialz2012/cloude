@@ -1,0 +1,279 @@
+{
+ "auc_min": 0.7,
+ "cnv_auc_by_patient": {
+  "BMET1": 0.885,
+  "BMET10": 0.9544,
+  "BMET11": 0.5805,
+  "BMET2": 0.885,
+  "BMET3": 0.5375,
+  "BMET5": 0.8922,
+  "BMET6": 0.5513,
+  "BMET7": 0.3946,
+  "BMET8": 0.3429
+ },
+ "passing_patients": [
+  "BMET1",
+  "BMET10",
+  "BMET2",
+  "BMET5"
+ ],
+ "failing_patients": [
+  "BMET11",
+  "BMET3",
+  "BMET6",
+  "BMET7",
+  "BMET8"
+ ],
+ "compartment_shares": [
+  {
+   "gene": "FOLH1",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.79551,
+   "frac_myeloid": 0.01125,
+   "frac_immune": 0.04939,
+   "frac_stromal": 0.15511
+  },
+  {
+   "gene": "PLAUR",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.01036,
+   "frac_myeloid": 0.71779,
+   "frac_immune": 0.92448,
+   "frac_stromal": 0.06516
+  },
+  {
+   "gene": "CD276",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.13745,
+   "frac_myeloid": 0.04899,
+   "frac_immune": 0.26899,
+   "frac_stromal": 0.59356
+  },
+  {
+   "gene": "STEAP1",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.71751,
+   "frac_myeloid": 0.01487,
+   "frac_immune": 0.10615,
+   "frac_stromal": 0.17634
+  },
+  {
+   "gene": "STEAP2",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.82202,
+   "frac_myeloid": 0.00766,
+   "frac_immune": 0.04207,
+   "frac_stromal": 0.13591
+  },
+  {
+   "gene": "TACSTD2",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.71641,
+   "frac_myeloid": 0.12807,
+   "frac_immune": 0.19115,
+   "frac_stromal": 0.09244
+  },
+  {
+   "gene": "SLC16A3",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.01445,
+   "frac_myeloid": 0.50861,
+   "frac_immune": 0.87185,
+   "frac_stromal": 0.11371
+  },
+  {
+   "gene": "SLC7A5",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.02712,
+   "frac_myeloid": 0.31048,
+   "frac_immune": 0.89161,
+   "frac_stromal": 0.08126
+  },
+  {
+   "gene": "MRC2",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.00819,
+   "frac_myeloid": 0.02165,
+   "frac_immune": 0.17682,
+   "frac_stromal": 0.81499
+  },
+  {
+   "gene": "VCAN",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.00788,
+   "frac_myeloid": 0.71626,
+   "frac_immune": 0.85647,
+   "frac_stromal": 0.13565
+  },
+  {
+   "gene": "EPCAM",
+   "subset": "all 9 patients",
+   "frac_malignant": 0.60982,
+   "frac_myeloid": 0.00633,
+   "frac_immune": 0.3363,
+   "frac_stromal": 0.05388
+  },
+  {
+   "gene": "FOLH1",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.76608,
+   "frac_myeloid": 0.01272,
+   "frac_immune": 0.03403,
+   "frac_stromal": 0.19989
+  },
+  {
+   "gene": "PLAUR",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.00614,
+   "frac_myeloid": 0.63684,
+   "frac_immune": 0.8244,
+   "frac_stromal": 0.16946
+  },
+  {
+   "gene": "CD276",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.14529,
+   "frac_myeloid": 0.03308,
+   "frac_immune": 0.22238,
+   "frac_stromal": 0.63233
+  },
+  {
+   "gene": "STEAP1",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.72462,
+   "frac_myeloid": 0.01249,
+   "frac_immune": 0.09134,
+   "frac_stromal": 0.18404
+  },
+  {
+   "gene": "STEAP2",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.81753,
+   "frac_myeloid": 0.00549,
+   "frac_immune": 0.02813,
+   "frac_stromal": 0.15434
+  },
+  {
+   "gene": "TACSTD2",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.77314,
+   "frac_myeloid": 0.07706,
+   "frac_immune": 0.1176,
+   "frac_stromal": 0.10926
+  },
+  {
+   "gene": "SLC16A3",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.01917,
+   "frac_myeloid": 0.38342,
+   "frac_immune": 0.7459,
+   "frac_stromal": 0.23493
+  },
+  {
+   "gene": "SLC7A5",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.03878,
+   "frac_myeloid": 0.22403,
+   "frac_immune": 0.7796,
+   "frac_stromal": 0.18162
+  },
+  {
+   "gene": "MRC2",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.00749,
+   "frac_myeloid": 0.01482,
+   "frac_immune": 0.13975,
+   "frac_stromal": 0.85276
+  },
+  {
+   "gene": "VCAN",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.00371,
+   "frac_myeloid": 0.5613,
+   "frac_immune": 0.64881,
+   "frac_stromal": 0.34748
+  },
+  {
+   "gene": "EPCAM",
+   "subset": "4 CNV-validated",
+   "frac_malignant": 0.65753,
+   "frac_myeloid": 0.0096,
+   "frac_immune": 0.27785,
+   "frac_stromal": 0.06462
+  }
+ ],
+ "folh1_by_patient": {
+  "BMET6": {
+   "cnv_auc": 0.55128,
+   "n_malignant": 32,
+   "median_n_genes": 1036.0,
+   "FOLH1_pseudobulk": 0.0,
+   "pct_FOLH1_pos": 0.0,
+   "cnv_validated": false
+  },
+  "BMET7": {
+   "cnv_auc": 0.39457,
+   "n_malignant": 46,
+   "median_n_genes": 913.5,
+   "FOLH1_pseudobulk": 0.0,
+   "pct_FOLH1_pos": 0.0,
+   "cnv_validated": false
+  },
+  "BMET8": {
+   "cnv_auc": 0.3429,
+   "n_malignant": 41,
+   "median_n_genes": 1191.0,
+   "FOLH1_pseudobulk": 0.0,
+   "pct_FOLH1_pos": 0.0,
+   "cnv_validated": false
+  },
+  "BMET10": {
+   "cnv_auc": 0.95442,
+   "n_malignant": 100,
+   "median_n_genes": 3100.0,
+   "FOLH1_pseudobulk": 0.01749,
+   "pct_FOLH1_pos": 0.02,
+   "cnv_validated": true
+  },
+  "BMET3": {
+   "cnv_auc": 0.53747,
+   "n_malignant": 31,
+   "median_n_genes": 677.0,
+   "FOLH1_pseudobulk": 0.02054,
+   "pct_FOLH1_pos": 0.03226,
+   "cnv_validated": false
+  },
+  "BMET1": {
+   "cnv_auc": 0.88502,
+   "n_malignant": 60,
+   "median_n_genes": 1771.5,
+   "FOLH1_pseudobulk": 0.06104,
+   "pct_FOLH1_pos": 0.03333,
+   "cnv_validated": true
+  },
+  "BMET5": {
+   "cnv_auc": 0.89217,
+   "n_malignant": 310,
+   "median_n_genes": 913.5,
+   "FOLH1_pseudobulk": 0.18468,
+   "pct_FOLH1_pos": 0.15161,
+   "cnv_validated": true
+  },
+  "BMET11": {
+   "cnv_auc": 0.58055,
+   "n_malignant": 98,
+   "median_n_genes": 1800.0,
+   "FOLH1_pseudobulk": 0.69339,
+   "pct_FOLH1_pos": 0.43878,
+   "cnv_validated": false
+  },
+  "BMET2": {
+   "cnv_auc": 0.88505,
+   "n_malignant": 92,
+   "median_n_genes": 1606.5,
+   "FOLH1_pseudobulk": 0.88813,
+   "pct_FOLH1_pos": 0.55435,
+   "cnv_validated": true
+  }
+ }
+}

@@ -88,8 +88,8 @@ exist.)
 **(c) Tumour composition was doing a great deal of the work.** We rebuilt the analysis with FOLH1
 as a continuous variable and explicit adjustment for biopsy site, immune/stromal/hepatocyte/
 osteoblast content (PanglaoDB compartments) and neuroendocrine score. Of 6,438 genes associated
-with FOLH1 in crude analysis, **2,192 are explained by composition or site and 2,893 more by
-neuroendocrine differentiation, leaving 1,353; with 152 that appear only after adjustment, the
+with FOLH1 in crude analysis, **2,140 are explained by composition or site and 2,893 more by
+neuroendocrine differentiation, leaving 1,405; with 152 that appear only after adjustment, the
 fully adjusted model holds 1,557.** Of those, 251 reproduce in GSE126078 at sample level, 161
 also at patient level, and 114 also in Beltran adenocarcinoma.
 
@@ -202,27 +202,30 @@ whether a bulk measurement means what we said it means.
 
 **(a) We restated every bulk conclusion as a falsifiable prediction and tested it in single cells.**
 GSE143791, nine prostate cancer bone metastases, 16,890 cells passing QC, 810 of them malignant
-epithelial. Three predictions confirmed, one refuted, one new problem found:
+epithelial. The verdicts below are the *revised* ones, after the corrections in section 6; where a
+verdict changed, that is flagged.
 
 | prediction | result |
 |---|---|
-| EMT / inflammation / hypoxia are composition artefacts | **confirmed** — all three are if anything lower in malignant PSMA-low cells |
-| uPAR is a myeloid signal, not a tumour antigen | **confirmed decisively** — 1.0% of its expression is malignant, 71.8% myeloid, with a 14-fold higher mean in myeloid cells |
-| B7-H3 and STEAP1 are retained on PSMA-low tumour cells | **confirmed** — CD276 positivity 14.5% → 16.0% while FOLH1 collapses 25.5% → 0.9% |
-| proliferation is up in PSMA-low tumour cells | **not supported** (ρ = −0.19) — softened in the manuscript |
+| uPAR is a myeloid signal, not a tumour antigen | **confirmed decisively** — 1.0% of its expression is malignant, 71.8% myeloid; unchanged at 0.6% / 63.7% in the copy-number-validated subset. The most robust result we have |
+| EMT / inflammation / hypoxia are composition artefacts | **confirmed for hypoxia** (p=0.029 at patient level); for EMT and inflammation a null result in four patients against four |
+| FOLH1 positivity collapses in PSMA-low tumour cells | **confirmed** — 25.4 points lower after standardising for sequencing depth (p=0.029), the gap widest in the best-sequenced cells (2.0% vs 48.5%) |
+| B7-H3 and STEAP1 are retained on PSMA-low tumour cells | **withdrawn** (§6) — per patient every antigen declines, none significantly, intervals 55–110 points wide. The bulk retention argument is unaffected |
+| proliferation is up in PSMA-low tumour cells | **unresolvable** (§6) — not refuted, as we previously said, and not confirmed |
 
-Two incidental findings are worth your attention. The AR–FOLH1 coupling is **ρ = +0.63 in
-malignant cells and −0.03 in the all-cell view**, which is a clean demonstration that bulk both
-adds spurious signal and dilutes real signal. And FOLH1 itself is detected in 18.0% of malignant
-cells versus 0.4% of everything else, which we take as evidence the malignant call is working.
+One incidental finding is worth your attention. The AR–FOLH1 coupling is **ρ = +0.36 within
+malignant cells after depth adjustment and −0.03 in the all-cell view**, a clean demonstration that
+bulk both adds spurious signal and dilutes real signal.
 
 **(b) The problem this created for us.** Only **13.7% of CD276 expression in these metastases comes
 from malignant cells; 59.4% comes from stroma and endothelium.** Our tumour-cell-specificity
 criterion used HPA single-cell data from *normal* tissues, where B7-H3 looked clean. In actual
-metastatic tissue it does not. B7-H3 is still the only antigen passing all four criteria and still
-the right thing to test next, but the manuscript now states this caveat in the Results, the
-Discussion and the Conclusions, and no longer calls it a target "available" in PSMA-low disease
-without that qualification. We would rather hand you this than have you find it.
+metastatic tissue it does not. B7-H3 is still the only antigen passing all four criteria and still,
+we think, the right thing to test next, but the manuscript now states this caveat in the Results,
+the Discussion and the Conclusions, says in the abstract which tissue each criterion was measured
+in, and no longer calls it a target "available" in PSMA-low disease without that qualification. We
+would rather hand you this than have you find it — and the new paper in section 6 reports B7-H3
+falling alongside PSMA in glycolytic and cycling tumour populations, which points the same way.
 
 **(c) What failed.** We tried to replace the marker-based composition proxies with proper
 deconvolution of all 266 SU2C samples using the single-cell reference. It does not work: 86% of
@@ -257,7 +260,101 @@ with contrast rather than presenting a validated four-part composite.
 
 ---
 
-## 6. What the paper now says
+## 6. A new paper that looks like a contradiction, and six corrections it prompted
+
+Two things arrived after the package was built. A new paper was flagged to us — Weng et al.,
+*Nat Commun* 2026;17:7727 — which reports, in 34 rapid-autopsy lesions and over 150,000 malignant
+cells, that "the Inflammation and Glycolysis signatures were associated with lower FOLH1 levels",
+the opposite of our section 5 result. And we were given a list of six objections to the single-cell
+work. All six were right, and checking them turned up two more that nobody had raised. Details are
+in `phase4_natcomms_and_criticisms.md`; the short version follows.
+
+**The new paper agrees with us more than it disagrees.** It confirms that FOLH1 is tumour-intrinsic
+("FOLH1 expression in microenvironmental cells ... is rare") and that the locus does not set
+expression ("genetic changes in the gene body of FOLH1 have a limited association with FOLH1
+expression"). Those are the two premises our analysis rests on, now independently supported in a
+far larger malignant compartment.
+
+**Where it disagrees, we can show why, which is better than arguing.** They publish their archetype
+signatures, so we scored them in our own 810 malignant cells. Their result appears when cells are
+grouped by their highest-scoring archetype and FOLH1 is compared between groups; ours appears when
+the correlation is taken within cells. Same cells, same signatures, two designs, two answers. The
+grouping is the cause: assigning each cell to a single module makes the groups mutually exclusive,
+so an "inflammation cell" is largely a cell that is not AR-dominant, and the androgen axis is the
+strongest positive correlate of FOLH1 there is. Their own Figure 7i legend reports the within-cell
+version — "the Inflammation Module correlated positively only in AR− cells; Glycolysis showed no
+consistent correlation" — and contradicts their Figure 7h text, so the instability is visible
+inside the paper.
+
+**One thing we would not have spotted had we not made the same mistake ourselves.** FOLH1 is one of
+the 25 genes in their AR module signature, and cells are assigned to archetypes by which module
+scores highest, so a FOLH1-high cell is more likely to be called an AR-archetype cell *because of*
+its FOLH1. In our cells this inflates the FOLH1–AR-module correlation from ρ=0.43 to ρ=0.50. It is
+the same leakage that made the version 1.1 transcription-factor analysis uninterpretable — which
+is precisely why we recognised it.
+
+**Their target recommendation is a genuine disagreement, not a methodological one.** They prefer
+ROR1 for being evenly expressed across tumour cell states. ROR1 never entered our screen: its
+median in SU2C is 0.81 FPKM, below the abundance prefilter we set before modelling. Scored post
+hoc it meets 1 of 4 criteria and reaches a targetable level in 8.6% of metastases against 98.1%
+for B7-H3. Both positions seem defensible to us and they answer different questions — evenness
+matters for a T-cell engager, absolute density for a radioligand, where delivered dose scales with
+antigen present. The paper now says that explicitly. We would value your view on whether that is
+the right way to handle it or whether it reads as special pleading.
+
+Now the corrections, in order of what they cost us.
+
+**The retention claim does not survive, and we have withdrawn it.** We argued that B7-H3, STEAP1
+and STEAP2 are retained on PSMA-low tumour cells because the difference was not significant. That
+was absence of evidence dressed as evidence of absence, and it was wrong twice over. Recomputed
+per patient rather than per cell — one patient contributes 310 of the 810 malignant cells and sits
+in the PSMA-high group, so the pooled comparison was largely that patient against the rest — every
+antigen declines on the point estimate: B7-H3 by 9.7 percentage points, STEAP1 by 24.6, STEAP2 by
+19.8. None is significant, and the 95% intervals, from inverting an exact permutation test over all
+70 label assignments, are 55 to 110 percentage points wide. Four patients against four cannot
+resolve anything below about 30 points. So the single-cell data say nothing about retention in
+either direction. The bulk argument — 92.5% of PSMA-low tumours positive, positive fraction 1.00
+in GSE126078 — is separate, far better powered and untouched; but it is now doing all the work,
+and the paper says so.
+
+**There is a sequencing-depth confounder we had missed.** The four PSMA-low patients are sequenced
+more shallowly than the four PSMA-high patients — median 1,114 against 1,689 genes per malignant
+cell — and detection of any gene scales with depth. Three of the four PSMA-low patients show 0%
+positivity for FOLH1, CD276 and STEAP1 simultaneously, which is a detection signature, not a
+biological one. Everything is now standardised within depth strata. The FOLH1 result survives
+cleanly: 25.4 points lower, p=0.029, with the gap *widest* in the best-sequenced cells, 2.0%
+against 48.5%. Depth works against that finding rather than creating it. The retention claim does
+not survive.
+
+**We validated the malignant-cell calls, and two patients fail.** Cell types had been assigned by
+marker panel, which one objection rightly questioned; GEO deposits no author annotations for this
+series, so we validated against copy number inferred from expression instead. Pooled, the calls
+hold: malignant cells carry the strongest signal of all nine compartments and 8q gain comes top of
+38 chromosome arms without having been sought. Per patient, four separate cleanly, three weakly
+and two not at all. The important point is that **the compartment result is unaffected** —
+restricted to the four validated patients, uPAR is 0.6% malignant and 63.7% myeloid, and FOLH1 is
+76.6% malignant. That is the result that converts your composition argument from inference into
+direct observation, it is robust to everything we have thrown at it, and it is now what we lead
+with.
+
+**The arithmetic was wrong.** 1,353 + 152 does not equal 1,557. Fifty-two genes are significant in
+the crude and fully adjusted models but not in the composition-adjusted one, and an earlier pass
+counted them in the composition bucket *and* excluded them from the survivors — subtracting them
+twice. The correct decomposition is 2,140 + 2,893 + 1,405 = 6,438, and 1,405 + 152 = 1,557. We are
+not pleased that this reached you.
+
+**The abstract contradicted itself on B7-H3**, giving 14% non-tumour expression and 13.7% malignant
+expression ten lines apart without saying that the first comes from normal tissue and the second
+from metastases. Fixed, in both places.
+
+**And "proliferative" is out of the Conclusions** — though the honest position is weaker than the
+objection assumed. We had reported the proliferation signal as refuted at single-cell level. With
+properly control-corrected module scores the within-cell correlation in fact agrees with the bulk
+result, the patient-level comparison is flat, and the sign reverses between scoring methods. So it
+is unresolvable in 810 cells rather than refuted, and the earlier "refuted" was itself an artefact
+of pseudo-replication and an uncorrected score.
+
+## 7. What the paper now says
 
 Following your five-step outline:
 

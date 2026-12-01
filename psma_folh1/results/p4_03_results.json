@@ -1,0 +1,143 @@
+{
+ "depth_by_patient": {
+  "n_cells": {
+   "BMET6": 32,
+   "BMET7": 46,
+   "BMET8": 41,
+   "BMET10": 100,
+   "BMET3": 31,
+   "BMET1": 60,
+   "BMET5": 310,
+   "BMET11": 98,
+   "BMET2": 92
+  },
+  "median_n_genes": {
+   "BMET6": 1036.0,
+   "BMET7": 913.5,
+   "BMET8": 1191.0,
+   "BMET10": 3100.0,
+   "BMET3": 677.0,
+   "BMET1": 1771.5,
+   "BMET5": 913.5,
+   "BMET11": 1800.0,
+   "BMET2": 1606.5
+  },
+  "median_total_umi": {
+   "BMET6": 3049.5,
+   "BMET7": 2907.0,
+   "BMET8": 4285.0,
+   "BMET10": 16971.0,
+   "BMET3": 1882.0,
+   "BMET1": 5077.5,
+   "BMET5": 3799.5,
+   "BMET11": 6449.0,
+   "BMET2": 5632.5
+  },
+  "mean_targets_detected": {
+   "BMET6": 1.125,
+   "BMET7": 0.587,
+   "BMET8": 1.073,
+   "BMET10": 4.89,
+   "BMET3": 0.484,
+   "BMET1": 3.417,
+   "BMET5": 1.397,
+   "BMET11": 3.724,
+   "BMET2": 4.25
+  }
+ },
+ "psma_low_patients": [
+  "BMET6",
+  "BMET7",
+  "BMET8",
+  "BMET10"
+ ],
+ "psma_high_patients": [
+  "BMET1",
+  "BMET5",
+  "BMET11",
+  "BMET2"
+ ],
+ "median_genes_low": 1113.5,
+ "median_genes_high": 1689.0,
+ "depth_standardised": {
+  "FOLH1": {
+   "std_pos_PSMAlow": 0.00316,
+   "std_pos_PSMAhigh": 0.25708,
+   "std_change": -0.25391,
+   "exact_p": 0.02857,
+   "ci95_change_lo": -0.452,
+   "ci95_change_hi": -0.01
+  },
+  "CD276": {
+   "std_pos_PSMAlow": 0.07131,
+   "std_pos_PSMAhigh": 0.16318,
+   "std_change": -0.09187,
+   "exact_p": 0.25714,
+   "ci95_change_lo": -0.242,
+   "ci95_change_hi": 0.144
+  },
+  "STEAP1": {
+   "std_pos_PSMAlow": 0.15598,
+   "std_pos_PSMAhigh": 0.36581,
+   "std_change": -0.20983,
+   "exact_p": 0.22857,
+   "ci95_change_lo": -0.502,
+   "ci95_change_hi": 0.38
+  },
+  "STEAP2": {
+   "std_pos_PSMAlow": 0.15731,
+   "std_pos_PSMAhigh": 0.3145,
+   "std_change": -0.15719,
+   "exact_p": 0.4,
+   "ci95_change_lo": -0.44,
+   "ci95_change_hi": 0.378
+  },
+  "TACSTD2": {
+   "std_pos_PSMAlow": 0.1035,
+   "std_pos_PSMAhigh": 0.1931,
+   "std_change": -0.08961,
+   "exact_p": 0.4,
+   "ci95_change_lo": -0.262,
+   "ci95_change_hi": 0.206
+  },
+  "PLAUR": {
+   "std_pos_PSMAlow": 0.13769,
+   "std_pos_PSMAhigh": 0.08088,
+   "std_change": 0.05681,
+   "exact_p": 0.6,
+   "ci95_change_lo": -0.244,
+   "ci95_change_hi": 0.24
+  },
+  "EPCAM": {
+   "std_pos_PSMAlow": 0.18498,
+   "std_pos_PSMAhigh": 0.40385,
+   "std_change": -0.21887,
+   "exact_p": 0.08571,
+   "ci95_change_lo": -0.44,
+   "ci95_change_hi": 0.072
+  }
+ },
+ "folh1_by_stratum": {
+  "0": {
+   "genes_range": "278-942",
+   "n_low": 53,
+   "n_high": 192,
+   "pct_pos_low": 0.0,
+   "pct_pos_high": 0.10938
+  },
+  "1": {
+   "genes_range": "943-1724",
+   "n_low": 64,
+   "n_high": 201,
+   "pct_pos_low": 0.0,
+   "pct_pos_high": 0.20398
+  },
+  "2": {
+   "genes_range": "1726-6721",
+   "n_low": 102,
+   "n_high": 167,
+   "pct_pos_low": 0.01961,
+   "pct_pos_high": 0.48503
+  }
+ }
+}

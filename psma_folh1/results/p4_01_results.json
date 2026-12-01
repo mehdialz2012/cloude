@@ -1,0 +1,261 @@
+{
+ "source": "GSE143791 (Kfoury) malignant cells",
+ "compared_with": "Weng et al. Nat Commun 2026;17:7727",
+ "n_cells_total": 16890,
+ "n_malignant": 810,
+ "n_patients": 9,
+ "module_mapping": {
+  "AR": "prog_AR_axis",
+  "Inflammation": "prog_inflammation",
+  "Glycolysis/hypoxia": "prog_hypoxia",
+  "Cycling": "prog_proliferation",
+  "NE": "prog_NE",
+  "EMT": "prog_EMT"
+ },
+ "R1_archetype_populations": {
+  "AR": {
+   "n_cells": 165,
+   "mean_FOLH1": 0.62353,
+   "pct_FOLH1_pos": 0.40606,
+   "auc_vs_other_modules": 0.64552
+  },
+  "Glycolysis/hypoxia": {
+   "n_cells": 148,
+   "mean_FOLH1": 0.26881,
+   "pct_FOLH1_pos": 0.18919,
+   "auc_vs_other_modules": 0.50432
+  },
+  "NE": {
+   "n_cells": 67,
+   "mean_FOLH1": 0.18535,
+   "pct_FOLH1_pos": 0.13433,
+   "auc_vs_other_modules": 0.47365
+  },
+  "EMT": {
+   "n_cells": 209,
+   "mean_FOLH1": 0.16615,
+   "pct_FOLH1_pos": 0.11483,
+   "auc_vs_other_modules": 0.4558
+  },
+  "Cycling": {
+   "n_cells": 110,
+   "mean_FOLH1": 0.1332,
+   "pct_FOLH1_pos": 0.10909,
+   "auc_vs_other_modules": 0.45619
+  },
+  "Inflammation": {
+   "n_cells": 111,
+   "mean_FOLH1": 0.07655,
+   "pct_FOLH1_pos": 0.05405,
+   "auc_vs_other_modules": 0.42688
+  }
+ },
+ "R1_ordering": [
+  "AR",
+  "Glycolysis/hypoxia",
+  "NE",
+  "EMT",
+  "Cycling",
+  "Inflammation"
+ ],
+ "R1b_top50_assignment": {
+  "AR": {
+   "n_cells": 405,
+   "mean_FOLH1": 0.42894,
+   "auc_vs_rest": 0.60635
+  },
+  "NE": {
+   "n_cells": 574,
+   "mean_FOLH1": 0.36796,
+   "auc_vs_rest": 0.62196
+  },
+  "Glycolysis/hypoxia": {
+   "n_cells": 405,
+   "mean_FOLH1": 0.35517,
+   "auc_vs_rest": 0.56549
+  },
+  "Inflammation": {
+   "n_cells": 551,
+   "mean_FOLH1": 0.25749,
+   "auc_vs_rest": 0.50153
+  },
+  "EMT": {
+   "n_cells": 405,
+   "mean_FOLH1": 0.22365,
+   "auc_vs_rest": 0.47321
+  },
+  "Cycling": {
+   "n_cells": 562,
+   "mean_FOLH1": 0.20784,
+   "auc_vs_rest": 0.45095
+  }
+ },
+ "R2_within_cell_correlation": {
+  "AR": {
+   "rho_pooled_cells": 0.4024,
+   "mean_within_patient_rho": 0.27559,
+   "p_perm_within_patient": 0.0001,
+   "n_patients_evaluable": 6,
+   "n_patients_rho_negative": 1
+  },
+  "Inflammation": {
+   "rho_pooled_cells": -0.05608,
+   "mean_within_patient_rho": -0.04983,
+   "p_perm_within_patient": 0.31177,
+   "n_patients_evaluable": 6,
+   "n_patients_rho_negative": 3
+  },
+  "Glycolysis/hypoxia": {
+   "rho_pooled_cells": 0.19725,
+   "mean_within_patient_rho": 0.10526,
+   "p_perm_within_patient": 0.027,
+   "n_patients_evaluable": 6,
+   "n_patients_rho_negative": 2
+  },
+  "Cycling": {
+   "rho_pooled_cells": -0.09483,
+   "mean_within_patient_rho": 0.11261,
+   "p_perm_within_patient": 0.029,
+   "n_patients_evaluable": 6,
+   "n_patients_rho_negative": 2
+  },
+  "NE": {
+   "rho_pooled_cells": 0.3465,
+   "mean_within_patient_rho": 0.06155,
+   "p_perm_within_patient": 0.16478,
+   "n_patients_evaluable": 6,
+   "n_patients_rho_negative": 4
+  },
+  "EMT": {
+   "rho_pooled_cells": 0.09599,
+   "mean_within_patient_rho": -0.02168,
+   "p_perm_within_patient": 0.67283,
+   "n_patients_evaluable": 6,
+   "n_patients_rho_negative": 4
+  }
+ },
+ "R3_partial_correlation": {
+  "Inflammation": {
+   "rho_crude": -0.05608,
+   "rho_partial_given_AR": -0.01883,
+   "rho_module_vs_AR": -0.09674
+  },
+  "Glycolysis/hypoxia": {
+   "rho_crude": 0.19725,
+   "rho_partial_given_AR": 0.11011,
+   "rho_module_vs_AR": 0.24748
+  },
+  "Cycling": {
+   "rho_crude": -0.09483,
+   "rho_partial_given_AR": -0.09272,
+   "rho_module_vs_AR": -0.02479
+  },
+  "NE": {
+   "rho_crude": 0.3465,
+   "rho_partial_given_AR": 0.29277,
+   "rho_module_vs_AR": 0.20985
+  },
+  "EMT": {
+   "rho_crude": 0.09599,
+   "rho_partial_given_AR": 0.15886,
+   "rho_module_vs_AR": -0.12026
+  }
+ },
+ "rho_FOLH1_vs_AR_axis_malignant": 0.4023995893524577,
+ "R3b_by_AR_context": {
+  "Inflammation": {
+   "rho_AR_high": -0.06059,
+   "rho_AR_low": -0.03348
+  },
+  "Glycolysis/hypoxia": {
+   "rho_AR_high": 0.23205,
+   "rho_AR_low": -0.01534
+  },
+  "Cycling": {
+   "rho_AR_high": -0.18966,
+   "rho_AR_low": 0.04508
+  },
+  "NE": {
+   "rho_AR_high": 0.42165,
+   "rho_AR_low": 0.10262
+  },
+  "EMT": {
+   "rho_AR_high": 0.26089,
+   "rho_AR_low": -0.08793
+  }
+ },
+ "R4_excluding_AR_module": {
+  "Glycolysis/hypoxia": {
+   "n_cells": 148,
+   "mean_FOLH1": 0.26881,
+   "auc_vs_other_nonAR": 0.54344
+  },
+  "NE": {
+   "n_cells": 67,
+   "mean_FOLH1": 0.18535,
+   "auc_vs_other_nonAR": 0.50609
+  },
+  "EMT": {
+   "n_cells": 209,
+   "mean_FOLH1": 0.16615,
+   "auc_vs_other_nonAR": 0.49503
+  },
+  "Cycling": {
+   "n_cells": 110,
+   "mean_FOLH1": 0.1332,
+   "auc_vs_other_nonAR": 0.49071
+  },
+  "Inflammation": {
+   "n_cells": 111,
+   "mean_FOLH1": 0.07655,
+   "auc_vs_other_nonAR": 0.45898
+  }
+ },
+ "R5_target_expression_in_glycolysis_cycling": {
+  "FOLH1": {
+   "n_glyc_cycling": 258,
+   "n_other": 552,
+   "pct_pos_glyc_cycling": 0.15504,
+   "pct_pos_other": 0.19203,
+   "auc_glyc_vs_other": 0.47929,
+   "mean_within_patient_rho": -0.07497,
+   "p_perm": 0.11919
+  },
+  "CD276": {
+   "n_glyc_cycling": 258,
+   "n_other": 552,
+   "pct_pos_glyc_cycling": 0.15891,
+   "pct_pos_other": 0.13587,
+   "auc_glyc_vs_other": 0.50991,
+   "mean_within_patient_rho": -0.03334,
+   "p_perm": 0.49765
+  },
+  "STEAP1": {
+   "n_glyc_cycling": 258,
+   "n_other": 552,
+   "pct_pos_glyc_cycling": 0.45736,
+   "pct_pos_other": 0.27899,
+   "auc_glyc_vs_other": 0.59189,
+   "mean_within_patient_rho": 0.09025,
+   "p_perm": 0.0465
+  },
+  "STEAP2": {
+   "n_glyc_cycling": 258,
+   "n_other": 552,
+   "pct_pos_glyc_cycling": 0.32171,
+   "pct_pos_other": 0.27717,
+   "auc_glyc_vs_other": 0.51013,
+   "mean_within_patient_rho": -0.06005,
+   "p_perm": 0.21888
+  },
+  "TACSTD2": {
+   "n_glyc_cycling": 258,
+   "n_other": 552,
+   "pct_pos_glyc_cycling": 0.17829,
+   "pct_pos_other": 0.17391,
+   "auc_glyc_vs_other": 0.50133,
+   "mean_within_patient_rho": -0.02189,
+   "p_perm": 0.67483
+  }
+ }
+}

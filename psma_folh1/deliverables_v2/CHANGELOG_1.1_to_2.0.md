@@ -1,4 +1,8 @@
-# What changed between version 1.1 and version 2.0
+# What changed between version 1.1 and version 2.1
+
+*Sections 1–5 below cover 1.1 → 2.0. The two Phase 4 sections near the end cover 2.0 → 2.1, which
+corrects an arithmetic error, withdraws the single-cell retention claim, and adds the
+reconciliation with Weng et al.*
 
 Version 2.0 is a restructuring, not a revision. The analysis was re-run from the primary data with
 an independent implementation, the inferential framework was rebuilt around the reviewer's
@@ -64,6 +68,54 @@ five-step outline, and two of the three headline claims of version 1.1 did not s
 - Deconvolving the bulk cohorts with the single-cell reference failed (86% of samples assigned a
   malignant fraction of exactly 1.00) and is reported as a negative; the marker-based adjustment
   is retained.
+
+## Corrected after the Phase 4 audit
+
+- **The attrition arithmetic was wrong.** The decomposition read 2,192 + 2,893 + 1,353, with the
+  52 genes that are significant in the crude and fully adjusted models but not the
+  composition-adjusted one counted in the composition bucket *and* excluded from the survivors —
+  subtracted twice, so 1,353 + 152 did not equal 1,557. The correct figures are
+  **2,140 + 2,893 + 1,405 = 6,438** and **1,405 + 152 = 1,557**, both exact. Corrected in all
+  seven places it appeared.
+- **The single-cell retention claim is withdrawn.** It was inferred from a non-significant
+  cell-level difference. Recomputed per patient, with confidence intervals from inverting an
+  exact permutation test, every antigen declines on the point estimate (B7-H3 −9.7 points,
+  STEAP1 −24.6, STEAP2 −19.8) with intervals 55–110 points wide and none significant. The design
+  cannot resolve a change smaller than about 30 points. The bulk retention argument is separate,
+  far better powered, and unaffected.
+- **A sequencing-depth confounder was found and corrected for.** The PSMA-low patients are
+  sequenced more shallowly than the PSMA-high patients (median 1,114 against 1,689 genes per
+  malignant cell), so lower measured positivity was expected for every gene irrespective of
+  biology. All comparisons are now standardised within depth strata. The FOLH1 result survives
+  (−25.4 points, p=0.029, and the gap is *widest* in the deepest cells); the retention claim does
+  not.
+- **Programme scores are now control-corrected.** A plain mean of z-scored expression rises with
+  the number of genes a cell detects, so it correlates with any detected gene. Scores now subtract
+  expression-bin-matched control genes, after Tirosh et al.
+- **The malignant-cell calls are now validated against copy number.** Pooled they hold (AUC 0.76;
+  8q gain the most deviated of 38 arms), but per patient four are clean, three weak and two fail.
+  Results are reported with and without the unsupported samples.
+- **"Proliferative" removed from the Conclusions**, and the proliferation signal reclassified from
+  refuted to unresolvable: the within-cell correlation agrees with the bulk result after depth
+  adjustment, the patient-level comparison is flat, and the sign reverses between scoring methods.
+- **The B7-H3 criteria statement now says which tissue each criterion was measured in**, since the
+  abstract previously reported 14% non-tumour expression and 13.7% malignant expression ten lines
+  apart without explaining that these come from normal and metastatic tissue respectively.
+
+## Added in Phase 4
+
+- **Reconciliation with Weng et al.** (*Nat Commun* 2026;17:7727), who report inflammation and
+  glycolysis associated with lower FOLH1 in over 150,000 malignant cells. Their published archetype
+  signatures were scored in our cells, reproducing their result under their between-group design
+  and ours under the within-cell design. Their own Figure 7i legend agrees with the within-cell
+  reading and disagrees with their Figure 7h text.
+- **Target leakage identified in their AR module**: FOLH1 is one of its 25 genes, which inflates
+  the FOLH1–AR-module correlation from ρ=0.43 to ρ=0.50 in our cells. This is the same error we
+  removed from our own Phase 1 transcription-factor analysis.
+- **ROR1 scored post hoc** (Supplementary Table S28). It was excluded by the abundance prefilter
+  (median 0.81 FPKM) and meets 1 of 4 criteria. The disagreement with Weng et al. is about whether
+  to optimise uniformity across cell states or absolute antigen density.
+- Supplementary Tables **S24–S28** and scripts **p4_01–p4_08**.
 
 ## Unchanged and confirmed
 

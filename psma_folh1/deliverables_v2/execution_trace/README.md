@@ -22,11 +22,32 @@ The analysis in this package is reproduced by the scripts in `../code/`, run in 
 | `p3_04_rule_test.py` | curated clinical labels and the criterion comparison (S19) |
 | `p3_04b_rule_sensitivity.py` | label scenarios and leave-one-out sensitivity for the rule test (S19b) |
 | `p3_05_figure.py` | Figure 5 |
+| `p4_01_natcomms_reconciliation.py` | both study designs run on the same cells, with our programme signatures as module proxies (S27a–c, S27g) |
+| `p4_02_retention_bounds.py` | patient-level antigen positivity with exact-permutation confidence intervals (S26) |
+| `p4_03_depth_confound.py` | the sequencing-depth imbalance and depth-standardised positivity (S25) |
+| `p4_04_cnv_validation.py` | validates the marker-based cell types against inferred copy number (S24a–b) |
+| `p4_05_weng_modules_in_our_cells.py` | scores Weng et al.'s published archetype signatures here, with the FOLH1-removed leakage control (S27d–f) |
+| `p4_06_cnv_validated_subset.py` | repeats the conclusions in the copy-number-validated patients only (S24c–d) |
+| `p4_07_programme_scores_corrected.py` | re-scores our programmes with control-gene matching and tests the depth confounder (S27h–j) |
+| `p4_08_ror1.py` | scores ROR1 against the four suitability criteria (S28) |
 
 The `s01`–`s08` scripts implement the independent replication of version 1.1 of this work and
 produce Supplementary Table S18. The `p3_*` scripts are the single-cell validation and the rule
 test; `p3_04b_rule_sensitivity.py` uses only the standard library and can be run directly on
 `../supplementary/S19_clinical_labels_and_rule_test.csv`.
+
+The `p4_*` scripts are the Phase 4 audit and the reconciliation with Weng et al. They use only
+numpy and pandas — no scipy, scikit-learn, scanpy or statsmodels — so every statistic they report
+(Spearman and partial Spearman correlations, Mann-Whitney AUCs, exact and Monte-Carlo permutation
+tests, control-gene-matched module scores, the copy-number smoothing) is implemented in the
+scripts themselves and can be run in a bare environment. `p4_04`, `p4_05` and `p4_07` re-read the
+GSE143791 count matrices and take a few minutes each; `p4_01`, `p4_02`, `p4_03` and `p4_06` run
+from `../supplementary/` and `results/` alone.
+
+`p4_05` additionally needs Weng et al.'s archetype module signatures, taken from Supplementary
+Data 8 of doi:10.1038/s41467-026-74334-z (open access, CC BY) and read from a JSON file whose
+path is given by the `WENG_MODULES` environment variable. The primary sequencing data of that
+study are under controlled access at EGA (EGAS50000001312) and are not used anywhere here.
 
 ## API keys
 

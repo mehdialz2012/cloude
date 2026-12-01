@@ -1,5 +1,15 @@
 # Phase 3 — single-cell validation and a test of the prioritisation rule
 
+> **Partly superseded — read `phase4_natcomms_and_criticisms.md` alongside this.** Two verdicts
+> below did not survive the Phase 4 audit. **P3 (B7-H3/STEAP1/STEAP2 retention) is withdrawn**: it
+> was inferred from a non-significant cell-level difference, and recomputed per patient every
+> antigen declines on the point estimate with confidence intervals 55–110 percentage points wide.
+> **P4 (proliferation) is reclassified from refuted to unresolvable.** The PSMA-low and PSMA-high
+> patient groups also differ in sequencing depth, which is not accounted for in the numbers below;
+> the FOLH1 result survives that correction and the retention claim does not. The compartment
+> result (uPAR myeloid, luminal antigens tumour-intrinsic) is unaffected and was additionally
+> confirmed in the copy-number-validated patient subset.
+
 Two additions aimed at novelty and robustness: validating the bulk conclusions in real
 single-cell data from metastatic prostate cancer, and asking whether the prioritisation rule
 the manuscript proposes actually predicts clinical activity.

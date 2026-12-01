@@ -33,8 +33,9 @@ point-by-point reply.
 - [`docs/reply_to_joe.md`](docs/reply_to_joe.md) — point-by-point response
 
 FOLH1 is modelled continuously with explicit adjustment for biopsy site, tumour composition and
-neuroendocrine differentiation. Of 6,438 crude associations, 1,557 survive adjustment and 251
-reproduce in an independent patient cohort. EMT, inflammation and hypoxia reverse sign on
+neuroendocrine differentiation. Of 6,438 crude associations, 1,405 survive adjustment; with
+152 that emerge only after it the adjusted model holds 1,557, of which 251 reproduce in an
+independent patient cohort. EMT, inflammation and hypoxia reverse sign on
 adjustment. PSMA-low is overwhelmingly AR-low/neuroendocrine disease (6 of 60 AR-positive non-NE
 metastases are PSMA-low). On the surfaceome, B7-H3 is the only antigen meeting all four
 pre-specified suitability criteria; uPAR, LAT1, MCT4 and GPC2 each fail at least two. The TXNRD1
