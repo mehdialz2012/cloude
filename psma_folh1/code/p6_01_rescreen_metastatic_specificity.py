@@ -99,9 +99,19 @@ print(f"  pass on METASTATIC tissue (this work)  {int(b.sum()):5d}")
 print(f"  pass normal but FAIL metastatic        {int((a & ~b).sum()):5d}")
 print(f"  fail normal but PASS metastatic        {int((~a & b).sum()):5d}")
 print(f"  agree                                  {int((a == b).sum()):5d}")
+def _spearman(x, y):
+    """Implemented here so the script needs no scipy, as elsewhere in this project."""
+    rx = pd.Series(x).rank().values.astype(float); ry = pd.Series(y).rank().values.astype(float)
+    rx -= rx.mean(); ry -= ry.mean()
+    d = np.sqrt((rx * rx).sum() * (ry * ry).sum())
+    return float((rx * ry).sum() / d) if d > 0 else np.nan
+
+
 if len(both):
-    print(f"  Spearman(frac_nontumour_normal, 1 - malignant share metastatic) = "
-          f"{both['frac_nontumour_sc'].corr(1 - both['malignant_share_of_expression'], method='spearman'):+.3f}")
+    rho = _spearman(both["frac_nontumour_sc"].values,
+                    1 - both["malignant_share_of_expression"].values)
+    print(f"  Spearman(non-tumour fraction in NORMAL tissue, "
+          f"non-malignant fraction in METASTATIC tissue) = {rho:+.3f}")
 
 flip = both[a & ~b].sort_values("malignant_share_of_expression")
 if len(flip):

@@ -1,0 +1,20 @@
+{
+ "thresholds": {
+  "abundance": 0.5,
+  "selectivity_vs_psma": -2.0,
+  "metastatic_specificity": 0.5,
+  "published_normal_specificity": 0.25
+ },
+ "psma_contrast_benchmark": 1.2074576813961242,
+ "n_modelled": 1425,
+ "n_scoreable": 597,
+ "n_stage1_pass": 0,
+ "stage1_genes": [],
+ "normal_vs_metastatic": {
+  "n_both": 597,
+  "pass_normal": 471,
+  "pass_metastatic": 48,
+  "pass_normal_fail_metastatic": 424,
+  "fail_normal_pass_metastatic": 1
+ }
+}

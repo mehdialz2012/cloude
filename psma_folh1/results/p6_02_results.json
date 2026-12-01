@@ -1,0 +1,12 @@
+{
+ "threshold": 0.25,
+ "n_genes": 597,
+ "pass_normal": 471,
+ "pass_metastatic": 24,
+ "pass_normal_fail_metastatic": 447,
+ "fail_normal_pass_metastatic": 0,
+ "median_nontumour_normal": 0.1417773007174735,
+ "median_nontumour_metastatic": 0.9252336448598131,
+ "spearman_between_tissues": 0.7896945670544616,
+ "median_shift": 0.7361942820465548
+}
