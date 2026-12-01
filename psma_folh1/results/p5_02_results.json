@@ -1,0 +1,374 @@
+{
+ "architecture": [
+  {
+   "gene": "FOLH1",
+   "condition": "luminal epithelium",
+   "strand": -1,
+   "expr": 17864.3125,
+   "dnase_promoter": 0.102289,
+   "n_peaks": 0,
+   "meth_promoter": 0.015658,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "FOLH1",
+   "condition": "macrophage",
+   "strand": -1,
+   "expr": 232.345825,
+   "dnase_promoter": 0.051511,
+   "n_peaks": 2,
+   "meth_promoter": 0.017348,
+   "top_peak_share": 0.77965,
+   "top_peak": "49208280-49208446",
+   "top_peak_is_promoter": true
+  },
+  {
+   "gene": "FOLH1",
+   "condition": "fibroblast",
+   "strand": -1,
+   "expr": 803.34729,
+   "dnase_promoter": 0.073222,
+   "n_peaks": 3,
+   "meth_promoter": 0.017571,
+   "top_peak_share": 0.540298,
+   "top_peak": "49208550-49208683",
+   "top_peak_is_promoter": true
+  },
+  {
+   "gene": "FOLH1",
+   "condition": "prostate gland",
+   "strand": -1,
+   "expr": 62441.335938,
+   "dnase_promoter": 0.15711,
+   "n_peaks": 0,
+   "meth_promoter": 0.016343,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "CD276",
+   "condition": "luminal epithelium",
+   "strand": 1,
+   "expr": 1707.040039,
+   "dnase_promoter": 0.137409,
+   "n_peaks": 2,
+   "meth_promoter": 0.012102,
+   "top_peak_share": 0.504897,
+   "top_peak": "73633486-73633537",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "CD276",
+   "condition": "macrophage",
+   "strand": 1,
+   "expr": 1883.553223,
+   "dnase_promoter": 0.143239,
+   "n_peaks": 1,
+   "meth_promoter": 0.011891,
+   "top_peak_share": 1.0,
+   "top_peak": "73633360-73633573",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "CD276",
+   "condition": "fibroblast",
+   "strand": 1,
+   "expr": 2474.846191,
+   "dnase_promoter": 0.133383,
+   "n_peaks": 3,
+   "meth_promoter": 0.012532,
+   "top_peak_share": 0.48599,
+   "top_peak": "73633454-73633550",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "CD276",
+   "condition": "prostate gland",
+   "strand": 1,
+   "expr": 12939.831055,
+   "dnase_promoter": 0.185767,
+   "n_peaks": 0,
+   "meth_promoter": 0.014016,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "STEAP1",
+   "condition": "luminal epithelium",
+   "strand": 1,
+   "expr": 2156.390137,
+   "dnase_promoter": 0.13294,
+   "n_peaks": 0,
+   "meth_promoter": 0.015199,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "STEAP1",
+   "condition": "macrophage",
+   "strand": 1,
+   "expr": 128.174576,
+   "dnase_promoter": 0.088076,
+   "n_peaks": 2,
+   "meth_promoter": 0.015252,
+   "top_peak_share": 0.587963,
+   "top_peak": "90154402-90154490",
+   "top_peak_is_promoter": true
+  },
+  {
+   "gene": "STEAP1",
+   "condition": "fibroblast",
+   "strand": 1,
+   "expr": 833.842651,
+   "dnase_promoter": 0.115891,
+   "n_peaks": 3,
+   "meth_promoter": 0.014076,
+   "top_peak_share": 0.490017,
+   "top_peak": "90211698-90211799",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "STEAP1",
+   "condition": "prostate gland",
+   "strand": 1,
+   "expr": 6664.638672,
+   "dnase_promoter": 0.266239,
+   "n_peaks": 0,
+   "meth_promoter": 0.012519,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "STEAP2",
+   "condition": "luminal epithelium",
+   "strand": 1,
+   "expr": 10660.71875,
+   "dnase_promoter": 0.029874,
+   "n_peaks": 1,
+   "meth_promoter": 0.01479,
+   "top_peak_share": 1.0,
+   "top_peak": "90245106-90245168",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "STEAP2",
+   "condition": "macrophage",
+   "strand": 1,
+   "expr": 286.533539,
+   "dnase_promoter": 0.020566,
+   "n_peaks": 2,
+   "meth_promoter": 0.01374,
+   "top_peak_share": 0.521399,
+   "top_peak": "90245091-90245199",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "STEAP2",
+   "condition": "fibroblast",
+   "strand": 1,
+   "expr": 7409.805664,
+   "dnase_promoter": 0.024805,
+   "n_peaks": 4,
+   "meth_promoter": 0.014392,
+   "top_peak_share": 0.383326,
+   "top_peak": "90211698-90211799",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "STEAP2",
+   "condition": "prostate gland",
+   "strand": 1,
+   "expr": 45792.617188,
+   "dnase_promoter": 0.035713,
+   "n_peaks": 0,
+   "meth_promoter": 0.008637,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "TACSTD2",
+   "condition": "luminal epithelium",
+   "strand": -1,
+   "expr": 5210.444824,
+   "dnase_promoter": 0.297803,
+   "n_peaks": 0,
+   "meth_promoter": 0.011578,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "TACSTD2",
+   "condition": "macrophage",
+   "strand": -1,
+   "expr": 221.13829,
+   "dnase_promoter": 0.072454,
+   "n_peaks": 3,
+   "meth_promoter": 0.014755,
+   "top_peak_share": 0.555764,
+   "top_peak": "58546753-58546877",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "TACSTD2",
+   "condition": "fibroblast",
+   "strand": -1,
+   "expr": 672.279907,
+   "dnase_promoter": 0.077394,
+   "n_peaks": 4,
+   "meth_promoter": 0.017003,
+   "top_peak_share": 0.480949,
+   "top_peak": "58546753-58546877",
+   "top_peak_is_promoter": false
+  },
+  {
+   "gene": "TACSTD2",
+   "condition": "prostate gland",
+   "strand": -1,
+   "expr": 38496.507812,
+   "dnase_promoter": 0.564992,
+   "n_peaks": 0,
+   "meth_promoter": 0.029055,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "PLAUR",
+   "condition": "luminal epithelium",
+   "strand": -1,
+   "expr": 562.614136,
+   "dnase_promoter": 0.085432,
+   "n_peaks": 0,
+   "meth_promoter": 0.01159,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "PLAUR",
+   "condition": "macrophage",
+   "strand": -1,
+   "expr": 7575.201172,
+   "dnase_promoter": 0.189342,
+   "n_peaks": 0,
+   "meth_promoter": 0.012302,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "PLAUR",
+   "condition": "fibroblast",
+   "strand": -1,
+   "expr": 1165.150391,
+   "dnase_promoter": 0.116663,
+   "n_peaks": 0,
+   "meth_promoter": 0.011248,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "PLAUR",
+   "condition": "prostate gland",
+   "strand": -1,
+   "expr": 1642.503784,
+   "dnase_promoter": 0.14075,
+   "n_peaks": 0,
+   "meth_promoter": 0.011007,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "ROR1",
+   "condition": "luminal epithelium",
+   "strand": 1,
+   "expr": 8644.585938,
+   "dnase_promoter": 0.163973,
+   "n_peaks": 0,
+   "meth_promoter": 0.008881,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "ROR1",
+   "condition": "macrophage",
+   "strand": 1,
+   "expr": 1634.857178,
+   "dnase_promoter": 0.074664,
+   "n_peaks": 0,
+   "meth_promoter": 0.010233,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  },
+  {
+   "gene": "ROR1",
+   "condition": "fibroblast",
+   "strand": 1,
+   "expr": 11143.060547,
+   "dnase_promoter": 0.148899,
+   "n_peaks": 1,
+   "meth_promoter": 0.009943,
+   "top_peak_share": 1.0,
+   "top_peak": "63773899-63773962",
+   "top_peak_is_promoter": true
+  },
+  {
+   "gene": "ROR1",
+   "condition": "prostate gland",
+   "strand": 1,
+   "expr": 26723.484375,
+   "dnase_promoter": 0.274918,
+   "n_peaks": 0,
+   "meth_promoter": 0.014093,
+   "top_peak_share": NaN,
+   "top_peak": NaN,
+   "top_peak_is_promoter": NaN
+  }
+ ],
+ "observed_single_cell_log2": {
+  "FOLH1": 5.807166863002278,
+  "CD276": 2.1010861251143145,
+  "STEAP1": 5.748143143477692,
+  "STEAP2": 6.976398888333061,
+  "TACSTD2": 3.3091254955579537,
+  "PLAUR": -6.489141262747579
+ },
+ "predicted_vs_observed": {
+  "CD276": {
+   "predicted_log2_luminal_over_macrophage": -0.14188,
+   "observed_log2_malignant_over_myeloid": 2.10109
+  },
+  "FOLH1": {
+   "predicted_log2_luminal_over_macrophage": 6.25855,
+   "observed_log2_malignant_over_myeloid": 5.80717
+  },
+  "PLAUR": {
+   "predicted_log2_luminal_over_macrophage": -3.74869,
+   "observed_log2_malignant_over_myeloid": -6.48914
+  },
+  "STEAP1": {
+   "predicted_log2_luminal_over_macrophage": 4.06189,
+   "observed_log2_malignant_over_myeloid": 5.74814
+  },
+  "STEAP2": {
+   "predicted_log2_luminal_over_macrophage": 5.21257,
+   "observed_log2_malignant_over_myeloid": 6.9764
+  },
+  "TACSTD2": {
+   "predicted_log2_luminal_over_macrophage": 4.55215,
+   "observed_log2_malignant_over_myeloid": 3.30913
+  }
+ }
+}

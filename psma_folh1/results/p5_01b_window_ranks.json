@@ -1,0 +1,68 @@
+{
+ "bulk_dnase": {
+  "n_windows": 383,
+  "element_rank": 2,
+  "promoter_rank": 1,
+  "element_percentile": 0.5221932114882507,
+  "top_window": {
+   "start": 49208330.0,
+   "end": 49208671.0,
+   "mean": 0.46261999011039734
+  }
+ },
+ "bulk_atac": {
+  "n_windows": 383,
+  "element_rank": 4,
+  "promoter_rank": 1,
+  "element_percentile": 1.0443864229765014,
+  "top_window": {
+   "start": 49208330.0,
+   "end": 49208671.0,
+   "mean": 0.40899765491485596
+  }
+ },
+ "luminal_dnase": {
+  "n_windows": 383,
+  "element_rank": 2,
+  "promoter_rank": 1,
+  "element_percentile": 0.5221932114882507,
+  "top_window": {
+   "start": 49208330.0,
+   "end": 49208671.0,
+   "mean": 0.2626049816608429
+  }
+ },
+ "luminal_atac": {
+  "n_windows": 383,
+  "element_rank": 3,
+  "promoter_rank": 1,
+  "element_percentile": 0.783289817232376,
+  "top_window": {
+   "start": 49208330.0,
+   "end": 49208671.0,
+   "mean": 0.7228821516036987
+  }
+ },
+ "macrophage_dnase": {
+  "n_windows": 383,
+  "element_rank": 11,
+  "promoter_rank": 1,
+  "element_percentile": 2.8720626631853787,
+  "top_window": {
+   "start": 49208330.0,
+   "end": 49208671.0,
+   "mean": 0.11646850407123566
+  }
+ },
+ "macrophage_atac": {
+  "n_windows": 383,
+  "element_rank": 8,
+  "promoter_rank": 1,
+  "element_percentile": 2.088772845953003,
+  "top_window": {
+   "start": 49208330.0,
+   "end": 49208671.0,
+   "mean": 0.25533726811408997
+  }
+ }
+}
