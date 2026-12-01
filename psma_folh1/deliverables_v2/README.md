@@ -1,27 +1,21 @@
-# PSMA-low metastatic prostate cancer — deliverables v2.3
+# Beyond PSMA replacement — deliverables v3.0
 
-Restructured after peer review. Version 1.1 asked what predicts PSMA expression; this version asks
-what distinguishes PSMA-low disease and which cell-surface targets remain available in it.
+**v3.0 is a reframing, and it changes the paper's conclusion.** Versions 1.1 through 2.3 asked
+which surface antigen could replace PSMA in PSMA-low disease and answered B7-H3. That answer does
+not survive. A pre-registered rescreen shows the tumour-cell-specificity criterion the field uses
+— scored against single-cell atlases of normal tissue — reverses on 447 of the 471 surfaceome
+genes it accepts once the same quantity is measured in metastatic tissue, with no gene moving the
+other way. B7-H3 was one of the 447. Rescreened properly, **no antigen passes**, and the paper's
+contribution is now the methodological finding and the screen, not a nomination.
 
-**v2.3 is v2.2 with an editorial pass only — no result, number or conclusion has changed.** The
-abstract's Results section was cut by half (643 to 302 words), and two references that had lost
-their in-text citations during revision were re-cited. If you have read v2.2, you do not need to
-re-read the paper; the science is identical.
-
-**v2.2 superseded v2.1 and v2.0.** v2.2 added the AlphaGenome 2 work described in the Headline
-below. v2.1 corrected an arithmetic error in the attrition figures, **withdrew the
-single-cell retention claim** for B7-H3, STEAP1 and STEAP2 (it rested on a non-significant
-cell-level difference and does not survive patient-level analysis), accounted for a
-sequencing-depth confounder found in the single-cell comparison, validated the malignant-cell
-calls against inferred copy number, and reconciled the work with Weng et al. (*Nat Commun* 2026).
-If you hold a copy labelled v2.0 or v2.1, discard it. See `CHANGELOG_1.1_to_2.0.md`,
-`phase4_natcomms_and_criticisms.md` and `phase5_alphagenome2.md`.
+If you hold v2.3 or earlier, discard it: the title, the abstract and the conclusion have all
+changed. See `CHANGELOG_1.1_to_2.0.md` and `phase6_rescreen.md`.
 
 | | |
 |---|---|
 | `manuscript/` | the manuscript (`.docx` and `.md`) |
 | `figures/` | Figures 1–6 (PNG and SVG), also embedded in the manuscript |
-| `supplementary/` | Supplementary Tables S1–S33 (56 files) |
+| `supplementary/` | Supplementary Tables S1–S35 (60 files) |
 | `code/` | the complete analysis, runnable from primary data |
 | `execution_trace/` | how to run it, and the environment |
 | `CHANGELOG_1.1_to_2.0.md` | what changed, what was removed, and why |
@@ -29,6 +23,7 @@ If you hold a copy labelled v2.0 or v2.1, discard it. See `CHANGELOG_1.1_to_2.0.
 | `phase3_singlecell_and_rule.md` | the single-cell validation and the rule test, including what failed |
 | `phase4_natcomms_and_criticisms.md` | reconciliation with Weng et al. (*Nat Commun* 2026), and six criticisms tested |
 | `phase5_alphagenome2.md` | the FOLH1 locus re-run under AlphaGenome 2, and what it settled |
+| `phase6_rescreen.md` | the specificity criterion, the rescreen, and the withdrawn nomination |
 
 ## Headline
 

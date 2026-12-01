@@ -1,6 +1,6 @@
-# What distinguishes PSMA-low metastatic prostate cancer, and which cell-surface targets remain available in it
+# Beyond PSMA replacement: why surface-antigen screens misrank targets in metastatic prostate cancer
 
-**Running title:** Biology and targetable surfaceome of the PSMA-low state
+**Running title:** Measuring tumour-cell specificity in the tissue that matters
 
 ---
 
@@ -8,8 +8,11 @@
 
 **Background.** PSMA-targeted radioligand therapy is standard of care in metastatic
 castration-resistant prostate cancer (mCRPC), but 10–20% of patients are PSMA-PET-negative at
-baseline and most patients harbour at least one PSMA-negative metastasis. What distinguishes this
-compartment biologically, and which cell-surface antigens remain available in it, is unresolved.
+baseline and most patients harbour at least one PSMA-negative metastasis. Several alternative
+surface antigens have been proposed for this compartment, nominated from differential expression
+in bulk tumours and screened for tumour-cell specificity against single-cell atlases of normal
+tissue. We asked whether those two steps survive scrutiny, and what is left of the candidate list
+when they do not.
 Alternative targets have generally been nominated from differential expression in bulk tumours,
 without separating tumour-intrinsic biology from the composition of a metastatic biopsy and
 without assessment against the criteria that determine whether a ligand can be delivered.
@@ -30,34 +33,42 @@ with metastatic disease.
 
 **Results.** Of 6,438 genes associated with FOLH1 in crude analysis, 2,140 were explained by
 tumour composition or biopsy site and 2,893 more by neuroendocrine differentiation, leaving 1,405;
-with 152 emerging only after adjustment, the adjusted model contained 1,557. Epithelial–mesenchymal
-transition, inflammatory response and hypoxia reversed sign on adjustment and belong to the biopsy
-rather than to the tumour cells. Of 715 testable genes, 251 reproduced in GSE126078. PSMA-low
-disease was overwhelmingly AR-low: only 6 of 60 AR-positive, non-neuroendocrine metastases fell in
-the cohort's bottom FOLH1 quartile. Most surface antigens were retained rather than lost; of 36
-candidates only B7-H3 (CD276) met all four suitability criteria, while uPAR lost significance
-entirely after adjustment. In 16,890 single cells from nine bone metastases, 810 of them malignant,
-uPAR drew 1.0% of its expression from malignant cells and 71.8% from myeloid cells, against 79.6%
-malignant for FOLH1 — unchanged in the four patients whose malignant calls were confirmed by
-inferred copy number. Three results qualified the bulk analysis: B7-H3 drew only 14% of its
-expression from malignant cells in metastatic tissue against 59% from stroma, so the specificity
-criterion it met in normal tissue fails there; retention of B7-H3, STEAP1 and STEAP2 could not be
-established, with 95% confidence intervals 55 to 110 percentage points wide; and the proliferation
-signal was not resolvable. An apparent conflict with an independent cohort of over 150,000
-malignant cells resolved into a difference of study design rather than of biology, and a sequence
-model conditioned only on cell type reproduced the compartment result (ρ=+0.89 across six targets),
-placing uPAR, B7-H3 and ROR1 — and no other target — on the fibroblast side of the
-tumour-epithelium contrast. Across eight targets with prostate-cancer trial read-outs,
-tumour-to-normal contrast separated clinically active from inactive targets (AUC 1.00, p=0.036)
-whereas enrichment did not (AUC 0.47).
+251 of 715 testable genes reproduced in GSE126078. PSMA-low disease was overwhelmingly AR-low:
+only 6 of 60 AR-positive, non-neuroendocrine metastases fell in the cohort's bottom FOLH1
+quartile. Screening the surfaceome on four pre-specified criteria, only B7-H3 (CD276) met all
+four, while uPAR lost significance entirely after adjustment. In 16,890 single cells from nine
+bone metastases, 810 of them malignant, uPAR drew 1.0% of its expression from malignant cells and
+71.8% from myeloid cells against 79.6% malignant for FOLH1 — unchanged in the four patients whose
+malignant calls were confirmed by inferred copy number — and a sequence model conditioned only on
+cell type, which had seen none of these data, reproduced that result (ρ=+0.89 across six targets).
+B7-H3, however, drew only 14% of its expression from malignant cells in metastatic tissue against
+59% from stroma. In a pre-registered test of whether that was one unlucky gene or the criterion
+itself, the published specificity threshold was applied unchanged to the identical construct in
+both tissues: of 597 scoreable surfaceome genes, 471 pass in normal tissue and 24 in metastatic
+tissue; 447 pass in normal and fail in metastatic tissue and none goes the other way; the median
+non-tumour fraction rises from 0.142 to 0.925 while the two measurements still correlate at
+ρ=+0.79. Rescreening with the corrected criterion, 540 of 597 genes passed abundance, 22 also
+passed selectivity, and none also passed tumour-cell specificity. The candidates separate into
+antigens with usable contrast that are not tumour-derived (B7-H3: contrast −1.24 against PSMA's
+own benchmark, non-tumour fraction 0.828) and antigens that are tumour-intrinsic but lack contrast
+(STEAP1 −2.12 and 0.134; STEAP2 −2.54 and 0.077). A pre-registered test of an androgen-axis
+mechanism for the FOLH1 regulatory element failed its stated threshold. Across eight targets with
+prostate-cancer trial read-outs, tumour-to-normal contrast separated clinically active from
+inactive targets (AUC 1.00, p=0.036) whereas enrichment did not (AUC 0.47).
 
-**Conclusions.** The PSMA-low metastatic compartment is, in the main, AR-low or neuroendocrine
-disease with an AR-axis-low transcriptional programme that is already detectable in primary
-cancer. It is not covered by the surface antigens most often proposed for it. Candidate
-targets for this compartment should be prioritised on retention and tumour-to-normal contrast
-rather than on enrichment. On that basis B7-H3 is the leading candidate on bulk and protein
-evidence, with the important qualification that most of its expression in metastatic tissue is
-not tumour-derived; the luminal antigens are reduced but not absent.
+**Conclusions.** Two steps the field uses to nominate replacement antigens both fail, and they
+fail systematically rather than case by case. Differential expression in bulk metastatic biopsies
+is dominated by what else is in the biopsy: three quarters of the apparent PSMA-low programme is
+composition and lineage. Tumour-cell specificity scored against normal-tissue single-cell atlases
+is calibrated for a tissue with neither desmoplastic stroma nor infiltrate at tumour density, and
+misranks 447 of the 471 surfaceome genes it accepts. Rescreening with both steps corrected, no
+surface antigen in PSMA-low disease combines PSMA-like tumour-to-normal contrast with PSMA-like
+tumour-cell specificity. The candidates separate into two groups that do not overlap: antigens
+with usable contrast that are largely not tumour-derived in metastatic tissue, B7-H3 among them,
+and antigens that are genuinely tumour-intrinsic but lack contrast against the organs that limit
+dosing, STEAP1 and STEAP2 among them. B7-H3's weakness is not an engineering problem; STEAP1's and
+STEAP2's may be. On present evidence this compartment has no drop-in replacement antigen, and the
+screens that have reported one were measuring specificity in the wrong tissue.
 
 **Keywords:** PSMA; FOLH1; prostate cancer; radioligand therapy; target discovery; surfaceome;
 B7-H3; tumour composition
@@ -223,6 +234,31 @@ calls were taken as supported if its malignant cells separated from its haematop
 AUC ≥ 0.70, a threshold fixed before the per-patient results were examined. Chromosome arms were
 assigned from GRCh38 centromere positions.
 
+**Surfaceome rescreen on metastatic tumour-cell specificity.** Every cell in GSE143791 belongs to
+one of nine annotated types and the eight non-malignant ones are all immune or stromal, so the
+construct the published criterion uses — the fraction of a gene's expression contributed by immune
+and stromal cells — is directly available in metastatic tissue as one minus the malignant share of
+summed counts. A gene was treated as scoreable if it was detected in at least 5% of the 810
+malignant cells and in at least 20 cells overall; the binomial standard error on the malignant
+share is reported per gene. The comparison between tissues applies the published threshold of 0.25
+unchanged to both, so that only the tissue differs. The rescreen itself applies the published
+abundance and selectivity thresholds unchanged and one new criterion set a priori, that more than
+half of a gene's expression in metastatic tissue comes from malignant cells; expensive
+protein-level criteria are reserved for survivors, as in §2.4. Thresholds, controls and a
+commitment to report a null result were committed to the version-controlled repository before the
+analysis was run.
+
+**Transcription factors at the FOLH1 element.** AlphaGenome 2 serves 911 imputed TF ChIP-seq
+tracks for prostate conditions at 128-bp resolution; tracks were averaged per factor, giving 778
+distinct factors. Binding was summarised as the mean predicted signal over the element divided by
+the mean over the 128-kb locus, with the promoter as a positive control region and the matched
+no-peak gene-body region from §2.6 as a negative one, in prostate luminal epithelium, prostate
+gland and macrophage. The hypothesis, failure condition and controls were pre-registered: at least
+one of AR, FOXA1 or HOXB13 was to rank in the top 5% of factors in luminal epithelium, failing
+which the androgen-axis mechanism would be reported as unsupported. These tracks carry
+imputation_mode "imputed_exploratory" and are therefore predictions of binding rather than
+measurements of it.
+
 **Comparison with Weng et al. [35].** Their six archetype module signatures were taken from their
 Supplementary Data 8 and scored in our malignant cells by the same control-matched construction.
 Two designs were then compared on the same cells: their between-group design, which assigns each
@@ -339,7 +375,10 @@ CRPC-adenocarcinoma, p=1.3×10⁻³), with 11 of 15 NEPC and 8 of 34 adenocarcin
 bottom quartile; the composition-adjusted effect sizes agree with discovery at ρ=0.44, and the
 within-adenocarcinoma analysis at ρ=0.35.
 
-### Most surface antigens are retained, and only one is a credible alternative target
+### Most surface antigens are retained, and on these criteria only one appears credible
+
+*The tumour-cell-specificity criterion used in this section is revised in §3.9, which finds it
+miscalibrated. The nomination that follows does not survive that revision.*
 
 Of 1,425 surfaceome genes expressed in mCRPC, 55 are enriched in PSMA-low tumours, 186 are lost
 and 1,184 are unchanged after full adjustment. The therapeutically relevant observation is not the
@@ -580,6 +619,108 @@ Their data are under controlled access (EGA EGAS50000001312, requiring instituti
 approval), so the comparison above runs on 810 cells rather than on the cells that produced the
 original claim. Repeating it in their cohort is the natural next step.
 
+### The specificity criterion is calibrated on the wrong tissue, and it misranks most of the surfaceome
+
+The screen in §3.3 scored tumour-cell specificity against Human Protein Atlas single-cell data
+from normal tissue, because that is the reference the field uses and because no equivalent atlas
+of metastatic tissue existed when the criterion was set. B7-H3 passed it at a non-tumour fraction
+of 0.14 and then failed when the same quantity was measured in metastatic tissue, where 86% of its
+expression is not malignant. That could be a single unlucky gene or it could be the criterion. The
+single-cell data answer the question directly, and the analysis below was pre-registered — its
+thresholds, its controls and a commitment to report a null result were committed to the repository
+before it was run.
+
+Every cell in GSE143791 belongs to one of nine types and the eight non-malignant ones are all
+immune or stromal, so the identical construct the published criterion uses — the fraction of a
+gene's expression coming from immune or stromal cells — is available in metastatic tissue. Of
+1,425 modelled surfaceome genes, 597 are detected often enough to estimate it (≥5% of malignant
+cells and ≥20 cells overall; median standard error 0.025). Applying the published threshold of
+0.25 unchanged to both tissues:
+
+| | normal tissue (published) | metastatic tissue |
+|---|---|---|
+| genes passing | **471 of 597 (79%)** | **24 of 597 (4%)** |
+| median non-tumour fraction | 0.142 | 0.925 |
+
+**447 genes pass in normal tissue and fail in metastatic tissue. None goes the other way.** The
+median shift is +0.736 and 594 of the 597 genes move in that direction. The two measurements
+correlate at Spearman +0.79, so they rank genes alike: the criterion is not noisy, it is
+miscalibrated, and the direction of the error is always the same. Collagen I is the clearest case
+— COL1A1 has a non-tumour fraction of 0.139 in normal tissue and a malignant share of 0.003 in
+metastatic tissue — and COL1A2, COL3A1, THY1, HLA-A, HSPG2 and CTSD behave the same way. Normal
+tissue has no desmoplastic stroma and no infiltrate at tumour density, and the malignant
+compartment of a metastasis is a minority of its cells.
+
+That the malignant compartment is a minority does not by itself produce the shift. Malignant cells
+are 4.8% of this dataset, so a gene expressed uniformly across cell types would have a malignant
+share near 0.048; FOLH1 reaches 0.862, eighteen-fold above that floor, and STEAP2 0.923. The
+measure discriminates. What it discriminates against is genes whose expression is mostly somewhere
+else, which is precisely the information normal tissue cannot supply.
+
+### Rescreening the surfaceome with the corrected criterion leaves nothing
+
+Applying the criteria in sequence to the 597 scoreable genes, with every threshold taken unchanged
+from §3.3 except the new one, which was set a priori at "more than half of the gene's expression
+in metastatic tissue comes from malignant cells":
+
+| | genes |
+|---|---|
+| scoreable in metastatic single-cell data | 597 |
+| pass abundance in PSMA-low tumours | 540 |
+| also pass selectivity against dose-limiting organs | **22** |
+| also pass tumour-cell specificity in metastatic tissue | **0** |
+
+No gene passes. The best non-tumour fraction among the 22 that clear the bulk criteria is 0.573.
+Of the 22 genes on the published shortlist that are scoreable here, 20 pass the specificity
+criterion in normal tissue and 7 in metastatic tissue — PSCA, CLDN4, CLDN3, STEAP2, STEAP1, FOLH1
+and TACSTD2, every one a prostate luminal antigen (Supplementary Table S34).
+
+The failure is not random, and the shape of it is the useful part:
+
+| | contrast vs PSMA's own | non-tumour fraction, metastatic |
+|---|---|---|
+| **B7-H3 (CD276)** | **−1.24** (best of any candidate) | **0.828** |
+| STEAP1 | −2.12 | **0.134** |
+| STEAP2 | −2.54 | **0.077** |
+| *FOLH1 (PSMA itself)* | *−7.22* | *0.138* |
+| PSCA | −10.92 | 0.013 |
+
+The candidates separate into two groups that do not overlap. B7-H3 has the best tumour-to-normal
+contrast of anything tested and the worst tumour-cell specificity. STEAP1 and STEAP2 have
+tumour-cell specificity at or better than PSMA's own and contrast that falls short of it. FOLH1's
+contrast is low here by construction, since the benchmark is PSMA's contrast in PSMA-high disease
+and this column is measured in PSMA-low disease; that gap is the clinical problem the paper
+addresses.
+
+**B7-H3 is therefore not an unlucky exception but one of the 447.** Its nomination in §3.3, and
+the nominations of the other antigens proposed for this compartment, rest on a measurement made in
+a tissue that does not contain the cells responsible for the signal.
+
+### A mechanistic hypothesis that did not survive its own test
+
+If no replacement antigen exists, the obvious alternative is to raise the antigen already there,
+and the paper's own results point at the androgen axis: PSMA-low disease is overwhelmingly AR-low
+(§3.2), AR is the strongest single-cell correlate of FOLH1 in malignant cells (§3.5), and the
+nominated regulatory element is luminal-epithelium-specific (§3.8). We pre-registered a test of
+that mechanism — at least one of AR, FOXA1 or HOXB13 should rank in the top 5% of transcription
+factors by predicted binding at the element in prostate luminal epithelium — with the failure
+condition stated in advance.
+
+**It failed.** FOXA1 ranks 105 of 778 against a threshold of 39, and AR and HOXB13 have no tracks
+among the factors served for these conditions, so only one of the three could be examined at all.
+The androgen-axis mechanism is not supported here, and we report it as unsupported rather than
+rephrase the hypothesis around the result.
+
+Two things in that analysis are worth keeping. The controls behaved: element-over-locus binding
+for the leading factor is 3.58 in luminal epithelium against 1.41 in macrophage, and the matched
+region with no predicted accessibility sits at about 1.0 for every factor, which confirms the
+element as a genuine luminal-specific regulatory element by a third independent measurement after
+DNase and ATAC. And FOXA1 binding at the element is itself luminal-specific (2.07 against 1.06 in
+macrophage) without FOXA1 being a leading factor. The factors that do lead — POU2F2, HNF4A, EBF1,
+RXRA, RARA — are a hypothesis for someone with the means to test them, not a result (Supplementary
+Table S35). These tracks are imputed rather than measured for these cell types, so all of it is a
+prediction about binding.
+
 ### Does the prioritisation rule predict clinical activity? (Figure 5d)
 
 Of sixteen surface targets with curated prostate-cancer trial read-outs, eight are informative
@@ -667,13 +808,27 @@ consistent with the cell-type result above. We report the per-patient analysis a
 
 ## Discussion
 
-The principal finding of this work is a negative one, and it is actionable. The surface antigens
-most often proposed as PSMA alternatives were nominated from differential expression in bulk
-tumours. When FOLH1 is modelled continuously and the analysis is adjusted for what else is present
-in a metastatic biopsy, three quarters of that differential expression disappears, roughly two
-thirds of the remainder fails to reproduce in an independent patient cohort, and the specific
-candidates that survive both filters fail on the properties that determine whether a ligand can be
-delivered: abundance on tumour cells and contrast against the organs that limit dosing.
+The principal finding of this work is that two steps the field uses to nominate replacement
+antigens fail, and that they fail systematically rather than case by case.
+
+The first is differential expression in bulk metastatic biopsies. When FOLH1 is modelled
+continuously and the analysis is adjusted for what else is present in the biopsy, three quarters
+of that differential expression disappears, roughly two thirds of the remainder fails to reproduce
+in an independent patient cohort, and the candidates that survive both filters are not tumour-cell
+genes at all: uPAR draws 1% of its expression from malignant cells and 72% from myeloid cells.
+
+The second is more consequential because it is less visible. Tumour-cell specificity is routinely
+scored against single-cell atlases of normal tissue, and normal tissue is the wrong reference for
+a metastasis. Applying the published threshold unchanged to the identical construct in both
+tissues, 471 of 597 surfaceome genes pass in normal tissue and 24 in metastatic tissue; 447 pass
+in one and fail in the other, and not one goes the other way. The two measurements correlate at
+ρ=0.79, so this is not noise: the criterion ranks genes sensibly and scores them against a
+baseline that does not exist in the tissue a drug would enter. Collagen I passes it.
+
+The consequence for this paper is that its own lead nomination does not survive. B7-H3 was not an
+unlucky gene; it was one of the 447, and the analysis that nominated it in §3.3 was measuring
+specificity in a tissue where the stroma is absent. We report that rather than keep the nomination
+with a caveat attached.
 
 The reframing this implies is that **alternative targets for PSMA-low disease should be sought
 among antigens that are retained, not among antigens that are enriched.** Enrichment within a
@@ -682,7 +837,8 @@ cells, which in a bulk biopsy includes stroma and immune infiltrate — exactly 
 uPAR, MRC2 and versican here. The point is not academic for uPAR, which has been carried as far as
 PET/MRI imaging in prostate cancer [31]: an antigen drawing 1% of its expression from malignant
 cells will image and dose the infiltrate rather than the tumour. Retention combined with contrast is the property that matters, and
-on that basis B7-H3 leads in this dataset, with STEAP1 and STEAP2 behind it. That B7-H3 is
+and on bulk evidence alone B7-H3 leads, with STEAP1 and STEAP2 behind it — an ordering that
+reverses once specificity is measured in metastatic tissue. That B7-H3 is
 *reduced* in PSMA-low tumours is not an argument against it: it is retained in 93% of them at a
 contrast close to PSMA's own, and clinically active agents against it already exist [28]. STEAP1
 remains attractive on the same logic and is already in clinical development with a T-cell engager
@@ -760,6 +916,16 @@ together, the single-cell analysis is capable of establishing which compartment 
 expression comes from — which is what it is used for, and where its results are robust — and is
 not capable of resolving modest differences in antigen positivity between patient groups.
 
+The rescreen has limits of its own, and they bear on how far its conclusion travels. The
+metastatic measurement rests on 810 malignant cells from nine patients, all bone metastases;
+liver and lymph-node metastases differ in stromal composition and could shift individual genes,
+though the direction of the overall effect — normal tissue being permissive — does not depend on
+site. It is RNA, not protein, and a gene may be transcribed in one compartment and presented on
+another. Only 597 of 1,425 modelled surfaceome genes are detected often enough to be scored, so
+the screen is silent on the rest, and genes expressed at low level on tumour cells are exactly the
+ones most likely to be missed. The conclusion that nothing passes is therefore a statement about
+the 597, not about the surfaceome entire.
+
 Finally, the central positive claim is a prioritisation rather than a demonstration. B7-H3 is
 nominated on bulk retention, tumour-to-normal contrast and protein evidence; its tumour-cell
 specificity passes in normal tissue and fails in metastatic tissue, where 59% of its expression is
@@ -770,15 +936,24 @@ dose to it.
 
 ### Conclusions
 
-The PSMA-low metastatic compartment is largely AR-low or neuroendocrine disease with an
-AR-axis-low programme that is already present in treatment-naive primary cancer. Three quarters of
-the transcriptional differences previously attributed to it reflect biopsy composition and lineage.
-The compartment is not covered by the surface antigens most often proposed for it; of 36
-candidates assessed against pre-specified suitability criteria, only B7-H3 satisfies all four, and
-it does so by being retained rather than enriched. That nomination is a priority for testing
-rather than a solution: in metastatic tissue most of B7-H3's expression is not tumour-derived, and
-an independent cohort reports it declining alongside PSMA. Tumour-to-normal contrast, not enrichment, is the criterion that
-tracks clinical activity among targets that have been tried.
+Replacement antigens for PSMA-low prostate cancer have been nominated by two steps that do not
+survive examination. Differential expression in bulk metastatic biopsies is dominated by biopsy
+composition and lineage, which account for three quarters of the apparent PSMA-low programme and
+produce candidates such as uPAR that are myeloid genes rather than tumour antigens. Tumour-cell
+specificity scored against normal-tissue single-cell atlases is calibrated against a baseline the
+tissue does not have, and reverses the verdict on 447 of the 471 surfaceome genes it accepts.
+
+With both corrected, no surface antigen in this compartment combines PSMA-like tumour-to-normal
+contrast with PSMA-like tumour-cell specificity. The candidates fall into two groups that do not
+overlap, and the distinction is practical rather than semantic: an antigen that is not on tumour
+cells cannot be fixed by a better binder or a different payload, whereas an antigen with
+insufficient contrast against a dose-limiting organ is a dosing and engineering problem. B7-H3
+belongs to the first group and STEAP1 and STEAP2 to the second.
+
+The compartment is largely AR-low or neuroendocrine disease, and on present evidence it has no
+drop-in replacement antigen. Tumour-to-normal contrast, not enrichment, is the criterion that
+tracks clinical activity among targets that have been tried, and tumour-cell specificity has to be
+measured in tumour tissue for any of it to mean anything.
 
 ---
 
@@ -921,5 +1096,8 @@ leakage control · S28 ROR1 scored against the four suitability criteria · S29 
 under AlphaGenome 2 by cell type · S30 window ranks of the nominated element by cell type and
 assay · S31 CpG variant effects on predicted expression and methylation · S32 cross-target
 cell-type preference predicted from sequence, against the observed single-cell compartment shares
-· S33 expression conditioning per patient, with the sample-quality covariates that explain it. S19b gives the rule test
+· S33 expression conditioning per patient, with the sample-quality covariates that explain it ·
+S34 the surfaceome rescreen: per-gene malignant share in metastatic tissue, scoreability, and the
+normal-versus-metastatic comparison of the specificity criterion · S35 predicted transcription-
+factor binding at the FOLH1 element, promoter and background region, by cell type. S19b gives the rule test
 under three label scenarios with leave-one-out sensitivity.

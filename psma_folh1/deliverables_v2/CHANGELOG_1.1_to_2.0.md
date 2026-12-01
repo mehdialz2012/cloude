@@ -1,4 +1,26 @@
-# What changed between version 1.1 and version 2.3
+# What changed between version 1.1 and version 3.0
+
+**v3.0 reframes the paper and withdraws its nomination.** Two pre-registered analyses, both
+committed to the repository before they were run:
+
+- **The specificity criterion is miscalibrated.** Applying the published threshold of 0.25
+  unchanged to the identical construct in both tissues, 471 of 597 scoreable surfaceome genes pass
+  in normal tissue and 24 in metastatic tissue. 447 pass in normal and fail in metastatic tissue;
+  none goes the other way. Median non-tumour fraction 0.142 to 0.925, median shift +0.736, 594 of
+  597 genes moving the same way, with the two measurements still correlated at Spearman +0.79.
+  Collagen I passes the published criterion.
+- **Rescreening leaves nothing.** 597 scoreable genes, 540 pass abundance, 22 also pass
+  selectivity, 0 also pass tumour-cell specificity in metastatic tissue.
+- **B7-H3 is withdrawn as the lead nomination.** It was one of the 447, not an unlucky exception.
+  The candidates split into two non-overlapping groups: usable contrast but not tumour-derived
+  (B7-H3, −1.24 and 0.828) versus tumour-intrinsic but insufficient contrast (STEAP1 −2.12 and
+  0.134; STEAP2 −2.54 and 0.077).
+- **A mechanistic hypothesis was tested and failed.** The pre-registered androgen-axis test
+  required one of AR, FOXA1 or HOXB13 in the top 5% of transcription factors at the FOLH1 element;
+  FOXA1 ranked 105 of 778 and AR and HOXB13 have no tracks. Reported as unsupported. The element
+  itself is confirmed luminal-specific by a third independent measurement.
+- Title, abstract, Discussion, Conclusions and Limitations rewritten; Supplementary Tables S34-S35
+  and scripts p6_00-p6_02, p7_01 added.
 
 **v2.3 (editorial only).** The abstract's Results section was compressed from 643 to 302 words,
 removing detail that is fully stated in the Results proper: the Hallmark enrichment scores, the

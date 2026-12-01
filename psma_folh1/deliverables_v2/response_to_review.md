@@ -419,7 +419,71 @@ both our data and Weng et al. show that locus genetics is not what sets FOLH1 �
 catalogue of hypothetical variants at a locus where real variation is not the driver seemed to us
 effort pointed away from the question.
 
-## 8. What the paper now says
+## 8. We withdrew the B7-H3 nomination, and the paper is better for it
+
+This is the part of the letter we expect you to care about most, because it concedes your third
+point in full rather than in part.
+
+You wrote that the proposed alternative targets rested on computational associations without
+sufficient protein-level or functional validation. We answered that in section 3 by tightening the
+criteria and keeping one nomination, B7-H3, which passed all four. **That nomination is now
+withdrawn.** Not qualified — withdrawn.
+
+What changed is that we stopped trusting one of our own criteria. Tumour-cell specificity was
+scored against Human Protein Atlas single-cell data from normal tissue, because that is the
+reference the field uses. B7-H3 passed it at a non-tumour fraction of 0.14 and then failed badly
+when we measured the same quantity in metastatic tissue, at 0.83. We had reported that as a caveat
+on B7-H3. The obvious next question was whether B7-H3 was one unlucky gene or the criterion was
+wrong, and we had not asked it.
+
+We asked it, with the analysis pre-registered and committed to the repository before it was run.
+Every cell in GSE143791 is one of nine types and the eight non-malignant ones are all immune or
+stromal, so the identical construct is available in metastatic tissue. Applying the published
+threshold of 0.25 unchanged to both tissues, so that only the tissue differs:
+
+| | normal tissue | metastatic tissue |
+|---|---|---|
+| genes passing | **471 of 597** | **24 of 597** |
+| median non-tumour fraction | 0.142 | 0.925 |
+
+**447 genes pass in normal tissue and fail in metastatic tissue. Not one goes the other way.** The
+median shift is +0.736 and the two measurements still correlate at ρ=0.79, so the criterion is not
+noisy — it ranks genes sensibly against a baseline that does not exist in the tissue a drug would
+enter. Collagen I passes it: COL1A1 has a non-tumour fraction of 0.139 in normal tissue and a
+malignant share of 0.003 in metastatic tissue.
+
+So B7-H3 was not an unlucky gene. It was one of the 447.
+
+We then rescreened the surfaceome with the criterion corrected, again pre-registered. Of 597
+scoreable genes, 540 pass abundance, 22 also pass selectivity, and **none** also passes
+tumour-cell specificity in metastatic tissue. The candidates split into two groups that do not
+overlap:
+
+| | contrast vs PSMA's own | non-tumour fraction (metastatic) |
+|---|---|---|
+| B7-H3 | **−1.24**, the best of any candidate | **0.828** |
+| STEAP1 | −2.12 | **0.134** |
+| STEAP2 | −2.54 | **0.077** |
+
+And the distinction is not semantic. An antigen that is not on tumour cells cannot be rescued by a
+better binder or a different payload. An antigen with insufficient contrast against a
+dose-limiting organ is a dosing and engineering problem. B7-H3 is in the first group; STEAP1 and
+STEAP2 are in the second — and STEAP1 already has a T-cell engager in mCRPC trials.
+
+We also tried to give the paper a constructive second half and failed, which we would rather tell
+you than omit. If no replacement antigen exists, the obvious move is to raise the antigen already
+present, and our own data point at the androgen axis. We pre-registered the test — one of AR,
+FOXA1 or HOXB13 in the top 5% of transcription factors at the FOLH1 element — and it failed, with
+FOXA1 at rank 105 of 778 and AR and HOXB13 absent from the factor panel entirely. We report it as
+unsupported. A proposal to build that half on AI perturbation models was dropped for a checkable
+reason: CellGemma's drug-perturbation data contain no prostate cell lines at all, and the one
+dataset that does contain them cannot report FOLH1.
+
+The paper is now titled for what it actually shows, and its contribution is the method rather than
+a target. We think this is the version you were asking for in your third point, and we would
+rather arrive at it ourselves than have a reviewer arrive at it for us.
+
+## 9. What the paper now says
 
 Following your five-step outline:
 
