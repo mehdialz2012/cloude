@@ -1,0 +1,193 @@
+{
+ "holdout": [
+  "FOLH1"
+ ],
+ "n_cells_max": 256,
+ "rho_all_patients": 0.779773029163932,
+ "rho_validated_patients": 0.4,
+ "n_validated": 4,
+ "median_predicted_malignant": 2.284463882446289,
+ "median_predicted_myeloid": 0.27104511857032776,
+ "table": [
+  {
+   "patient": "BMET1",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 60,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 7.909475,
+   "observed_folh1_pseudobulk": 0.06104,
+   "cnv_validated": true,
+   "dnase_element": 0.051129
+  },
+  {
+   "patient": "BMET1",
+   "cell_type": "myeloid",
+   "n_cells": 168,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.35429,
+   "observed_folh1_pseudobulk": 0.06104,
+   "cnv_validated": true,
+   "dnase_element": 0.016858
+  },
+  {
+   "patient": "BMET10",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 100,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 5.507514,
+   "observed_folh1_pseudobulk": 0.017488,
+   "cnv_validated": true,
+   "dnase_element": 0.051168
+  },
+  {
+   "patient": "BMET10",
+   "cell_type": "myeloid",
+   "n_cells": 63,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.577004,
+   "observed_folh1_pseudobulk": 0.017488,
+   "cnv_validated": true,
+   "dnase_element": 0.016451
+  },
+  {
+   "patient": "BMET11",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 98,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 2.284464,
+   "observed_folh1_pseudobulk": 0.693391,
+   "cnv_validated": false,
+   "dnase_element": 0.032683
+  },
+  {
+   "patient": "BMET11",
+   "cell_type": "myeloid",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.256517,
+   "observed_folh1_pseudobulk": 0.693391,
+   "cnv_validated": false,
+   "dnase_element": 0.015704
+  },
+  {
+   "patient": "BMET2",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 92,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 14.512788,
+   "observed_folh1_pseudobulk": 0.888128,
+   "cnv_validated": true,
+   "dnase_element": 0.124335
+  },
+  {
+   "patient": "BMET2",
+   "cell_type": "myeloid",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.226971,
+   "observed_folh1_pseudobulk": 0.888128,
+   "cnv_validated": true,
+   "dnase_element": 0.015583
+  },
+  {
+   "patient": "BMET3",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 31,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.569942,
+   "observed_folh1_pseudobulk": 0.020535,
+   "cnv_validated": false,
+   "dnase_element": 0.020193
+  },
+  {
+   "patient": "BMET3",
+   "cell_type": "myeloid",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.284954,
+   "observed_folh1_pseudobulk": 0.020535,
+   "cnv_validated": false,
+   "dnase_element": 0.015952
+  },
+  {
+   "patient": "BMET5",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 2.450233,
+   "observed_folh1_pseudobulk": 0.184676,
+   "cnv_validated": true,
+   "dnase_element": 0.062106
+  },
+  {
+   "patient": "BMET5",
+   "cell_type": "myeloid",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.2638,
+   "observed_folh1_pseudobulk": 0.184676,
+   "cnv_validated": true,
+   "dnase_element": 0.016159
+  },
+  {
+   "patient": "BMET6",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 32,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.282344,
+   "observed_folh1_pseudobulk": 0.0,
+   "cnv_validated": false,
+   "dnase_element": 0.017094
+  },
+  {
+   "patient": "BMET6",
+   "cell_type": "myeloid",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.271045,
+   "observed_folh1_pseudobulk": 0.0,
+   "cnv_validated": false,
+   "dnase_element": 0.01611
+  },
+  {
+   "patient": "BMET7",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 46,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.224697,
+   "observed_folh1_pseudobulk": 0.0,
+   "cnv_validated": false,
+   "dnase_element": 0.016887
+  },
+  {
+   "patient": "BMET7",
+   "cell_type": "myeloid",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.281634,
+   "observed_folh1_pseudobulk": 0.0,
+   "cnv_validated": false,
+   "dnase_element": 0.015566
+  },
+  {
+   "patient": "BMET8",
+   "cell_type": "malignant_epithelial",
+   "n_cells": 41,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.12049,
+   "observed_folh1_pseudobulk": 0.0,
+   "cnv_validated": false,
+   "dnase_element": 0.015288
+  },
+  {
+   "patient": "BMET8",
+   "cell_type": "myeloid",
+   "n_cells": 256,
+   "n_genes_in_profile": 17743,
+   "predicted_folh1": 0.219135,
+   "observed_folh1_pseudobulk": 0.0,
+   "cnv_validated": false,
+   "dnase_element": 0.015079
+  }
+ ]
+}

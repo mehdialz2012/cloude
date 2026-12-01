@@ -30,6 +30,9 @@ The analysis in this package is reproduced by the scripts in `../code/`, run in 
 | `p4_06_cnv_validated_subset.py` | repeats the conclusions in the copy-number-validated patients only (S24c–d) |
 | `p4_07_programme_scores_corrected.py` | re-scores our programmes with control-gene matching and tests the depth confounder (S27h–j) |
 | `p4_08_ror1.py` | scores ROR1 against the four suitability criteria (S28) |
+| `p5_01_alphagenome2_locus.py` | the FOLH1 locus under AlphaGenome 2: by cell type, element window ranks, CpG methylation and expression effects (S29–S31) |
+| `p5_02_target_architecture.py` | cell-type preference for seven targets predicted from sequence, against the observed single-cell shares (S32) |
+| `p5_03_expression_conditioning.py` | per-patient expression conditioning with FOLH1 withheld, and the quality covariates that explain it (S33) |
 
 The `s01`–`s08` scripts implement the independent replication of version 1.1 of this work and
 produce Supplementary Table S18. The `p3_*` scripts are the single-cell validation and the rule
@@ -48,6 +51,13 @@ from `../supplementary/` and `results/` alone.
 Data 8 of doi:10.1038/s41467-026-74334-z (open access, CC BY) and read from a JSON file whose
 path is given by the `WENG_MODULES` environment variable. The primary sequencing data of that
 study are under controlled access at EGA (EGAS50000001312) and are not used anywhere here.
+
+The `p5_*` scripts use **AlphaGenome 2** (`alphagenome.models.v2`), which is conditional on a
+tissue or cell type and adds a DNA methylation output. They need the `alphagenome` package plus
+numpy, pandas, anndata and scipy, and they read the API key from the file named by
+`ALPHAGENOME_KEY_FILE`. No key is stored in this package. Note that the earlier `s09_alphagenome.py`
+uses **AlphaGenome 1** (`alphagenome.models.v1`) deliberately, because part A of that script
+reproduces the original notebook's recipe and must use the model the notebook used.
 
 ## API keys
 

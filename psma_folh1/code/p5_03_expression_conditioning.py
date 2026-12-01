@@ -102,13 +102,20 @@ def build(patient, cell_type):
 
 
 def folh1_from(out, label):
+    """
+    SC_GENE_EXPRESSION_DENOISED returns gene-level values (GeneExpressionData), not a
+    base-resolution track, so FOLH1 is read directly by gene name from gene_metadata rather
+    than summed over the gene body. Values are CPM, one channel per strand.
+    """
     tr = getattr(out, "sc_gene_expression_denoised", None)
     if tr is None:
         return np.nan
-    md = tr.metadata
-    cols = [i for i, s in enumerate(md["strand"]) if s == "-"] or list(range(tr.values.shape[1]))
-    a = max(0, GENE_S - IV.start); b = min(tr.values.shape[0], GENE_E - IV.start)
-    return float(np.nansum(tr.values[a:b, cols]))
+    gm = tr.gene_metadata
+    col = "gene_name" if "gene_name" in gm.columns else gm.columns[0]
+    hit = np.where(gm[col].astype(str).values == "FOLH1")[0]
+    if len(hit) == 0:
+        return np.nan
+    return float(np.nansum(tr.values[hit[0], :]))
 
 
 rows = []
@@ -119,8 +126,10 @@ for patient in sorted(obs_folh1.index):
             print(f"  {patient} {ct:22s} skipped ({n} cells)")
             continue
         try:
+            # `condition` and `cell_conditioning` are mutually exclusive: when cells are
+            # supplied they ARE the condition, so no ontology term is passed.
             o = model.predict_interval(
-                interval=IV, condition="UBERON:0002367",
+                interval=IV,
                 requested_outputs=[c2.OutputType.SC_GENE_EXPRESSION_DENOISED,
                                    c2.OutputType.DNASE],
                 cell_conditioning=A, cell_condition_name=f"{patient}_{ct}")

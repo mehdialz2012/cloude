@@ -67,7 +67,11 @@ B7-H3, STEAP1 and STEAP2 could not be established, all three declining on the po
 Scoring the published archetype signatures of an independent cohort of over 150,000 malignant
 cells in these cells reproduced that cohort's report of lower FOLH1 in inflammation-high tumour
 populations under its between-group design, while the within-cell correlation was positive
-(ρ=+0.14), locating the discrepancy in the grouping rather than in the biology. Across eight surface
+(ρ=+0.14), locating the discrepancy in the grouping rather than in the biology. The compartment
+result was reproduced by a sequence model conditioned only on cell type, which had seen none of
+these data: its predicted luminal-over-macrophage preference across six targets tracked the
+observed malignant-over-myeloid shares at ρ=+0.89, and it placed uPAR, B7-H3 and ROR1 — and no
+other target — on the fibroblast side of the tumour-epithelium contrast. Across eight surface
 targets with prostate-cancer trial read-outs, tumour-to-normal contrast separated clinically
 active from inactive targets (AUC 1.00, p=0.036) whereas enrichment did not (AUC 0.47).
 
@@ -261,6 +265,24 @@ the area under the ROC curve with exact two-sided permutation p-values over all 
 assignments. FOLH1 was excluded because its clinical activity is in PSMA-high disease. Three label
 scenarios and a leave-one-out pass over every labelled target are reported in Supplementary Table
 S19b.
+
+**AlphaGenome 2.** The locus was additionally run with AlphaGenome 2 [37]
+(`alphagenome.models.v2`), which is conditional on a tissue or cell type and adds a DNA
+methylation output, using the same coordinates, the same 500-kb window and the same scoring
+function. Conditions were the eight prostate terms available for this tissue (prostate gland and
+seven cell types, by UBERON and Cell Ontology curie). Because v2's accessibility output is on a
+different scale from v1's and does not form contiguous plateaus at base resolution, fixed-threshold
+peak calling fails; element prominence is therefore reported as the rank of the element's own
+341-bp window among all windows of that width tiled across the 128-kb locus and aligned so that
+one window is exactly the element. Methylation effects are the mean predicted WGBS signal in a
+±256-bp window around the variant, alternate minus reference. For the cross-target comparison,
+gene coordinates were taken from Ensembl GRCh38 and expression summed over the gene body on the
+gene's own strand. For expression conditioning, one profile was built per patient from that
+patient's cells (raw integer UMI counts, Ensembl identifiers, capped at the 256-cell limit), with
+**FOLH1 removed from the profile** so that the model is never shown the gene being predicted;
+predictions were read gene-wise from the denoised single-cell output. Patients were not pooled
+into groups, because the single-cell encoder does not correct batch effects and only one
+copy-number-validated patient is PSMA-low, which would confound group with donor.
 
 Sequence-level predictions at the FOLH1 locus used AlphaGenome [33] with the prostate-gland
 ontology, scoring FOLH1 as the sum of the minus-strand RNA-seq track over the gene body
@@ -461,6 +483,23 @@ The luminal antigens are genuinely tumour-intrinsic: FOLH1 79.6%, STEAP1 71.8%, 
 changes none of it — uPAR 0.6% malignant and 63.7% myeloid, FOLH1 76.6%, STEAP1 72.5%, STEAP2
 81.8% — so this conclusion does not rest on the weakly supported samples.
 
+**The compartment assignment is reproduced by a model that never saw these data.** AlphaGenome 2
+is conditional on cell type, so the same question can be put to a predictor whose only inputs are
+DNA sequence and a cell-type label. Across six targets, its predicted preference for prostate
+luminal epithelium over macrophage tracks the malignant-versus-myeloid shares measured here at
+Spearman ρ=+0.89, agreeing in direction for five of six, including the negative result for uPAR
+(predicted −3.75, observed −6.49 log2) and the positive one for FOLH1 (+6.26, +5.81)
+(Supplementary Table S32). Predicted FOLH1 expression is 17,864 in luminal epithelium against 232
+in macrophage. The compartment conclusion therefore does not rest on this cohort, on marker-based
+cell typing, or on single-cell RNA at all.
+
+The same analysis qualifies B7-H3 again, and extends the qualification to ROR1. On the contrast
+that the B7-H3 caveat is actually about — tumour epithelium versus fibroblast — only three of the
+seven targets are predicted to favour fibroblast: PLAUR (−1.05 log2), CD276 (−0.54) and ROR1
+(−0.37). FOLH1 is the most epithelium-specific of the seven (+4.47). That is the antigen we
+refute as stromal, the antigen we nominate, and the antigen an independent group nominates,
+identified as a group by sequence alone.
+
 **Epithelial–mesenchymal transition, inflammation and hypoxia are not elevated in malignant
 PSMA-low cells.** At patient level, hypoxia is significantly lower in the malignant cells of
 PSMA-low patients (−0.18 on the control-corrected score, exact p=0.029) while EMT and inflammation
@@ -599,10 +638,54 @@ element positions exceed |0.05| versus 0 of 86 controls). The element is therefo
 candidate for CRISPRi validation. Second, the previously reported "CpG-disrupting" effect at
 cg25346915 is allele-specific rather than CpG-specific: at the same cytosine, C>T predicts +0.288
 log2 but C>G predicts +0.086 and C>A +0.006, and all twelve alternative alleles at the four
-flanking bases give −0.057 to +0.002. Since the model takes DNA sequence as input and has no
-methylation channel, the concordance with the negative methylation–expression correlation
-previously reported at that probe is coincidental, and the methylation interpretation is
-withdrawn.
+flanking bases give −0.057 to +0.002. The methylation interpretation is therefore withdrawn.
+
+**The same locus under AlphaGenome 2.** The analysis above used AlphaGenome 1, which has no
+methylation channel — the stated reason for withdrawing the methylation interpretation rather than
+testing it. AlphaGenome 2 [37] predicts DNA methylation directly and is conditional on cell type,
+so both limitations can be lifted; the locus was re-run with the same coordinates and the same
+scoring function (Supplementary Tables S29–S31).
+
+The withdrawal is confirmed, and on stronger grounds than before. Predicted methylation at the
+FOLH1 promoter region is 1–3% in every prostate condition, and the cg25346915 variant changes it
+by 0.0000 in prostate gland, +0.0002 in luminal epithelium and −0.0004 in prostate epithelial
+cell. There is no methylation effect to interpret, which is a direct negative rather than an
+absence of measurement. The allele-specificity result replicates (C>T +0.392 versus C>G −0.161 and
+C>A −0.035 in prostate epithelial cell), but the expression effect itself does not: the +0.288
+log2 reported under version 1 becomes −0.011 in prostate gland and −0.027 in luminal epithelium,
+and survives only in the one cultured-primary-cell condition. That weakens this variant further as
+a candidate mechanism.
+
+The element, by contrast, strengthens — and acquires a cell type. Ranking every 341-bp window
+across the 128-kb locus by predicted accessibility, the nominated element is **rank 2 of 383 in
+both prostate gland and luminal epithelium but 11 of 383 in macrophage**, with mean predicted
+accessibility 0.164 in luminal epithelium against 0.021 in macrophage. Predicted FOLH1 expression
+follows the same pattern: 17,864 in luminal epithelium, 3,464 in neuroendocrine cells, 803 in
+fibroblasts and 232 in macrophages. The element is therefore a luminal-epithelial regulatory
+element, not a feature of the surrounding tissue — which is the distinction this paper spends its
+length drawing, here supported by a model that sees only DNA sequence and a cell-type label. One
+ordering differs between model versions: under version 2 the promoter ranks first and the
+gene-body element second, the reverse of version 1.
+
+A fixed-threshold peak caller was tried first on the version 2 output and fails, calling no peaks
+at any threshold because the predictions do not form contiguous plateaus at base resolution; the
+window ranking above replaces it and requires no threshold.
+
+**What expression conditioning does not establish.** AlphaGenome 2 can be conditioned on raw
+single-cell counts, which raises the question of whether a patient's FOLH1 level is recoverable
+from the rest of their tumour's transcriptome. Tested with FOLH1 removed from the conditioning
+profile — so the model is never shown the gene it is being asked about — and with the patient as
+the unit, predicted FOLH1 correlates with observed pseudobulk FOLH1 at ρ=+0.78 across nine
+patients. That correlation is not usable. The prediction tracks the copy-number validation score
+more strongly (ρ=+0.85) and the number of conditioning cells (ρ=+0.58) and sequencing depth
+(ρ=+0.49) substantially, while observed FOLH1 itself is only weakly related to depth (ρ=+0.28);
+restricted to the four copy-number-validated patients the correlation falls to +0.40 on four
+observations, and with the three patients whose malignant cells detect nothing removed it is
++0.31, exactly equal to its correlation with depth. The apparent signal is sample quality. What
+does survive is the compartment contrast: conditioning on myeloid cells from the same patients
+predicts a median FOLH1 of 0.27 against 2.28 for malignant cells, an eight-fold separation
+consistent with the cell-type result above. We report the per-patient analysis as inconclusive
+(Supplementary Table S33) rather than as a mechanism.
 
 ---
 
@@ -656,7 +739,12 @@ radioligand, where the delivered dose scales with the antigen actually present, 
 disqualifying however uniform the distribution. For a T-cell engager or a chimeric antigen
 receptor, where occupancy rather than density governs the response, evenness may well matter more.
 Both criteria are defensible; what is not defensible is applying one and reporting the other, and
-the prioritisation offered here is explicitly for radioligand therapy.
+the prioritisation offered here is explicitly for radioligand therapy. There is also a second,
+independent problem with ROR1 that is not about abundance: on the tumour-epithelium versus
+fibroblast contrast predicted from sequence alone, ROR1 falls on the fibroblast side, in the
+company of uPAR and B7-H3 and apart from the four luminal antigens. Whatever the merits of
+prioritising uniformity across tumour cell states, ROR1 appears to share the stromal liability
+that is our own lead candidate's main weakness.
 
 Our results are compatible with, and extend, prior work. Immunohistochemical series established
 marked inter- and intrapatient PSMA heterogeneity across distant metastases [30]. Epigenetic
@@ -774,6 +862,7 @@ implementation; a claim-by-claim replication record accompanies the supplementar
 34. Kfoury Y, Baryawno N, Severe N, et al. Human prostate cancer bone metastases have an actionable immunosuppressive microenvironment. *Cancer Cell* 2021;39:1464–78. doi:10.1016/j.ccell.2021.09.005
 35. Weng S, Cain L, Comben A, et al. Recurrent intra-tumour heterogeneity is a hallmark of metastatic prostate cancer. *Nat Commun* 2026;17:7727. doi:10.1038/s41467-026-74334-z
 36. Tirosh I, Izar B, Prakadan SM, et al. Dissecting the multicellular ecosystem of metastatic melanoma by single-cell RNA-seq. *Science* 2016;352:189–96. doi:10.1126/science.aad0501
+37. Gayoso A, Mottram A, Karollus A, et al. AlphaGenome 2 predicts regulatory activity and variant effects across cell states. Preprint at *bioRxiv* 2026;2026.11.11.765857. doi:10.64898/2026.11.11.765857
 
 ---
 
@@ -850,5 +939,9 @@ validated subset · S25 sequencing depth by patient and
 depth-standardised antigen positivity · S26 antigen retention bounds from the exact permutation
 test, with per-patient positivity · S27 reconciliation with Weng et al., comprising both study
 designs run on the same cells, their archetype signatures scored here, and the FOLH1-removed
-leakage control · S28 ROR1 scored against the four suitability criteria. S19b gives the rule test
+leakage control · S28 ROR1 scored against the four suitability criteria · S29 the FOLH1 locus
+under AlphaGenome 2 by cell type · S30 window ranks of the nominated element by cell type and
+assay · S31 CpG variant effects on predicted expression and methylation · S32 cross-target
+cell-type preference predicted from sequence, against the observed single-cell compartment shares
+· S33 expression conditioning per patient, with the sample-quality covariates that explain it. S19b gives the rule test
 under three label scenarios with leave-one-out sensitivity.

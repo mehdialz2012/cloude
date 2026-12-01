@@ -354,7 +354,72 @@ result, the patient-level comparison is flat, and the sign reverses between scor
 is unresolvable in 810 cells rather than refuted, and the earlier "refuted" was itself an artefact
 of pseudo-replication and an uncorrected score.
 
-## 7. What the paper now says
+## 7. AlphaGenome 2, which settles one thing and corroborates another
+
+A correction first: the sequence analysis in section 4 used **AlphaGenome 1**. We had believed it
+was version 2 — the client library is versioned 2.0.0, which is a package number, not a model
+number. Version 2 was released on 11 November 2026, about ten days before that run, so it was
+available and we did not use it. We have now re-run the locus with it, using the same coordinates
+and the same scoring function. The same API key works unchanged.
+
+**The methylation interpretation we withdrew is now settled by measurement.** You will recall we
+withdrew it for a specific reason: version 1 takes DNA sequence as input and has no methylation
+channel, so the concordance we had reported was coincidental. Version 2 predicts methylation
+directly. The answer is that the cg25346915 variant changes predicted methylation by **0.0000** in
+prostate gland, +0.0002 in luminal epithelium and −0.0004 in prostate epithelial cell, and the
+whole region is predicted 1–3% methylated in every prostate condition. So the withdrawal was
+right, and we can now say so on the basis of a direct negative rather than an absence of
+measurement. The allele-specificity result replicates; version 1's +0.288 expression effect does
+not (−0.011 in prostate gland), surviving only in one cultured-primary-cell condition — which
+weakens that variant further.
+
+**The element gains a cell type, which version 1 could not give it.** Ranking every 341-bp window
+across the 128-kb locus, the nominated element is rank **2 of 383** in both prostate gland and
+luminal epithelium, and **11 of 383** in macrophage; accessibility 0.164 against 0.021. Predicted
+FOLH1 expression is 17,864 in luminal epithelium and 232 in macrophage. It is a luminal-epithelial
+element, not a feature of the surrounding tissue — which is the distinction the whole paper turns
+on. One honest difference: under version 2 the promoter ranks first and the element second, the
+reverse of version 1's order.
+
+**The result we did not expect, and the one we would most like your view on.** Version 2 is
+conditional on cell type, so the compartment question — your second point, and the thing this
+paper now leads with — can be put to a predictor whose only inputs are DNA sequence and a
+cell-type label. It has seen none of our data and nothing from GSE143791. Across six targets its
+predicted luminal-over-macrophage preference tracks the malignant-over-myeloid shares we measured
+in single cells at **ρ=+0.89**, agreeing in direction for five of six, uPAR included (predicted
+−3.75, observed −6.49). We think that is the strongest support the compartment argument has: it no
+longer depends on this cohort, on marker-based cell typing, or on single-cell RNA at all.
+
+**It also tells against our own candidate, and against ROR1.** On the contrast the B7-H3 caveat is
+actually about — tumour epithelium versus fibroblast — exactly three of seven targets fall on the
+fibroblast side: **uPAR (−1.05), B7-H3 (−0.54) and ROR1 (−0.37)**. FOLH1 is the most
+epithelium-specific of the seven at +4.47. So the antigen we refute as stromal, the antigen we
+nominate, and the antigen Weng et al. nominate are picked out as a group by sequence alone. This is
+the second independent line of evidence against B7-H3's tumour-cell specificity and the first
+against ROR1's, and it is part of why we are putting the B7-H3 question to you rather than
+asserting it.
+
+**And one null result we want on the record.** Version 2 can be conditioned on raw single-cell
+counts, which raises an obvious question: is a patient's FOLH1 level recoverable from the rest of
+their tumour's transcriptome? Run with FOLH1 removed from the conditioning profile — so the model
+is never shown the gene it is asked about — predicted FOLH1 correlates with observed at ρ=+0.78
+across nine patients. We are not reporting that as a result. It correlates with the copy-number
+validation score more strongly (**ρ=+0.85**), and with the number of conditioning cells (+0.58)
+and sequencing depth (+0.49) substantially, while observed FOLH1 is only weakly related to depth
+(+0.28). Restricted to the four validated patients it falls to +0.40 on four observations; drop
+the three patients whose malignant cells detect nothing and it is +0.31, exactly equal to its
+correlation with depth. The apparent signal is sample quality. Reporting it otherwise would have
+been the fourth time in this project that we were fooled by precisely the artefact we have spent
+the project removing, so it is in the Results as inconclusive.
+
+We also declined one analysis that was suggested: a genome-wide screen of the AlphaGenome Atlas.
+The Atlas is built on version 1, so agreement with version 2 is not independent validation; and
+both our data and Weng et al. show that locus genetics is not what sets FOLH1 — their sentence is
+"genetic changes in the gene body of FOLH1 have a limited association with FOLH1 expression". A
+catalogue of hypothetical variants at a locus where real variation is not the driver seemed to us
+effort pointed away from the question.
+
+## 8. What the paper now says
 
 Following your five-step outline:
 

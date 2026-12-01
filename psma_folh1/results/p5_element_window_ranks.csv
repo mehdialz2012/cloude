@@ -1,0 +1,7 @@
+condition,assay,n_windows,element_rank,promoter_rank,element_percentile,top_window
+bulk,dnase,383,2,1,0.52,49208330.0-49208671.0
+bulk,atac,383,4,1,1.04,49208330.0-49208671.0
+luminal,dnase,383,2,1,0.52,49208330.0-49208671.0
+luminal,atac,383,3,1,0.78,49208330.0-49208671.0
+macrophage,dnase,383,11,1,2.87,49208330.0-49208671.0
+macrophage,atac,383,8,1,2.09,49208330.0-49208671.0

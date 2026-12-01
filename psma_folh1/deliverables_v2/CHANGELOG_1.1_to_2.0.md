@@ -1,4 +1,4 @@
-# What changed between version 1.1 and version 2.1
+# What changed between version 1.1 and version 2.2
 
 *Sections 1–5 below cover 1.1 → 2.0. The two Phase 4 sections near the end cover 2.0 → 2.1, which
 corrects an arithmetic error, withdraws the single-cell retention claim, and adds the
@@ -116,6 +116,37 @@ five-step outline, and two of the three headline claims of version 1.1 did not s
   (median 0.81 FPKM) and meets 1 of 4 criteria. The disagreement with Weng et al. is about whether
   to optimise uniformity across cell states or absolute antigen density.
 - Supplementary Tables **S24–S28** and scripts **p4_01–p4_08**.
+
+## Added in Phase 5 — AlphaGenome 2
+
+The earlier AlphaGenome analysis used **AlphaGenome 1** (`alphagenome.models.v1`); the "2" came
+from the client library's package version, not the model. AlphaGenome 2 was released on 11 November
+2026, before that run. The existing API key authenticates against it unchanged.
+
+- **The withdrawn methylation claim is now settled, not merely unsupported.** v1 had no methylation
+  channel, which was the stated reason for withdrawing it. v2 predicts WGBS directly: the
+  cg25346915 variant changes predicted methylation by 0.0000 in prostate gland, +0.0002 in luminal
+  epithelium, −0.0004 in prostate epithelial cell, and the region is predicted 1–3% methylated
+  throughout. Withdrawing it was right.
+- **v1's +0.288 log2 expression effect at that variant does not replicate** (−0.011 prostate gland,
+  −0.027 luminal epithelium); it survives only in one cultured-primary-cell condition. The
+  allele-specificity finding does replicate.
+- **The nominated element is epithelium-specific**, which v1 could not show: rank 2 of 383 windows
+  in luminal epithelium, 11 of 383 in macrophage, accessibility 0.164 against 0.021. Under v2 the
+  promoter ranks first and the element second, the reverse of v1.
+- **The compartment result is reproduced from sequence alone** (ρ=+0.89 across six targets against
+  the measured single-cell shares), and the same analysis places uPAR, B7-H3 and ROR1 — and no
+  other target — on the fibroblast side of the tumour-epithelium contrast, corroborating the B7-H3
+  caveat and extending it to ROR1.
+- **Expression conditioning is reported as a null result.** With FOLH1 withheld it appears to
+  recover FOLH1 (ρ=+0.78) but tracks the copy-number validation score more strongly (ρ=+0.85), and
+  the signal vanishes when the three patients whose malignant cells detect nothing are removed.
+- A fixed-threshold peak caller fails on v2's output and was replaced by a threshold-free window
+  ranking; the failure is flagged in the code and its outputs are not used.
+- The AlphaGenome Atlas screen was **declined**: the Atlas is built on AlphaGenome 1, so agreement
+  with v2 is not independent, and both this work and Weng et al. show locus genetics does not drive
+  FOLH1.
+- Supplementary Tables **S29–S33** and scripts **p5_01–p5_03**.
 
 ## Unchanged and confirmed
 
