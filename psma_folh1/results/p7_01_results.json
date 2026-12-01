@@ -1,0 +1,97 @@
+{
+ "element": [
+  49177981,
+  49178322
+ ],
+ "background": [
+  49170000,
+  49170341
+ ],
+ "androgen_factors": [
+  "AR",
+  "FOXA1",
+  "HOXB13"
+ ],
+ "top_pct": 0.05,
+ "luminal epithelium": {
+  "n_tf": 778,
+  "top_cut": 39,
+  "androgen_ranks": {
+   "FOXA1": 105
+  },
+  "best_androgen_rank": 105,
+  "passes_prespecified": false,
+  "top15": [
+   "POLR2AphosphoS5",
+   "POU2F2",
+   "HNF4A",
+   "POLR2G",
+   "SAP130",
+   "EBF1",
+   "BATF",
+   "FOXP4",
+   "TBX21",
+   "RXRA",
+   "POLR2A",
+   "TBP",
+   "RBFOX2",
+   "FOXK1",
+   "RARA"
+  ],
+  "imputation": "imputed_exploratory"
+ },
+ "prostate gland": {
+  "n_tf": 778,
+  "top_cut": 39,
+  "androgen_ranks": {
+   "FOXA1": 69
+  },
+  "best_androgen_rank": 69,
+  "passes_prespecified": false,
+  "top15": [
+   "POLR2AphosphoS5",
+   "POU2F2",
+   "HNF4A",
+   "EP300",
+   "POLR2G",
+   "RXRA",
+   "POLR2A",
+   "FOXP4",
+   "EBF1",
+   "BATF",
+   "POLR2AphosphoS2",
+   "RUNX3",
+   "TBX21",
+   "TCF3",
+   "SAP130"
+  ],
+  "imputation": "imputed_exploratory"
+ },
+ "macrophage": {
+  "n_tf": 778,
+  "top_cut": 39,
+  "androgen_ranks": {
+   "FOXA1": 298
+  },
+  "best_androgen_rank": 298,
+  "passes_prespecified": false,
+  "top15": [
+   "POU2F2",
+   "POLR2G",
+   "FOXP4",
+   "FOXP1",
+   "TGIF2",
+   "ZNF7",
+   "ZNF384",
+   "GTF3C2",
+   "EED",
+   "ETV6",
+   "ZBTB7A",
+   "ZNF362",
+   "TCF3",
+   "ZNF511",
+   "POLR2AphosphoS5"
+  ],
+  "imputation": "imputed_exploratory"
+ }
+}
