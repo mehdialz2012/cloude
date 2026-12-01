@@ -41,34 +41,35 @@ bone metastases, 810 of them malignant, uPAR drew 1.0% of its expression from ma
 71.8% from myeloid cells against 79.6% malignant for FOLH1 — unchanged in the four patients whose
 malignant calls were confirmed by inferred copy number — and a sequence model conditioned only on
 cell type, which had seen none of these data, reproduced that result (ρ=+0.89 across six targets).
-B7-H3, however, drew only 14% of its expression from malignant cells in metastatic tissue against
-59% from stroma. In a pre-registered test of whether that was one unlucky gene or the criterion
-itself, the published specificity threshold was applied unchanged to the identical construct in
-both tissues: of 597 scoreable surfaceome genes, 471 pass in normal tissue and 24 in metastatic
-tissue; 447 pass in normal and fail in metastatic tissue and none goes the other way; the median
-non-tumour fraction rises from 0.142 to 0.925 while the two measurements still correlate at
-ρ=+0.79. Rescreening with the corrected criterion, 540 of 597 genes passed abundance, 22 also
-passed selectivity, and none also passed tumour-cell specificity. The candidates separate into
-antigens with usable contrast that are not tumour-derived (B7-H3: contrast −1.24 against PSMA's
-own benchmark, non-tumour fraction 0.828) and antigens that are tumour-intrinsic but lack contrast
-(STEAP1 −2.12 and 0.134; STEAP2 −2.54 and 0.077). A pre-registered test of an androgen-axis
-mechanism for the FOLH1 regulatory element failed its stated threshold. Across eight targets with
-prostate-cancer trial read-outs, tumour-to-normal contrast separated clinically active from
-inactive targets (AUC 1.00, p=0.036) whereas enrichment did not (AUC 0.47).
+B7-H3, however, drew only 14% of its expression from malignant cells in
+metastatic tissue against 59% from stroma. The published specificity criterion proved permissive
+by construction: it divides expression over 21 immune and stromal cell types by expression over
+all 155 in the atlas, so a uniformly expressed gene scores 0.1355 against a 0.25 pass threshold,
+and it admits 1,075 of 1,425 surfaceome genes. A reference-free alternative — fold enrichment in
+malignant cells, null value 1 — separated the luminal antigens (PSCA 8.9, CLDN3 8.5, STEAP2 8.1,
+FOLH1 7.9, STEAP1 7.5) from B7-H3 (1.55), uPAR (0.24) and collagen I (0.03), and was stable across
+seven computational variants (pairwise rank correlation 0.79–0.98) and leave-one-patient-out
+(0.987). Pass-or-fail thresholds were not: STEAP1 misses the pre-registered contrast cut by 0.13
+log2, and across 420 threshold combinations only 25% yield no survivors. The criteria are
+therefore reported as a ranking rather than a gate. Ranking leaves a recurring set — STEAP1 in
+65% of combinations, SYT7 and PTPRF in 43%, MARVELD2 42%, STEAP2 31% — of which most fail a
+requirement no published criterion tests: STEAP1 and STEAP2 are six-pass endosomal
+metalloreductases and CLDN3 a four-pass claudin with 49- and 22-residue loops, none presenting an
+ectodomain a radioligand could reach. PTPRF alone carries an ectodomain larger and more accessible
+than PSMA's own, and is disqualified instead by liver and salivary expression. Across eight
+targets with prostate-cancer trial read-outs, tumour-to-normal contrast separated clinically
+active from inactive targets (AUC 1.00, p=0.036) whereas enrichment did not (AUC 0.47).
 
-**Conclusions.** Two steps the field uses to nominate replacement antigens both fail, and they
-fail systematically rather than case by case. Differential expression in bulk metastatic biopsies
-is dominated by what else is in the biopsy: three quarters of the apparent PSMA-low programme is
-composition and lineage. Tumour-cell specificity scored against normal-tissue single-cell atlases
-is calibrated for a tissue with neither desmoplastic stroma nor infiltrate at tumour density, and
-misranks 447 of the 471 surfaceome genes it accepts. Rescreening with both steps corrected, no
-surface antigen in PSMA-low disease combines PSMA-like tumour-to-normal contrast with PSMA-like
-tumour-cell specificity. The candidates separate into two groups that do not overlap: antigens
-with usable contrast that are largely not tumour-derived in metastatic tissue, B7-H3 among them,
-and antigens that are genuinely tumour-intrinsic but lack contrast against the organs that limit
-dosing, STEAP1 and STEAP2 among them. B7-H3's weakness is not an engineering problem; STEAP1's and
-STEAP2's may be. On present evidence this compartment has no drop-in replacement antigen, and the
-screens that have reported one were measuring specificity in the wrong tissue.
+**Conclusions.** Surface-target screens in this setting fail at the selection rule rather than
+at any single candidate. Differential expression in bulk metastatic biopsies is dominated by
+biopsy composition; tumour-cell specificity scored against a normal-tissue atlas is permissive by
+construction; and pass-or-fail thresholds are unstable enough that a clinically active target
+misses one of them by 9%. Replacing the gate with a ranking, adding a reference-free measure of
+tumour-cell enrichment, and adding the requirement that an antigen present a reachable ectodomain
+together remove B7-H3, STEAP1, STEAP2 and CLDN3 for different and specific reasons. We do not
+nominate a replacement antigen: on present evidence none of the candidates this compartment offers
+survives all five requirements, and the contribution here is a ranking framework that makes the
+reasons explicit rather than another entry on the candidate list.
 
 **Keywords:** PSMA; FOLH1; prostate cancer; radioligand therapy; target discovery; surfaceome;
 B7-H3; tumour composition
@@ -619,82 +620,112 @@ Their data are under controlled access (EGA EGAS50000001312, requiring instituti
 approval), so the comparison above runs on 810 cells rather than on the cells that produced the
 original claim. Repeating it in their cohort is the natural next step.
 
-### The specificity criterion is calibrated on the wrong tissue, and it misranks most of the surfaceome
+### The specificity criterion is permissive by construction
 
 The screen in §3.3 scored tumour-cell specificity against Human Protein Atlas single-cell data
-from normal tissue, because that is the reference the field uses and because no equivalent atlas
-of metastatic tissue existed when the criterion was set. B7-H3 passed it at a non-tumour fraction
-of 0.14 and then failed when the same quantity was measured in metastatic tissue, where 86% of its
-expression is not malignant. That could be a single unlucky gene or it could be the criterion. The
-single-cell data answer the question directly, and the analysis below was pre-registered — its
-thresholds, its controls and a commitment to report a null result were committed to the repository
-before it was run.
+from normal tissue, because that is the reference the field uses. B7-H3 passed it at a non-tumour
+fraction of 0.14 and then failed when the same quantity was measured in metastatic tissue, where
+86% of its expression is not malignant. Whether that was one unlucky gene or the criterion is a
+question the single-cell data can answer, and the analysis below was pre-registered.
 
-Every cell in GSE143791 belongs to one of nine types and the eight non-malignant ones are all
-immune or stromal, so the identical construct the published criterion uses — the fraction of a
-gene's expression coming from immune or stromal cells — is available in metastatic tissue. Of
-1,425 modelled surfaceome genes, 597 are detected often enough to estimate it (≥5% of malignant
-cells and ≥20 cells overall; median standard error 0.025). Applying the published threshold of
-0.25 unchanged to both tissues:
+The criterion divides a gene's expression summed over 21 immune and stromal cell types by its
+expression summed over all 155 cell types the atlas contains. **A gene expressed uniformly across
+every human cell type therefore scores 21/155 = 0.1355, against a pass threshold of 0.25.** The
+criterion cannot fail a gene unless it is nearly twice as concentrated in immune and stromal cells
+as uniform expression would predict, and it passes 1,075 of the 1,425 modelled surfaceome genes
+(75%). The median surfaceome gene scores 0.134, which is the uniform-expression value to three
+decimal places. Collagen I passes at 0.139.
 
-| | normal tissue (published) | metastatic tissue |
-|---|---|---|
-| genes passing | **471 of 597 (79%)** | **24 of 597 (4%)** |
-| median non-tumour fraction | 0.142 | 0.925 |
+That is a statement about the criterion on its own terms and needs no comparison with another
+tissue. A cross-tissue comparison was attempted in an earlier version of this analysis and is
+withdrawn: the two measurements have different structural baselines — 0.1355 for the atlas
+measure against 0.889 for a metastatic measure with eight non-malignant types of nine — and
+rescaling one to the other produces thresholds above 1.0, which a bounded fraction passes by
+arithmetic rather than by biology. The comparison was uninformative and no conclusion rests on it.
 
-**447 genes pass in normal tissue and fail in metastatic tissue. None goes the other way.** The
-median shift is +0.736 and 594 of the 597 genes move in that direction. The two measurements
-correlate at Spearman +0.79, so they rank genes alike: the criterion is not noisy, it is
-miscalibrated, and the direction of the error is always the same. Collagen I is the clearest case
-— COL1A1 has a non-tumour fraction of 0.139 in normal tissue and a malignant share of 0.003 in
-metastatic tissue — and COL1A2, COL3A1, THY1, HLA-A, HSPG2 and CTSD behave the same way. Normal
-tissue has no desmoplastic stroma and no infiltrate at tumour density, and the malignant
-compartment of a metastasis is a minority of its cells.
+### A measure of tumour-cell specificity that does not depend on the reference
 
-That the malignant compartment is a minority does not by itself produce the shift. Malignant cells
-are 4.8% of this dataset, so a gene expressed uniformly across cell types would have a malignant
-share near 0.048; FOLH1 reaches 0.862, eighteen-fold above that floor, and STEAP2 0.923. The
-measure discriminates. What it discriminates against is genes whose expression is mostly somewhere
-else, which is precisely the information normal tissue cannot supply.
+What the criterion is reaching for — is this antigen actually on tumour cells — can be measured
+without reference to how many cell types a panel happens to contain. For each gene we take the
+mean normalised expression in malignant cells divided by the mean across cell-type means, a fold
+enrichment whose null value is 1 whatever the panel. In the metastatic single-cell data:
 
-### Rescreening the surfaceome with the corrected criterion leaves nothing
+| | fold enrichment | | fold enrichment |
+|---|---|---|---|
+| PSCA | 8.90 | **B7-H3 (CD276)** | **1.55** |
+| CLDN3 | 8.47 | uPAR (PLAUR) | 0.24 |
+| STEAP2 | 8.05 | collagen I (COL1A1) | 0.03 |
+| **FOLH1 (PSMA)** | **7.90** | | |
+| STEAP1 | 7.52 | | |
 
-Applying the criteria in sequence to the 597 scoreable genes, with every threshold taken unchanged
-from §3.3 except the new one, which was set a priori at "more than half of the gene's expression
-in metastatic tissue comes from malignant cells":
+The luminal antigens cluster near eightfold; B7-H3 sits at 1.55, barely above a gene with no
+preference at all. **B7-H3 is roughly five times less tumour-enriched than PSMA**, and that
+conclusion does not depend on the atlas, on cell-type weighting, or on tissue composition.
 
-| | genes |
-|---|---|
-| scoreable in metastatic single-cell data | 597 |
-| pass abundance in PSMA-low tumours | 540 |
-| also pass selectivity against dose-limiting organs | **22** |
-| also pass tumour-cell specificity in metastatic tissue | **0** |
+The measure was tested against the three objections that apply to it (Supplementary Table S37).
+Weighting cell types equally rather than by how many cells were captured changes it very little
+(rank correlation 0.96). Removing cell-type structure altogether, by pooling all non-malignant
+cells, gives 0.97. Computing it in log space gives 0.93, from detection rates 0.90, per patient
+and then averaging 0.91, and restricting to the four copy-number-validated patients 0.98. Across
+leave-one-patient-out folds the mean rank correlation with the full-cohort ranking is **0.987**,
+and the key genes move by 3 to 13 rank positions out of 597. B7-H3 is the exception in both
+senses: it ranks 134th and swings between 92 and 185 depending on which patient is dropped.
 
-No gene passes. The best non-tumour fraction among the 22 that clear the bulk criteria is 0.573.
-Of the 22 genes on the published shortlist that are scoreable here, 20 pass the specificity
-criterion in normal tissue and 7 in metastatic tissue — PSCA, CLDN4, CLDN3, STEAP2, STEAP1, FOLH1
-and TACSTD2, every one a prostate luminal antigen (Supplementary Table S34).
+### Pass-or-fail thresholds are not stable, so the criteria are a ranking
 
-The failure is not random, and the shape of it is the useful part:
+Applying the criteria in sequence to the 597 scoreable genes — abundance, then selectivity
+against dose-limiting organs, then tumour-cell specificity — leaves 540, then 22, then none. That
+"none" is not robust, and the paper does not rest on it.
 
-| | contrast vs PSMA's own | non-tumour fraction, metastatic |
-|---|---|---|
-| **B7-H3 (CD276)** | **−1.24** (best of any candidate) | **0.828** |
-| STEAP1 | −2.12 | **0.134** |
-| STEAP2 | −2.54 | **0.077** |
-| *FOLH1 (PSMA itself)* | *−7.22* | *0.138* |
-| PSCA | −10.92 | 0.013 |
+STEAP1's tumour-to-normal contrast is −2.125 against a pass threshold of −2.0: it misses by 0.13
+log2 units, about 9% in linear expression. Moving the threshold to −2.15 admits STEAP1 and
+MARVELD2; −2.5 admits four genes, −3.0 six. Across a grid of 420 combinations of the three
+thresholds and three specificity measures, **only 25% yield zero survivors**; the median is three
+and the maximum 46 (Supplementary Table S36b). STEAP1 appears in 65.5% of combinations, SYT7 and
+PTPRF in 42.9%, MARVELD2 in 41.7% and STEAP2 in 31.4%.
 
-The candidates separate into two groups that do not overlap. B7-H3 has the best tumour-to-normal
-contrast of anything tested and the worst tumour-cell specificity. STEAP1 and STEAP2 have
-tumour-cell specificity at or better than PSMA's own and contrast that falls short of it. FOLH1's
-contrast is low here by construction, since the benchmark is PSMA's contrast in PSMA-high disease
-and this column is measured in PSMA-low disease; that gap is the clinical problem the paper
-addresses.
+A threshold that a clinically active target misses by 9% is not measuring a property of the
+biology. **The four criteria should therefore be read as a ranking and not as a gate**, and the
+rest of this section treats them that way. The frequency with which a gene appears across the grid
+is a measure of how robustly it ranks, and nothing more: it is not a probability that the gene
+would work as a target, and we do not interpret it as one.
 
-**B7-H3 is therefore not an unlucky exception but one of the 447.** Its nomination in §3.3, and
-the nominations of the other antigens proposed for this compartment, rest on a measurement made in
-a tissue that does not contain the cells responsible for the signal.
+### What the criteria omit: can a binder reach the antigen at all?
+
+Ranking the surfaceome on abundance, contrast and tumour-cell specificity leaves a set of genes
+that recur across thresholds. Whether a radioligand could be built against any of them is a
+separate question that none of the four published criteria asks, and it removes most of them
+(Supplementary Table S38).
+
+| | TM domains | localisation | ectodomain | accessible sites | vital-organ max |
+|---|---|---|---|---|---|
+| **FOLH1 (PSMA)** | **1** | cell membrane | **707 aa** | 6 / 5 / 11 | 250.9 (duodenum) |
+| **PTPRF** | **1** | cell membrane | **1,232 aa** | **5 / 15 / 23** | 102.2 (liver) |
+| PODXL2 | 1 | cell membrane | 466 aa | 4 / 5 / 4 | 98.6 (hypothalamus) |
+| SYT7 | 1 | cell membrane | — | — | 79.3 (liver) |
+| **STEAP1** | **6** | **endosome membrane** | short loops | — | 32.2 |
+| **STEAP2** | **6** | **endosome membrane** | short loops | — | 19.8 |
+| **CLDN3** | **4** | tight junction | **49 and 22 aa** | **0** / 1 / 1 | 248.6 (colon) |
+| MARVELD2 | 6 | cell membrane | short loops | — | 14.6 |
+
+STEAP1 and STEAP2, the two genes that rank best among the recurring candidates and the only ones
+with an agent in prostate-cancer trials, are six-pass metalloreductases annotated to the endosome
+membrane rather than single-pass proteins with an accessible ectodomain. That is a specific
+liability for a radioligand, which needs an epitope reachable from outside the cell, and it is
+consistent with STEAP1's clinical programme being a T-cell engager and an antibody–drug conjugate
+rather than a radioligand. CLDN3 ranks eighth on tumour-cell enrichment and stains 12 of 12
+prostate cancers with an Enhanced-reliability antibody, yet its extracellular loops are 49 and 22
+residues with no accessible N-glycosylation site; it is a poor radioligand target for a reason
+that no expression-based criterion can see.
+
+Of the recurring candidates, **PTPRF is the only one whose ectodomain is larger and more
+accessible than PSMA's own** — 1,232 residues, with more predicted accessible glycosylation and
+aromatic sites than FOLH1, and seven peptides in the Cell Surface Protein Atlas confirming it is
+present on the cell surface. We found no published proposal of PTPRF as a radioligand target in
+prostate cancer. It is nonetheless not a candidate we would advance: its expression in liver
+(102.2 nTPM) and salivary gland (95.9 nTPM) falls in precisely the organs that limit radioligand
+dosing, and salivary toxicity is already the characteristic dose-limiting effect of PSMA-targeted
+therapy. We report it as a qualified negative rather than a nomination.
 
 ### A mechanistic hypothesis that did not survive its own test
 
@@ -817,18 +848,24 @@ of that differential expression disappears, roughly two thirds of the remainder 
 in an independent patient cohort, and the candidates that survive both filters are not tumour-cell
 genes at all: uPAR draws 1% of its expression from malignant cells and 72% from myeloid cells.
 
-The second is more consequential because it is less visible. Tumour-cell specificity is routinely
-scored against single-cell atlases of normal tissue, and normal tissue is the wrong reference for
-a metastasis. Applying the published threshold unchanged to the identical construct in both
-tissues, 471 of 597 surfaceome genes pass in normal tissue and 24 in metastatic tissue; 447 pass
-in one and fail in the other, and not one goes the other way. The two measurements correlate at
-ρ=0.79, so this is not noise: the criterion ranks genes sensibly and scores them against a
-baseline that does not exist in the tissue a drug would enter. Collagen I passes it.
+The second is the tumour-cell-specificity criterion, which is permissive by construction. It
+divides a gene's expression over 21 immune and stromal cell types by its expression over all 155
+cell types the reference atlas contains, so a gene expressed uniformly in every human cell type
+scores 0.1355 against a pass threshold of 0.25. The median surfaceome gene scores 0.134 and the
+criterion admits three quarters of the surfaceome. Collagen I passes it. Replacing it with a
+reference-free measure — fold enrichment in malignant cells, with a null value of 1 whatever the
+panel — puts the luminal antigens near eightfold and B7-H3 at 1.55, and that ordering survives
+seven computational variants and leave-one-patient-out.
 
-The consequence for this paper is that its own lead nomination does not survive. B7-H3 was not an
-unlucky gene; it was one of the 447, and the analysis that nominated it in §3.3 was measuring
-specificity in a tissue where the stroma is absent. We report that rather than keep the nomination
-with a caveat attached.
+The third is the use of thresholds as a gate at all. STEAP1 misses the contrast threshold by 0.13
+log2, and across 420 combinations of the three thresholds only a quarter give no survivors. A cut
+that a clinically active target misses by 9% is not measuring the biology, and we therefore report
+the criteria as a ranking.
+
+The consequence for this paper is that its own lead nomination does not survive, and for a reason
+sharper than the caveat we attached to it in an earlier version: B7-H3 is 1.55-fold enriched in
+malignant cells where PSMA is 7.9-fold, on a measure that depends on neither the atlas nor the
+tissue. We report that rather than keep the nomination with a qualification.
 
 The reframing this implies is that **alternative targets for PSMA-low disease should be sought
 among antigens that are retained, not among antigens that are enriched.** Enrichment within a
@@ -926,6 +963,16 @@ the screen is silent on the rest, and genes expressed at low level on tumour cel
 ones most likely to be missed. The conclusion that nothing passes is therefore a statement about
 the 597, not about the surfaceome entire.
 
+The ranking framework has limits that bear on how it should be used. The frequency with which a
+gene appears across the threshold grid measures how robustly it ranks under plausible parameter
+choices; it is not a probability that the gene would work as a target, and nothing here estimates
+such a probability. Topology and accessibility are taken from sequence-based annotation (SURFY,
+UniProt) rather than from structures or binding data, so "a binder could reach this" is a
+prediction. Vital-organ expression is bulk RNA from the Human Protein Atlas, which is a poor proxy
+for the protein density that actually determines dose-limiting toxicity. And the reference-free
+enrichment measure, robust though it is to cell-type grouping, patient and normalisation, is still
+computed in nine bone-metastasis patients and says nothing about liver or lymph-node disease.
+
 Finally, the central positive claim is a prioritisation rather than a demonstration. B7-H3 is
 nominated on bulk retention, tumour-to-normal contrast and protein evidence; its tumour-cell
 specificity passes in normal tissue and fails in metastatic tissue, where 59% of its expression is
@@ -936,24 +983,31 @@ dose to it.
 
 ### Conclusions
 
-Replacement antigens for PSMA-low prostate cancer have been nominated by two steps that do not
-survive examination. Differential expression in bulk metastatic biopsies is dominated by biopsy
-composition and lineage, which account for three quarters of the apparent PSMA-low programme and
-produce candidates such as uPAR that are myeloid genes rather than tumour antigens. Tumour-cell
-specificity scored against normal-tissue single-cell atlases is calibrated against a baseline the
-tissue does not have, and reverses the verdict on 447 of the 471 surfaceome genes it accepts.
+Replacement antigens for PSMA-low prostate cancer have been nominated by a selection rule with
+three weak points, and the weak points matter more than any individual candidate.
 
-With both corrected, no surface antigen in this compartment combines PSMA-like tumour-to-normal
-contrast with PSMA-like tumour-cell specificity. The candidates fall into two groups that do not
-overlap, and the distinction is practical rather than semantic: an antigen that is not on tumour
-cells cannot be fixed by a better binder or a different payload, whereas an antigen with
-insufficient contrast against a dose-limiting organ is a dosing and engineering problem. B7-H3
-belongs to the first group and STEAP1 and STEAP2 to the second.
+Differential expression in bulk metastatic biopsies is dominated by what else is in the biopsy:
+three quarters of the apparent PSMA-low programme is composition and lineage, and the candidates
+it produces include genes such as uPAR that are myeloid rather than tumour antigens. Tumour-cell
+specificity scored against a normal-tissue atlas is permissive by construction, admitting three
+quarters of the surfaceome and passing collagen I, because its uniform-expression baseline sits
+below its own threshold. And treating the criteria as a pass-or-fail gate is unstable: a target
+with an active clinical programme misses one threshold by 9%, and only a quarter of 420 threshold
+combinations give no survivors at all.
 
-The compartment is largely AR-low or neuroendocrine disease, and on present evidence it has no
-drop-in replacement antigen. Tumour-to-normal contrast, not enrichment, is the criterion that
-tracks clinical activity among targets that have been tried, and tumour-cell specificity has to be
-measured in tumour tissue for any of it to mean anything.
+Three changes follow, and together they are the contribution of this work. Report the criteria as
+a ranking rather than a gate. Measure tumour-cell specificity with a reference-free quantity whose
+null value does not depend on the atlas used — on which the luminal antigens sit near eightfold
+and B7-H3 at 1.55. And add the requirement that the antigen present an ectodomain a binder can
+reach, which no published criterion tests and which removes STEAP1 and STEAP2 as six-pass
+endosomal proteins and CLDN3 as a four-pass claudin with 22-residue loops.
+
+Applied together, these leave no antigen in this compartment that satisfies all five requirements,
+PTPRF coming closest on accessibility and failing on liver and salivary expression. We do not
+read that as proof that no such antigen exists; we read it as the current candidate list being
+shorter than the literature implies, and the reasons for each exclusion being specific and
+checkable. Tumour-to-normal contrast, not enrichment, remains the criterion that tracks clinical
+activity among targets that have been tried.
 
 ---
 
@@ -1099,5 +1153,9 @@ cell-type preference predicted from sequence, against the observed single-cell c
 · S33 expression conditioning per patient, with the sample-quality covariates that explain it ·
 S34 the surfaceome rescreen: per-gene malignant share in metastatic tissue, scoreability, and the
 normal-versus-metastatic comparison of the specificity criterion · S35 predicted transcription-
-factor binding at the FOLH1 element, promoter and background region, by cell type. S19b gives the rule test
+factor binding at the FOLH1 element, promoter and background region, by cell type · S36 the
+equivalent-specificity measures, the 420-combination threshold grid and protein evidence for the
+recurring candidates · S37 the seven variants of the reference-free enrichment measure and its
+leave-one-patient-out stability · S38 candidate characterisation: topology, ectodomain
+accessibility, surface-proteomics evidence, protein staining and vital-organ expression. S19b gives the rule test
 under three label scenarios with leave-one-out sensitivity.

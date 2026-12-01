@@ -1,21 +1,32 @@
-# Beyond PSMA replacement — deliverables v3.0
+# Beyond PSMA replacement — deliverables v3.1
 
-**v3.0 is a reframing, and it changes the paper's conclusion.** Versions 1.1 through 2.3 asked
-which surface antigen could replace PSMA in PSMA-low disease and answered B7-H3. That answer does
-not survive. A pre-registered rescreen shows the tumour-cell-specificity criterion the field uses
-— scored against single-cell atlases of normal tissue — reverses on 447 of the 471 surfaceome
-genes it accepts once the same quantity is measured in metastatic tissue, with no gene moving the
-other way. B7-H3 was one of the 447. Rescreened properly, **no antigen passes**, and the paper's
-contribution is now the methodological finding and the screen, not a nomination.
+**v3.1 corrects v3.0 and supersedes it.** Two methodological objections to v3.0 were raised and
+both were upheld, so its headline number is withdrawn:
 
-If you hold v2.3 or earlier, discard it: the title, the abstract and the conclusion have all
-changed. See `CHANGELOG_1.1_to_2.0.md` and `phase6_rescreen.md`.
+- v3.0 claimed that a specificity criterion measured in normal tissue "reverses the verdict on 447
+  of 471 genes" when measured in metastatic tissue. That comparison was not like for like. The two
+  measures have different structural baselines (0.1355 against 0.889), and the rescaling used to
+  compare them produced a threshold above 1.0, which a bounded fraction passes by arithmetic.
+  **The claim is withdrawn and no conclusion rests on it.**
+- v3.0 reported that no antigen passes the screen. Across 420 threshold combinations only 25% give
+  that answer, and a target with an active clinical programme misses one threshold by 9%.
+  **"No target exists" is not stated as a finding.**
+
+What survives is stronger and is now the paper's contribution: the published specificity criterion
+is permissive *on its own terms* (its uniform-expression baseline sits below its own threshold and
+it admits three quarters of the surfaceome); a reference-free enrichment measure separates the
+luminal antigens from B7-H3 and survives seven computational variants and leave-one-patient-out;
+the criteria work as a ranking rather than a gate; and a fifth requirement no published criterion
+tests — that the antigen present an ectodomain a binder can reach — removes most of what the
+thresholds admitted, STEAP1 and STEAP2 included.
+
+If you hold v3.0 or earlier, discard it. See `CHANGELOG_1.1_to_2.0.md` and `phase6_rescreen.md`.
 
 | | |
 |---|---|
 | `manuscript/` | the manuscript (`.docx` and `.md`) |
 | `figures/` | Figures 1–6 (PNG and SVG), also embedded in the manuscript |
-| `supplementary/` | Supplementary Tables S1–S35 (60 files) |
+| `supplementary/` | Supplementary Tables S1–S38 (68 files) |
 | `code/` | the complete analysis, runnable from primary data |
 | `execution_trace/` | how to run it, and the environment |
 | `CHANGELOG_1.1_to_2.0.md` | what changed, what was removed, and why |

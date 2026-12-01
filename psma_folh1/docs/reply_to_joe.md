@@ -483,7 +483,57 @@ The paper is now titled for what it actually shows, and its contribution is the 
 a target. We think this is the version you were asking for in your third point, and we would
 rather arrive at it ourselves than have a reviewer arrive at it for us.
 
-## 9. What the paper now says
+## 9. A correction to section 8, and what the paper's contribution actually is
+
+Section 8 as we first wrote it overstated the case, and two objections caught it. We are leaving
+section 8 in place and correcting it here rather than editing it silently, because the correction
+is instructive.
+
+We had written that measuring tumour-cell specificity in metastatic rather than normal tissue
+"reverses the verdict on 447 of 471 genes". That comparison was not like for like. The atlas
+measure divides a gene's expression over 21 immune and stromal cell types by its expression over
+all 155 cell types the atlas contains, so its uniform-expression baseline is 0.1355. Our
+metastatic measure divides over 8 non-malignant types of 9, baseline 0.889. Rescaling one to the
+other to put them on a common footing produces a threshold of 1.640 — which any fraction bounded
+by 1 passes automatically. **The claim was uninformative and we withdraw it.**
+
+We had also written that no antigen passes the screen. Across 420 combinations of the three
+thresholds, only a quarter give that answer; the median is three survivors. STEAP1 misses the
+contrast threshold by 0.13 log2, about 9% in linear expression. **"No target exists" is not a
+finding and we no longer state it.**
+
+What survives is better, and it is what the paper now argues:
+
+- **The specificity criterion is permissive on its own terms**, with no cross-tissue comparison
+  needed. Its uniform baseline sits below its own threshold, it admits 1,075 of 1,425 surfaceome
+  genes, and collagen I passes it.
+- **A reference-free enrichment measure** — fold enrichment in malignant cells, null value 1
+  whatever the panel — puts the luminal antigens near eightfold and B7-H3 at 1.55. We tested it
+  against every objection we could construct: weighting, cell-type grouping, removing cell-type
+  structure entirely, log space, detection rates, per patient, and the copy-number-validated
+  subset. Pairwise rank correlations run 0.79 to 0.98 and leave-one-patient-out gives 0.987.
+  **The B7-H3 conclusion rests on this, not on the withdrawn comparison.**
+- **The criteria are a ranking, not a gate.** A cut that a clinically active target misses by 9%
+  is not measuring biology. We report where genes rank and how stably, and we say explicitly that
+  the frequency with which a gene survives threshold variation is not a probability that it would
+  work.
+- **A fifth criterion that none of the published four tests:** can a binder reach the antigen?
+  This removes most of what the thresholds admitted. STEAP1 and STEAP2 are six-pass
+  metalloreductases annotated to the endosome membrane. CLDN3, which ranks eighth on enrichment
+  and stains 12 of 12 prostate cancers with an Enhanced-reliability antibody, has extracellular
+  loops of 49 and 22 residues and no accessible glycosylation site. PTPRF alone carries an
+  ectodomain larger and more accessible than PSMA's own — and fails on liver and salivary
+  expression, the organs that limit radioligand dosing.
+
+So the paper does not end by swapping B7-H3 for STEAP1. It ends with a selection rule: rank rather
+than gate, measure specificity against a reference-free null, and ask whether the antigen is
+physically reachable before anything else. Applied to this compartment the rule leaves nothing
+standing, which we report as the current candidate list being shorter than the literature implies
+rather than as proof that no such antigen exists.
+
+We would rather hand you a paper that corrects itself twice than one that was confident once.
+
+## 10. What the paper now says
 
 Following your five-step outline:
 

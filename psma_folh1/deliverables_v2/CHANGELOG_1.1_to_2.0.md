@@ -1,4 +1,33 @@
-# What changed between version 1.1 and version 3.0
+# What changed between version 1.1 and version 3.1
+
+**v3.1 withdraws two claims made in v3.0 and replaces them with analyses that survive scrutiny.**
+
+Withdrawn:
+- *"447 of 471 genes reverse when specificity is measured in metastatic tissue."* The comparison
+  conflated a baseline difference with a tissue effect. The atlas measure divides over 21 of 155
+  cell types (uniform baseline 0.1355); the metastatic measure over 8 of 9 (baseline 0.889).
+  Rescaling one to the other gives a threshold of 1.640, which a fraction bounded by 1 passes by
+  arithmetic. The statement carried no information.
+- *"No surface antigen passes."* Only 25% of 420 threshold combinations give zero survivors;
+  median 3, maximum 46. STEAP1 misses the pre-registered contrast cut by 0.13 log2, about 9%.
+
+Retained and strengthened:
+- The published specificity criterion is permissive **on its own terms**: uniform-expression
+  baseline 0.1355 against a 0.25 threshold, admitting 1,075 of 1,425 surfaceome genes, collagen I
+  among them.
+- A **reference-free** enrichment measure (null value 1 whatever the panel) puts PSCA 8.9,
+  CLDN3 8.5, STEAP2 8.1, FOLH1 7.9, STEAP1 7.5 against B7-H3 1.55, uPAR 0.24, collagen I 0.03. It
+  is stable across seven variants (rank correlation 0.79–0.98), across cell-type grouping (0.97
+  with no cell-type structure at all), across patients (leave-one-out 0.987) and in the
+  copy-number-validated subset (0.98).
+- The criteria are reported as a **ranking, not a gate**, and grid frequency is explicitly not a
+  probability of therapeutic success.
+- A **fifth criterion** is added that the published four omit: membrane topology and ectodomain
+  accessibility. STEAP1 and STEAP2 are six-pass endosomal metalloreductases; CLDN3 is a four-pass
+  claudin with 49- and 22-residue loops and no accessible glycosylation site. PTPRF alone has an
+  ectodomain larger and more accessible than PSMA's own, and fails on liver and salivary
+  expression.
+- Supplementary Tables S36–S38 and scripts p8_01–p8_03, p9_01–p9_02 added.
 
 **v3.0 reframes the paper and withdraws its nomination.** Two pre-registered analyses, both
 committed to the repository before they were run:
