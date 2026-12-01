@@ -1,0 +1,15 @@
+{
+ "n_cells": 16890,
+ "n_malignant": 810,
+ "n_malignant_validated": 562,
+ "thresholds": {
+  "min_frac_malignant_cells": 0.05,
+  "min_cells_any": 20,
+  "well_powered": 0.1
+ },
+ "n_modelled_surfaceome": 1425,
+ "n_present_single_cell": 1387,
+ "n_scoreable": 597,
+ "n_well_powered": 327,
+ "median_se_scoreable": 0.025084885363419903
+}
