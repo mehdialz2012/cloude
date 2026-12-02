@@ -1,32 +1,37 @@
-# Beyond PSMA replacement — deliverables v3.1
+# Beyond PSMA replacement — deliverables v3.2
 
-**v3.1 corrects v3.0 and supersedes it.** Two methodological objections to v3.0 were raised and
-both were upheld, so its headline number is withdrawn:
+**v3.2 corrects the fifth criterion, which was scientifically wrong in v3.1.** v3.1 inferred
+whether a binder could reach an antigen from transmembrane-domain count and ectodomain length, and
+concluded that STEAP1, STEAP2 and CLDN3 could not carry a radioligand. The published record
+refutes that:
 
-- v3.0 claimed that a specificity criterion measured in normal tissue "reverses the verdict on 447
-  of 471 genes" when measured in metastatic tissue. That comparison was not like for like. The two
-  measures have different structural baselines (0.1355 against 0.889), and the rescaling used to
-  compare them produced a threshold above 1.0, which a bounded fraction passes by arithmetic.
-  **The claim is withdrawn and no conclusion rests on it.**
-- v3.0 reported that no antigen passes the screen. Across 420 threshold combinations only 25% give
-  that answer, and a target with an active clinical programme misses one threshold by 9%.
-  **"No target exists" is not stated as a finding.**
+- **STEAP1** is a six-transmembrane protein and has been imaged in 19 men with mCRPC using
+  ⁸⁹Zr-DFO-MSTP2109A: **16 of 17 biopsied lesions positive, median SUVmax 20.6 in bone**, no
+  significant toxicity.
+- **STEAP2**'s epitope is mapped to ECD2, its longest extracellular loop, at 20.2 nM, and the
+  derived CAR-T gave complete responses in vivo.
+- **CLDN3**'s ECL2 is 16 residues and a conformational human IgG1 against it exists.
 
-What survives is stronger and is now the paper's contribution: the published specificity criterion
-is permissive *on its own terms* (its uniform-expression baseline sits below its own threshold and
-it admits three quarters of the surfaceome); a reference-free enrichment measure separates the
-luminal antigens from B7-H3 and survives seven computational variants and leave-one-patient-out;
-the criteria work as a ranking rather than a gate; and a fifth requirement no published criterion
-tests — that the antigen present an ectodomain a binder can reach — removes most of what the
-thresholds admitted, STEAP1 and STEAP2 included.
+A second error compounded it: UniProt annotates STEAP1 and STEAP2 at the **cell membrane as well
+as** the endosome, both experimentally evidenced, and v3.1 read only the first clause.
 
-If you hold v3.0 or earlier, discard it. See `CHANGELOG_1.1_to_2.0.md` and `phase6_rescreen.md`.
+Short loops and multi-pass topology make binder development **harder, not impossible**. The
+criterion is rebuilt on documented evidence and split into the three questions it was conflating —
+is there a binder, does it image, does it help.
+
+**What that correction exposed is more useful than what it replaced.** STEAP1 clears targetability
+and imaging about as convincingly as an antigen can, and the antibody–drug conjugate built on the
+same antibody gave only minor responses, with uptake not correlating with outcome. Every criterion
+in this paper is built on expression; expression predicts imaging, not benefit. That gap is where
+target selection in this disease fails, and no refinement of the transcriptomic criteria closes it.
+
+If you hold v3.1 or earlier, discard it.
 
 | | |
 |---|---|
 | `manuscript/` | the manuscript (`.docx` and `.md`) |
 | `figures/` | Figures 1–6 (PNG and SVG), also embedded in the manuscript |
-| `supplementary/` | Supplementary Tables S1–S38 (68 files) |
+| `supplementary/` | Supplementary Tables S1–S39 (69 files) |
 | `code/` | the complete analysis, runnable from primary data |
 | `execution_trace/` | how to run it, and the environment |
 | `CHANGELOG_1.1_to_2.0.md` | what changed, what was removed, and why |

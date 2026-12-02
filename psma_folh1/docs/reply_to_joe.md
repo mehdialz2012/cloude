@@ -518,57 +518,123 @@ What survives is better, and it is what the paper now argues:
   the frequency with which a gene survives threshold variation is not a probability that it would
   work.
 - **A fifth criterion that none of the published four tests:** can a binder reach the antigen?
-  This removes most of what the thresholds admitted. STEAP1 and STEAP2 are six-pass
-  metalloreductases annotated to the endosome membrane. CLDN3, which ranks eighth on enrichment
-  and stains 12 of 12 prostate cancers with an Enhanced-reliability antibody, has extracellular
-  loops of 49 and 22 residues and no accessible glycosylation site. PTPRF alone carries an
-  ectodomain larger and more accessible than PSMA's own — and fails on liver and salivary
-  expression, the organs that limit radioligand dosing.
+  As we first wrote this bullet we answered that question from topology — six transmembrane passes,
+  short extracellular loops, an endosomal annotation — and concluded that STEAP1, STEAP2 and CLDN3
+  were unreachable. **That reasoning was wrong and section 10 withdraws it.** What survives is the
+  question itself, answered from binding data rather than from topology.
 
 So the paper does not end by swapping B7-H3 for STEAP1. It ends with a selection rule: rank rather
-than gate, measure specificity against a reference-free null, and ask whether the antigen is
-physically reachable before anything else. Applied to this compartment the rule leaves nothing
-standing, which we report as the current candidate list being shorter than the literature implies
-rather than as proof that no such antigen exists.
+than gate, measure specificity against a reference-free null, and ask what is known about reaching
+the antigen before anything else.
 
 We would rather hand you a paper that corrects itself twice than one that was confident once.
 
-## 10. What the paper now says
+## 10. A correction to section 9: topology is not targetability
 
-Following your five-step outline:
+The fifth criterion as section 9 stated it was scientifically wrong, and this is the correction we
+are least comfortable about, because the error was not a subtle one. We inferred that a protein
+could not be targeted from the number of times its chain crosses the membrane and from the length
+of its extracellular loops. Neither quantity determines whether an antibody can bind. The
+published record refutes the inference directly, for each of the three proteins we rejected:
 
-1. **Discovery (SU2C, n=266)** — FOLH1 continuous, adjusted for site, composition and NE. Three
-   quarters of the crude programme is confounding; what remains is proliferative and AR-axis-low.
-2. **Validation (GSE126078 patient-level; Beltran for the NE question)** — 251 genes reproduce,
-   114 across all three cohorts; programme-level agreement ρ=0.61. PSMA-low is, in the main, AR-low
-   disease.
-3. **Surfaceome prioritisation** — the centrepiece, as you suggested. Retained-versus-lost rather
-   than enriched; four pre-specified suitability criteria; established and nominated targets scored
-   side by side. B7-H3 is the only antigen that passes — with the stromal caveat of section 5
-   stated alongside it.
-4. **DepMap** — exploratory, and now negative: no selective vulnerability of the PSMA-low state.
-5. **TCGA** — secondary context: the programme is already present in treatment-naive primary
-   tumours (98% of programme genes keep their direction), so it is a property of low-PSMA prostate
-   cancer rather than of treatment resistance.
+- **STEAP1** is a six-transmembrane protein. It has been imaged in 19 mCRPC patients with
+  ⁸⁹Zr-DFO-MSTP2109A: 16 of 17 biopsied lesions were positive, median SUVmax 20.6 in bone and 16.8
+  in soft tissue, with no significant toxicity (O'Donoghue 2019, *J Nucl Med* 60:1517). It is
+  currently in trials as a T-cell engager and a CAR-T construct.
+- **STEAP2** is also six-pass. Its binding epitope has been mapped — to ECD2, explicitly described
+  as the longest of the three extracellular loops — at 20.2 nM, and the resulting CAR-T produced
+  complete responses in a C4-2 model and dose-dependent regression across six PDX models
+  (Zanvit 2023, *J Clin Invest* 133:e169655).
+- **CLDN3** has a conformational human IgG1, h4G3, raised by phage display against ECL2,
+  residues 144–159 — a loop of sixteen amino acids (Yang 2019, *Biomolecules* 10:51).
 
-The title is now *"What distinguishes PSMA-low metastatic prostate cancer, and which surface
-targets remain available in it"*.
+We also had the annotation itself wrong. UniProt places STEAP1 and STEAP2 at the **cell membrane
+as well as** the endosome membrane, both with experimental evidence codes. We had read only the
+first clause of a truncated field and reported an intracellular protein.
 
-We think the paper is smaller and considerably more useful than it was. Two of its three headline
-claims are now negative results, which is the right outcome given what the data show, and the
-positive claim — retention rather than enrichment as the basis for alternative-target nomination,
-with B7-H3 as the leading candidate — is one we can actually defend.
+We have rebuilt the criterion on documented evidence rather than on structure predicted from
+sequence (Table S39). Each candidate now carries an evidence level: is there a binder, has the
+epitope been mapped, has the antigen been imaged in humans, and has targeting it produced a
+clinical benefit. Four of the nine candidates we had been discussing have no reported binder at
+all — PTPRF, PODXL2, SYT7, MARVELD2. For those we now say that their accessibility is **unknown**,
+which is the honest statement, rather than that they are inaccessible, which is a claim we had no
+evidence for.
+
+The correction cost us a conclusion and gave us a better one. Separating the three bars — is there
+a binder, does it image, does it help — shows that they are not the same bar, and that the gap
+between them is where this field is actually losing:
+
+> STEAP1 images beautifully. Sixteen of seventeen lesions, SUVmax 20.6. The antibody–drug
+> conjugate built on that same antibody, DSTP3086S, produced only minor responses, and SUVmax did
+> not correlate with outcome. CLDN3 has a mapped epitope and a conformational antibody against it;
+> in vivo anti-tumour efficacy was not observed, and the authors note that earlier anti-CLDN3
+> antibodies failed the same way.
+
+That is the point the paper now rests on, and it is sharper than the one we lost. **Every
+criterion in this literature, including all five of ours, is built on expression. Expression
+predicts imaging. Imaging does not predict benefit.** A transcriptome cannot take the step that
+decides therapeutic value, and a screen that reports a ranked list as though it had taken that
+step is overstating what it did — which is, in substance, your third criticism, arrived at from a
+different direction.
+
+## 11. What the paper now says
+
+Following your five-step outline, with the frame changed since we last wrote:
+
+1. **Discovery (SU2C, n=266)** — FOLH1 continuous, adjusted for site, composition and NE. Of
+   6,438 genes associated in crude analysis, 2,140 are explained by composition or biopsy site and
+   2,893 more by neuroendocrine differentiation, leaving 1,405. Three quarters of the crude
+   programme is confounding; what remains is proliferative and AR-axis-low.
+2. **Validation (GSE126078 patient-level; Beltran for the NE question)** — 251 of 715 testable
+   genes reproduce; programme-level agreement ρ=0.61. PSMA-low is, in the main, AR-low disease:
+   only 6 of 60 AR-positive non-neuroendocrine metastases fall in the bottom FOLH1 quartile.
+3. **Surfaceome prioritisation** — still the centrepiece, but it is now a critique of the
+   selection rule rather than a nomination. The four published criteria admit B7-H3 and only
+   B7-H3; we then show that two of the four do not measure what they are taken to measure. The
+   specificity criterion is permissive by construction — uniform expression scores 0.1355 against
+   a 0.25 threshold, and it admits 1,075 of 1,425 surfaceome genes, collagen I included. The
+   thresholds are a ranking, not a gate: across 420 combinations only a quarter give no survivors,
+   and STEAP1 misses the contrast cut by 0.13 log2. Replacing the atlas measure with a
+   reference-free one — fold enrichment in malignant cells, null value 1 — puts the luminal
+   antigens near eightfold and B7-H3 at 1.55, which is why B7-H3 no longer stands, on evidence
+   independent of anything we withdrew.
+4. **DepMap** — exploratory, and negative: no selective vulnerability of the PSMA-low state.
+5. **TCGA** — secondary context: 98% of programme genes keep their direction in treatment-naive
+   primary tumours, so the programme is a property of low-PSMA prostate cancer rather than of
+   treatment resistance.
+
+Two things have been added since your review that are not in that outline. The first is uPAR,
+which we had nominated and now report as a negative result: in 16,890 cells from nine bone
+metastases it draws 1.0% of its expression from malignant cells and 71.8% from myeloid cells,
+against 79.6% malignant for FOLH1 — unchanged in the four patients whose malignant calls we
+confirmed by inferred copy number, and independently reproduced by a sequence model conditioned
+only on cell type that had seen none of these data (ρ=+0.89 across six targets). The second is the
+accessibility evidence of section 10, which is where the paper now ends.
+
+The title is now *"Beyond PSMA replacement: why surface-antigen screens misrank targets in
+metastatic prostate cancer"*.
+
+We nominate no replacement antigen. That is a smaller claim than the one we sent you, and we think
+it is the right one: the screens in this literature, ours included, rank candidates by expression,
+and expression predicts whether a lesion lights up rather than whether treating it helps. We
+propose instead that target selection be reported as a ranking, with structural and clinical
+evidence stated separately and explicitly, and we say plainly that the frequency with which a gene
+survives threshold variation is not a probability that it would work.
 
 **On your suggestion B:** yes, please. A fresh reader from Uta's class would be very welcome, and
-we would specifically ask them to attack the surfaceome prioritisation, since that is now where
-the weight of the paper sits. The criteria and thresholds are pre-specified and the code is
-available, so it should be an easy thing to break if it is breakable.
+we would specifically ask them to attack the surfaceome critique, since that is where the weight
+of the paper now sits — in particular the enrichment measure, which we have tested against seven
+computational variants (pairwise rank correlation 0.79–0.98) and leave-one-patient-out (0.987) but
+which is still a single measure on nine patients. The criteria and thresholds are pre-specified,
+every script was committed to version control before it was run, and the code is available, so it
+should be an easy thing to break if it is breakable.
 
 Two things we would value your view on:
 
-- Whether the B7-H3 argument is strong enough to carry a paper, given that it rests on retention
-  and contrast rather than on enrichment, and that the decisive evidence would be lesion-level
-  IHC in PSMA-PET-negative metastases, which we do not have.
+- Whether a methodological critique that ends without a nominated target is publishable as it
+  stands, or whether it needs a constructive half we do not currently have. Our own view is that
+  the negative result is the contribution, but we are aware that is a convenient thing for us to
+  believe.
 - Whether the AR-low framing is the right one, or whether we should go further and simply say that
   "PSMA-low" in bulk transcriptomes is largely a restatement of AR-indifferent disease, and that
   the clinically distinct entity — AR-intact, PSMA-PET-negative — cannot be studied without

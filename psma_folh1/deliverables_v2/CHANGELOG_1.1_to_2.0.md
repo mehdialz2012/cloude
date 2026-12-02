@@ -1,4 +1,31 @@
-# What changed between version 1.1 and version 3.1
+# What changed between version 1.1 and version 3.2
+
+**v3.2 corrects a scientific error in v3.1's fifth criterion.** v3.1 inferred ligand accessibility
+from transmembrane-domain count and ectodomain length and declared STEAP1, STEAP2 and CLDN3
+unreachable. Published experiment refutes this: STEAP1 has human PET imaging (19 patients, 16/17
+biopsied lesions positive, median SUVmax 20.6, no significant toxicity); STEAP2's epitope is
+mapped to ECD2 at 20.2 nM with CAR-T complete responses in vivo; CLDN3 has a conformational IgG1
+against a 16-residue ECL2. A compounding error: UniProt annotates STEAP1 and STEAP2 at the cell
+membrane as well as the endosome, both with experimental evidence codes, and v3.1 read only the
+first clause of a truncated string.
+
+The criterion is rebuilt on documented evidence (Supplementary Table S39) and split into three
+separately reported questions: is there a binder, does it image, does it help. Topology is
+retained as a difficulty annotation, not a gate.
+
+The correction exposed a stronger point than the claim it replaced. STEAP1 clears targetability
+and imaging decisively and has not cleared therapy — the ADC built on the imaging antibody gave
+only minor responses, with SUVmax not correlating with outcome. Every criterion in this paper and
+in the literature it examines is built on expression, and expression predicts imaging rather than
+benefit. The abstract, Discussion and Conclusions are rewritten around that, and the paper
+nominates no replacement antigen.
+
+The reviewer letter (`response_to_review.md`) is corrected in the same way: section 10 is new and
+withdraws the topology-based rejection that section 9 had stated, and section 11 ("What the paper
+now says") is rewritten, having still described the v2.x paper with B7-H3 as the leading candidate
+and carrying the superseded title. Two stale framings in the manuscript are also repaired: a
+Limitations paragraph that called B7-H3 "the central positive claim", and a section opening on the
+withdrawn premise that no replacement antigen exists.
 
 **v3.1 withdraws two claims made in v3.0 and replaces them with analyses that survive scrutiny.**
 

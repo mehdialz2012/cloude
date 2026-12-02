@@ -13,9 +13,6 @@ surface antigens have been proposed for this compartment, nominated from differe
 in bulk tumours and screened for tumour-cell specificity against single-cell atlases of normal
 tissue. We asked whether those two steps survive scrutiny, and what is left of the candidate list
 when they do not.
-Alternative targets have generally been nominated from differential expression in bulk tumours,
-without separating tumour-intrinsic biology from the composition of a metastatic biopsy and
-without assessment against the criteria that determine whether a ligand can be delivered.
 
 **Methods.** FOLH1 was analysed as a continuous variable in the SU2C/PCF mCRPC cohort (n=266
 samples from 262 patients) using nested linear models that adjust successively for biopsy site,
@@ -52,24 +49,29 @@ seven computational variants (pairwise rank correlation 0.79–0.98) and leave-o
 (0.987). Pass-or-fail thresholds were not: STEAP1 misses the pre-registered contrast cut by 0.13
 log2, and across 420 threshold combinations only 25% yield no survivors. The criteria are
 therefore reported as a ranking rather than a gate. Ranking leaves a recurring set — STEAP1 in
-65% of combinations, SYT7 and PTPRF in 43%, MARVELD2 42%, STEAP2 31% — of which most fail a
-requirement no published criterion tests: STEAP1 and STEAP2 are six-pass endosomal
-metalloreductases and CLDN3 a four-pass claudin with 49- and 22-residue loops, none presenting an
-ectodomain a radioligand could reach. PTPRF alone carries an ectodomain larger and more accessible
-than PSMA's own, and is disqualified instead by liver and salivary expression. Across eight
+65% of combinations, SYT7 and PTPRF in 43%, MARVELD2 42%, STEAP2 31%. A fifth requirement no
+published criterion tests — whether a binder exists, whether it images and whether it helps —
+separates these three bars, which published evidence shows are not the same bar: STEAP1, a
+six-transmembrane protein, images in 16 of 17 biopsied lesions at median SUVmax 20.6, yet the
+antibody–drug conjugate built on that same antibody gave only minor responses and SUVmax did not
+correlate with outcome. CLDN3 has a binder mapped to a 16-residue extracellular loop and no
+demonstrated in vivo efficacy. Across eight
 targets with prostate-cancer trial read-outs, tumour-to-normal contrast separated clinically
 active from inactive targets (AUC 1.00, p=0.036) whereas enrichment did not (AUC 0.47).
 
 **Conclusions.** Surface-target screens in this setting fail at the selection rule rather than
 at any single candidate. Differential expression in bulk metastatic biopsies is dominated by
 biopsy composition; tumour-cell specificity scored against a normal-tissue atlas is permissive by
-construction; and pass-or-fail thresholds are unstable enough that a clinically active target
-misses one of them by 9%. Replacing the gate with a ranking, adding a reference-free measure of
-tumour-cell enrichment, and adding the requirement that an antigen present a reachable ectodomain
-together remove B7-H3, STEAP1, STEAP2 and CLDN3 for different and specific reasons. We do not
-nominate a replacement antigen: on present evidence none of the candidates this compartment offers
-survives all five requirements, and the contribution here is a ranking framework that makes the
-reasons explicit rather than another entry on the candidate list.
+construction, admitting three quarters of the surfaceome; and pass-or-fail thresholds are unstable
+enough that a target with an active clinical programme misses one by 9%. Replacing the gate with a
+ranking and the atlas measure with a reference-free one removes B7-H3 on evidence that does not
+depend on either. But the deeper limit is shared by every criterion here and in the literature we
+criticise: all of them are built on expression, and expression predicts imaging rather than
+benefit. STEAP1 images in 16 of 17 lesions and its antibody–drug conjugate produced only minor
+responses, with no correlation between uptake and outcome. We therefore nominate no replacement
+antigen, and propose instead that target selection be reported as a ranking with its structural
+and clinical evidence stated separately, since the step that actually decides therapeutic value
+is not one a transcriptome can take.
 
 **Keywords:** PSMA; FOLH1; prostate cancer; radioligand therapy; target discovery; surfaceome;
 B7-H3; tumour composition
@@ -690,47 +692,69 @@ rest of this section treats them that way. The frequency with which a gene appea
 is a measure of how robustly it ranks, and nothing more: it is not a probability that the gene
 would work as a target, and we do not interpret it as one.
 
-### What the criteria omit: can a binder reach the antigen at all?
+### What the criteria omit: is there a binder, does it image, and does it help?
 
-Ranking the surfaceome on abundance, contrast and tumour-cell specificity leaves a set of genes
-that recur across thresholds. Whether a radioligand could be built against any of them is a
-separate question that none of the four published criteria asks, and it removes most of them
-(Supplementary Table S38).
+Ranking the surfaceome on abundance, contrast and tumour-cell specificity leaves a recurring set
+of genes. Whether any of them can carry a radioligand is a separate question that none of the four
+published criteria asks. An earlier version of this analysis answered it from structure —
+transmembrane-domain count and ectodomain length — and concluded that STEAP1, STEAP2 and CLDN3
+could not be targeted. **That inference was wrong, and the published record refutes it.**
 
-| | TM domains | localisation | ectodomain | accessible sites | vital-organ max |
+STEAP1 is a six-transmembrane protein and has been imaged in 19 men with metastatic
+castration-resistant prostate cancer using ⁸⁹Zr-DFO-MSTP2109A, a humanised IgG1 against it:
+16 of 17 biopsied lesions were imaging-positive, with median SUVmax 20.6 in bone and 16.8 in soft
+tissue and no significant toxicity [38]. STEAP2's epitope has been mapped — "the 40A3 IgG showed a
+distinct preference by FACS for STEAP2 ECD2, the longest of the 3 extracellular loops", at 20.2 nM
+— and the derived chimeric-antigen-receptor T cell produced complete responses in vivo [39].
+CLDN3's second extracellular loop is 16 residues, aa 144–159, and a conformational human IgG1
+against it exists with demonstrated xenograft biodistribution [40]. Short loops make binder
+development harder, which the CLDN3 authors state plainly — "it is difficult to produce antibodies
+against CLDNs because extracellular loops are so short that they show low immunogenicity" — but
+difficulty is not impossibility, and a structural proxy cannot stand in for the experiment.
+
+A second error compounded the first. UniProt annotates STEAP1 and STEAP2 at the **cell membrane as
+well as** the endosome membrane, both with experimental evidence codes; the earlier analysis read
+only the first clause of the annotation and reported them as endosomal.
+
+The criterion is therefore rebuilt on documented evidence rather than predicted structure, and
+split into the three questions it was conflating (Supplementary Table S39):
+
+| | TM | binder | epitope mapped | imaging in humans | therapeutic outcome |
 |---|---|---|---|---|---|
-| **FOLH1 (PSMA)** | **1** | cell membrane | **707 aa** | 6 / 5 / 11 | 250.9 (duodenum) |
-| **PTPRF** | **1** | cell membrane | **1,232 aa** | **5 / 15 / 23** | 102.2 (liver) |
-| PODXL2 | 1 | cell membrane | 466 aa | 4 / 5 / 4 | 98.6 (hypothalamus) |
-| SYT7 | 1 | cell membrane | — | — | 79.3 (liver) |
-| **STEAP1** | **6** | **endosome membrane** | short loops | — | 32.2 |
-| **STEAP2** | **6** | **endosome membrane** | short loops | — | 19.8 |
-| **CLDN3** | **4** | tight junction | **49 and 22 aa** | **0** / 1 / 1 | 248.6 (colon) |
-| MARVELD2 | 6 | cell membrane | short loops | — | 14.6 |
+| **FOLH1 (PSMA)** | 1 | small-molecule ligands | extracellular enzymatic domain | standard of care | **approved; improves survival** |
+| **B7-H3 (CD276)** | 1 | several antibodies | IgV/IgC domains | ¹³¹I/¹⁷⁷Lu-omburtamab tested | ifinatamab deruxtecan active |
+| **STEAP1** | 6 | MSTP2109A | not mapped in the cited report | **yes, 16/17 lesions, SUVmax 20.6** | ADC: **minor responses only** |
+| **STEAP2** | 6 | 40A3 / AZD0754 | **ECD2, 20.2 nM** | no | preclinical complete responses |
+| **CLDN3** | 4 | h4G3 | **ECL2, 16 residues** | no, xenograft only | **no in vivo efficacy** |
+| PTPRF, PODXL2, SYT7, MARVELD2 | 1–6 | none found | — | no | none |
 
-STEAP1 and STEAP2, the two genes that rank best among the recurring candidates and the only ones
-with an agent in prostate-cancer trials, are six-pass metalloreductases annotated to the endosome
-membrane rather than single-pass proteins with an accessible ectodomain. That is a specific
-liability for a radioligand, which needs an epitope reachable from outside the cell, and it is
-consistent with STEAP1's clinical programme being a T-cell engager and an antibody–drug conjugate
-rather than a radioligand. CLDN3 ranks eighth on tumour-cell enrichment and stains 12 of 12
-prostate cancers with an Enhanced-reliability antibody, yet its extracellular loops are 49 and 22
-residues with no accessible N-glycosylation site; it is a poor radioligand target for a reason
-that no expression-based criterion can see.
+**STEAP1 is the instructive case, and it argues against the paper's own earlier reasoning in both
+directions.** It clears targetability and imaging decisively — better imaging, on these numbers,
+than most antigens ever achieve — and has not yet cleared therapy: the antibody–drug conjugate
+built on the very antibody that produced those images gave only minor responses, and tumour SUVmax
+did not correlate with outcome [38]. CLDN3 shows the same dissociation one step earlier: a mapped
+binder and xenograft localisation, with in vivo efficacy not observed, and the authors note that
+earlier anti-CLDN3 antibodies did not show it either [40].
 
-Of the recurring candidates, **PTPRF is the only one whose ectodomain is larger and more
-accessible than PSMA's own** — 1,232 residues, with more predicted accessible glycosylation and
-aromatic sites than FOLH1, and seven peptides in the Cell Surface Protein Atlas confirming it is
-present on the cell surface. We found no published proposal of PTPRF as a radioligand target in
-prostate cancer. It is nonetheless not a candidate we would advance: its expression in liver
-(102.2 nTPM) and salivary gland (95.9 nTPM) falls in precisely the organs that limit radioligand
-dosing, and salivary toxicity is already the characteristic dose-limiting effect of PSMA-targeted
-therapy. We report it as a qualified negative rather than a nomination.
+That dissociation is the point, and it generalises beyond these three genes. **Antigen abundance
+predicts imaging; imaging does not predict therapeutic benefit.** A selection rule built on
+expression — which is what every criterion in this paper and in the literature it criticises is
+built on — can at best identify antigens that will image. Nothing in a transcriptome, a
+proteome or an atlas distinguishes an antigen that will carry a therapeutic payload from one that
+will merely light up, and the STEAP1 ADC is the demonstration.
+
+For the candidates with no reported binder — PTPRF, PODXL2, SYT7, MARVELD2 — the correct statement
+is that their accessibility is **unknown**, not that they are inaccessible. PTPRF carries the
+largest and most accessible predicted ectodomain of any candidate here, 1,232 residues with more
+accessible glycosylation and aromatic sites than PSMA's own and seven peptides in the Cell Surface
+Protein Atlas, and we found no published proposal of it for prostate radioligand therapy. Its
+liver and salivary expression, 102.2 and 95.9 nTPM, fall in the organs that limit radioligand
+dosing, which is a reason for caution rather than a structural disqualification.
 
 ### A mechanistic hypothesis that did not survive its own test
 
-If no replacement antigen exists, the obvious alternative is to raise the antigen already there,
-and the paper's own results point at the androgen axis: PSMA-low disease is overwhelmingly AR-low
+If the replacement candidates are weaker than the literature implies, one alternative is to raise
+the antigen already there, and the paper's own results point at the androgen axis: PSMA-low disease is overwhelmingly AR-low
 (§3.2), AR is the strongest single-cell correlate of FOLH1 in malignant cells (§3.5), and the
 nominated regulatory element is luminal-epithelium-specific (§3.8). We pre-registered a test of
 that mechanism — at least one of AR, FOXA1 or HOXB13 should rank in the top 5% of transcription
@@ -839,7 +863,7 @@ consistent with the cell-type result above. We report the per-patient analysis a
 
 ## Discussion
 
-The principal finding of this work is that two steps the field uses to nominate replacement
+The principal finding of this work is that three steps the field uses to nominate replacement
 antigens fail, and that they fail systematically rather than case by case.
 
 The first is differential expression in bulk metastatic biopsies. When FOLH1 is modelled
@@ -873,11 +897,14 @@ compartment defined by loss of a luminal marker selects for genes that are high 
 cells, which in a bulk biopsy includes stroma and immune infiltrate — exactly the pattern seen for
 uPAR, MRC2 and versican here. The point is not academic for uPAR, which has been carried as far as
 PET/MRI imaging in prostate cancer [31]: an antigen drawing 1% of its expression from malignant
-cells will image and dose the infiltrate rather than the tumour. Retention combined with contrast is the property that matters, and
-and on bulk evidence alone B7-H3 leads, with STEAP1 and STEAP2 behind it — an ordering that
-reverses once specificity is measured in metastatic tissue. That B7-H3 is
-*reduced* in PSMA-low tumours is not an argument against it: it is retained in 93% of them at a
-contrast close to PSMA's own, and clinically active agents against it already exist [28]. STEAP1
+cells will image and dose the infiltrate rather than the tumour.
+
+Retention combined with contrast is the property that matters, and on bulk evidence alone B7-H3
+leads with STEAP1 and STEAP2 behind it — an ordering that reverses on a reference-free measure of
+tumour-cell enrichment, where B7-H3 sits at 1.55-fold against STEAP1's 7.5 and STEAP2's 8.1. On
+the bulk evidence taken alone, that B7-H3 is *reduced* in PSMA-low tumours would not be an
+argument against it: it is retained in 93% of them at a contrast close to PSMA's own, and
+clinically active agents against it already exist [28]. STEAP1
 remains attractive on the same logic and is already in clinical development with a T-cell engager
 [29].
 
@@ -973,13 +1000,16 @@ for the protein density that actually determines dose-limiting toxicity. And the
 enrichment measure, robust though it is to cell-type grouping, patient and normalisation, is still
 computed in nine bone-metastasis patients and says nothing about liver or lymph-node disease.
 
-Finally, the central positive claim is a prioritisation rather than a demonstration. B7-H3 is
-nominated on bulk retention, tumour-to-normal contrast and protein evidence; its tumour-cell
-specificity passes in normal tissue and fails in metastatic tissue, where 59% of its expression is
-stromal and endothelial, and an independent cohort reports it falling along with PSMA in glycolytic
-and cycling tumour populations. It requires lesion-level confirmation in PSMA-PET-negative
-disease, and the stromal fraction is a liability in its own right: a radioligand would deliver
-dose to it.
+Finally, this paper is a critique of a selection rule and not a demonstration of a better one. We
+show that two of the four published criteria do not measure what they are taken to measure, and we
+propose a reference-free specificity measure and a ranked rather than gated report; we do not show
+that a screen built this way would find a target that works, because that cannot be shown without
+lesion-level data in PSMA-PET-negative metastases, which no public cohort provides. The candidate
+ordering we report should be read as a statement about the measures, not as a nomination: B7-H3
+illustrates the point rather than surviving it — nominated on bulk retention, contrast and protein
+evidence, its tumour-cell specificity passes in normal tissue and fails in metastatic tissue, where
+59% of its expression is stromal and endothelial, and an independent cohort reports it falling
+along with PSMA in glycolytic and cycling tumour populations.
 
 ### Conclusions
 
@@ -998,16 +1028,27 @@ combinations give no survivors at all.
 Three changes follow, and together they are the contribution of this work. Report the criteria as
 a ranking rather than a gate. Measure tumour-cell specificity with a reference-free quantity whose
 null value does not depend on the atlas used — on which the luminal antigens sit near eightfold
-and B7-H3 at 1.55. And add the requirement that the antigen present an ectodomain a binder can
-reach, which no published criterion tests and which removes STEAP1 and STEAP2 as six-pass
-endosomal proteins and CLDN3 as a four-pass claudin with 22-residue loops.
+and B7-H3 at 1.55. And state the structural and clinical evidence for each candidate separately,
+rather than inferring it.
 
-Applied together, these leave no antigen in this compartment that satisfies all five requirements,
-PTPRF coming closest on accessibility and failing on liver and salivary expression. We do not
-read that as proof that no such antigen exists; we read it as the current candidate list being
-shorter than the literature implies, and the reasons for each exclusion being specific and
-checkable. Tumour-to-normal contrast, not enrichment, remains the criterion that tracks clinical
-activity among targets that have been tried.
+That third point is one we got wrong before correcting it, and the error is worth recording
+because it is the kind a computational screen invites. An earlier version of this analysis
+inferred accessibility from transmembrane-domain count and ectodomain length and concluded that
+STEAP1, STEAP2 and CLDN3 could not carry a radioligand. All three have published binders; STEAP1
+has been imaged in 19 patients at median SUVmax 20.6 despite six transmembrane domains; STEAP2's
+epitope is mapped to its longest extracellular loop at 20.2 nM; CLDN3's is mapped to a 16-residue
+loop. A structural proxy is not a substitute for the experiment, and short loops make binder
+development harder rather than impossible.
+
+What that correction reveals is more useful than what it replaced. Targetability, imaging and
+therapeutic benefit are three different bars, and the distance between the second and third is
+where target selection actually fails. STEAP1 clears imaging about as convincingly as an antigen
+can — 16 of 17 biopsied lesions, SUVmax above 20, no significant toxicity — and its
+antibody–drug conjugate produced only minor responses, with tumour uptake not correlating with
+outcome. Every criterion in this paper, and every criterion in the work it criticises, is built on
+expression. Expression can identify antigens that will image. It cannot distinguish an antigen
+that will carry a therapeutic payload from one that will merely light up, and no refinement of the
+transcriptomic criteria will close that gap.
 
 ---
 
@@ -1070,6 +1111,9 @@ implementation; a claim-by-claim replication record accompanies the supplementar
 35. Weng S, Cain L, Comben A, et al. Recurrent intra-tumour heterogeneity is a hallmark of metastatic prostate cancer. *Nat Commun* 2026;17:7727. doi:10.1038/s41467-026-74334-z
 36. Tirosh I, Izar B, Prakadan SM, et al. Dissecting the multicellular ecosystem of metastatic melanoma by single-cell RNA-seq. *Science* 2016;352:189–96. doi:10.1126/science.aad0501
 37. Gayoso A, Mottram A, Karollus A, et al. AlphaGenome 2 predicts regulatory activity and variant effects across cell states. Preprint at *bioRxiv* 2026;2026.11.11.765857. doi:10.64898/2026.11.11.765857
+38. O'Donoghue JA, Danila DC, Pandit-Taskar N, et al. Pharmacokinetics and biodistribution of a [89Zr]Zr-DFO-MSTP2109A anti-STEAP1 antibody in metastatic castration-resistant prostate cancer patients. *J Nucl Med* 2019;60:1517–23. doi:10.2967/jnumed.118.225185
+39. Zanvit P, van Dyk D, Fazenbaker C, et al. Antitumor activity of AZD0754, a dnTGFβRII-armored, STEAP2-targeted CAR-T cell therapy, in prostate cancer. *J Clin Invest* 2023;133:e169655. doi:10.1172/JCI169655
+40. Yang H, Park H, Lee YJ, et al. Development of human monoclonal antibody for claudin-3 overexpressing carcinoma targeting. *Biomolecules* 2019;10:51. doi:10.3390/biom10010051
 
 ---
 
@@ -1157,5 +1201,7 @@ factor binding at the FOLH1 element, promoter and background region, by cell typ
 equivalent-specificity measures, the 420-combination threshold grid and protein evidence for the
 recurring candidates · S37 the seven variants of the reference-free enrichment measure and its
 leave-one-patient-out stability · S38 candidate characterisation: topology, ectodomain
-accessibility, surface-proteomics evidence, protein staining and vital-organ expression. S19b gives the rule test
+accessibility, surface-proteomics evidence, protein staining and vital-organ expression. ·
+S39 documented accessibility evidence, separating binder availability, imaging in humans and
+therapeutic outcome. S19b gives the rule test
 under three label scenarios with leave-one-out sensitivity.
