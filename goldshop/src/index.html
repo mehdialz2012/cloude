@@ -34,7 +34,7 @@
 <section id="v-inst" hidden>
   <div class="per">
     <div class="seg" id="iSeg"><button data-s="list" aria-pressed="true">قراردادها</button><button data-s="new" aria-pressed="false">قرارداد قسطی جدید</button></div>
-    <div class="row" id="iFilt"><input id="iQ" class="search" placeholder="جستجو: نام، کد ملی، شماره قرارداد" autocomplete="off"><select id="iSt" aria-label="وضعیت"><option value="open">باز</option><option value="done">تسویه‌شده</option><option value="all">همه</option></select></div>
+    <div class="row" id="iFilt"><input id="iQ" class="search" placeholder="جستجو: نام، کد ملی، شماره قرارداد" autocomplete="off"><select id="iSt" aria-label="وضعیت"><option value="open">باز</option><option value="ready">آماده تحویل</option><option value="dlv">تحویل‌شده</option><option value="all">همه</option></select></div>
   </div>
   <div id="instList"></div>
   <div id="instNew" hidden></div>
@@ -66,19 +66,20 @@
     <div class="pnav"><button id="rPv">قبلی</button><b id="rLbl"></b><button id="rNx">بعدی</button><button id="rToday">امروز</button></div>
   </div>
   <h2 class="t" id="rFind"></h2>
-  <div class="kpis" id="kpis"></div>
+  <div id="kpis"></div>
+  <div class="card conv" id="convBox"></div>
   <div class="rep">
     <div class="chart"><h3>طلای فروخته‌شده و خریداری‌شده (گرم)</h3>
       <div class="lg"><span><i style="background:var(--wine)"></i>فروش، بالای خط</span><span><i style="background:var(--bar2)"></i>خرید، پایین خط</span></div>
       <div class="fig"><svg id="chart" role="img" aria-label="نمودار فروش و خرید طلا به گرم"></svg><div class="tip" id="tip" hidden></div></div>
     </div>
-    <div class="card how"><h3>طلای اضافه‌شده چطور حساب می‌شود؟</h3>
-      <code id="howF"></code>
+    <div class="card how"><h3>سود این بازه از کجا آمده؟</h3>
+      <div id="howF" class="brk"></div>
       <p id="howEx"></p>
     </div>
   </div>
   <div class="card mt"><div class="cardhd"><h3>معامله‌ها <span class="muted" id="rCount"></span></h3><button class="ghost" id="rCsv">خروجی اکسل (CSV)</button></div>
-    <div class="scroll"><table class="lt"><thead><tr><th>زمان</th><th>شماره</th><th>نوع</th><th>طرف معامله</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th><th>اضافه (گرم)</th></tr></thead><tbody id="rBody"></tbody></table></div>
+    <div class="scroll"><table class="lt"><thead><tr><th>زمان</th><th>شماره</th><th>نوع</th><th>طرف معامله</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th><th>سود (تومان)</th></tr></thead><tbody id="rBody"></tbody></table></div>
   </div>
 </section>
 
@@ -95,8 +96,9 @@
       </div>
       <div class="card"><h3>درصدهای ثابت</h3>
         <div class="two"><label>درصد ثابت اول (سود) ٪<input id="sProfit" inputmode="decimal" dir="ltr"></label><label>درصد ثابت دوم (مالیات) ٪<input id="sTax" inputmode="decimal" dir="ltr"></label></div>
-        <div class="two"><label>سود آبشده، ٪ وزن<input id="sMelt" inputmode="decimal" dir="ltr"></label><label>گرد کردن مبلغ<select id="sRound"><option value="0">گرد نشود</option><option value="1000">به هزار تومان</option><option value="10000">به ده هزار تومان</option><option value="100000">به صد هزار تومان</option></select></label></div>
-        <p class="muted">فروش نو: (وزن + اجرت٪ + درصد اول + درصد دوم) × قیمت گرم. هیچ‌کدام از این درصدها روی فاکتور چاپ نمی‌شود.</p>
+        <div class="two"><label>سود آبشده، ٪ وزن<input id="sMelt" inputmode="decimal" dir="ltr"></label><label>خرید دست دوم، ٪ کمتر از طلای نو<input id="sUsedBuy" inputmode="decimal" dir="ltr"></label></div>
+        <div class="two"><label>گرد کردن مبلغ<select id="sRound"><option value="0">گرد نشود</option><option value="1000">به هزار تومان</option><option value="10000">به ده هزار تومان</option><option value="100000">به صد هزار تومان</option></select></label></div>
+        <p class="muted">فروش نو: (وزن + اجرت٪ + درصد اول + درصد دوم) × قیمت گرم. خرید دست دوم: قیمت طلای نو منهای درصد بالا؛ فروش دست دوم از API یا دستی. هیچ‌کدام از این درصدها روی فاکتور چاپ نمی‌شود.</p>
       </div>
       <div class="card"><h3>چاپ</h3>
         <label>چاپگر<select id="sPrinter"><option value="">چاپگر پیش‌فرض ویندوز</option></select></label>

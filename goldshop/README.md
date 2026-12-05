@@ -14,6 +14,18 @@
 | معامله | مبلغ |
 |---|---|
 | فروش نو | (وزن + اجرت٪ + ۷٪ + ۲٪) × قیمت گرم |
+| خرید دست دوم | وزن × (قیمت طلای نو منهای ۲٪؛ درصد در تنظیمات یا با کلیک روی تابلو) |
+| فروش دست دوم | وزن × قیمت فروش دست دوم (از API، وگرنه دستی) |
+| آبشده | وزن × عیار ÷ ۷۵۰، به‌علاوه‌ی ۱٪ در فروش یا منهای ۱٪ در خرید، × قیمت آبشده |
+| قسطی | بدهی به وزن قطعه ثبت می‌شود؛ هر پرداخت به قیمت روز از وزن بدهی کم می‌شود. طلا تا تسویه نزد مغازه می‌ماند و با «ثبت تحویل» رسید تحویل چاپ می‌شود و از موجودی کم می‌شود. |
+
+سود هر معامله = مبلغ دریافتی منهای ارزش وزن طلا به قیمت آبشده‌ی همان لحظه (در خرید: ارزش طلای واردشده منهای مبلغ پرداختی).
+سود اجرت = اجرت فروش منهای اجرت بنکدار (خانه‌ی اختیاری کنار هر قطعه).
+طلای اضافه‌شده = وزن آبشده‌ای که با «تبدیل به آبشده» در گزارش ثبت و تأیید می‌کنید.
+هیچ‌کدام از این درصدها و سودها روی فاکتور چاپ نمی‌شود.
+
+---|---|
+| فروش نو | (وزن + اجرت٪ + ۷٪ + ۲٪) × قیمت گرم |
 | دست دوم | وزن × قیمت دست دوم |
 | آبشده | وزن × عیار ÷ ۷۵۰، به‌علاوه‌ی ۱٪ در فروش یا منهای ۱٪ در خرید، × قیمت آبشده |
 | قسطی | بدهی به وزن قطعه ثبت می‌شود؛ هر پرداخت به قیمت روز از وزن بدهی کم می‌شود |
@@ -50,5 +62,5 @@ and `scripts/wine-shim` lets electron-builder extract the NSIS uninstaller with 
 Environment variables for testing: `ZAR_DATA_DIR` (data folder), `ZAR_PRINT_DIR` (print to PDF files instead of a printer),
 `ZAR_NO_MAXIMIZE`.
 
-Live prices are set in the app under Settings: one URL per price (new 18k, second-hand, melted 750), optional header lines
+Live prices are set in the app under Settings: one URL per price (new 18k, second-hand sell, melted 750; the second-hand buy price is derived from new 18k), optional header lines
 such as an API key, the JSON path of the number, rial or toman, per gram or per mesghal (mazaneh), and a multiplier.

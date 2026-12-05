@@ -79,18 +79,15 @@
   // New gold: (weight + wage% + profit% + second%) x gram price.
   const effW = (w, wage, s) => w * (1 + (wage + s.profit + s.tax) / 100);
   const newAmount = (it, p, s) => rnd(effW(it.w, it.wage, s) * p, s.round);
-  // Gold the shop gains on a new sale: weight x (wage% + profit%). The second % is not profit.
-  const newExtra = (it, s) => it.w * (it.wage + s.profit) / 100;
   // Second-hand: weight x second-hand gram price.
   const usedAmount = (w, p, s) => rnd(w * p, s.round);
   // Melted gold: weight converted to 750, plus pct% when selling, minus pct% when buying.
   const w750 = (w, ayar) => w * ayar / 750;
   const meltEff = (w, ayar, pct, dir) => w750(w, ayar) * (1 + (dir === 'sell' ? 1 : -1) * pct / 100);
   const meltAmount = (w, ayar, pct, dir, p, s) => rnd(meltEff(w, ayar, pct, dir) * p, s.round);
-  const meltExtra = (w, ayar, pct) => w750(w, ayar) * pct / 100;
 
   /* ---------- installments (debt kept in grams) ---------- */
-  // The debt starts as the gram-equivalent of the sale price: the same effective weight as a cash sale.
+  // Effective weight of the pieces (with wage and the fixed percentages), as in a cash sale.
   const instGrams0 = (items, s) => items.reduce((a, it) => a + effW(it.w, it.wage, s), 0);
   const instPaid = c => (c.payments || []).filter(x => !x.void).reduce((a, x) => a + x.grams, 0);
   const instRemain = c => { const r = c.grams0 - instPaid(c); return r < 0.0005 ? 0 : r; };
@@ -107,51 +104,96 @@
     return amount >= payoff(c, p, s) ? r : Math.min(amount / instRate(c, p), r);
   };
 
+  /* ---------- profit ---------- */
+  // Profit is measured against melted gold: money and gold the shop received, minus money and
+  // gold it gave, with gold valued at vp (the melted-gold price per gram at that moment).
+  const ZP = () => ({ total: 0, wage: 0, bw: 0, p7: 0, p2: 0, diff: 0, other: 0 });
+  // Selling pieces of new gold for `amount` at board price p. The profit is split into the wage
+  // (bw = the wholesaler's part of it, which is not the shop's profit), the shop's two fixed
+  // percentages, the gap between the board price and the melted price, and rounding.
+  function saleProfit(items, p, vp, s, amount) {
+    const z = ZP();
+    let w = 0;
+    for (const it of items) {
+      w += it.w;
+      z.wage += it.w * it.wage / 100 * p;
+      z.bw += it.w * (it.bw || 0) / 100 * p;
+      z.p7 += it.w * s.profit / 100 * p;
+      z.p2 += it.w * s.tax / 100 * p;
+    }
+    z.diff = w * (p - vp);
+    z.total = amount - w * vp;
+    z.other = z.total - z.wage - z.p7 - z.p2 - z.diff;
+    return z;
+  }
+  // An installment payment that clears g grams of the pieces earns that share of the sale's profit.
+  function payProfit(c, g, amount, p, vp) {
+    const W = c.items.reduce((a, it) => a + it.w, 0) || 1;
+    return saleProfit(c.items.map(it => ({ ...it, w: it.w * g / W })), p, vp, c.set || { profit: 0, tax: 0 }, amount);
+  }
+  // Buying or selling gold by weight: cash is + received / − paid.
+  const tradeProfit = (gIn, gOut, cash, vp) => { const z = ZP(); z.total = z.other = cash + (gIn - gOut) * vp; return z; };
+
   /* ---------- events for reports ---------- */
-  // Flattens transactions, installment sales and installment payments into one event list.
-  // out/in are grams leaving/entering the shop (750 basis), cash is toman (+ received, − paid).
+  // Flattens sales, purchases, installment contracts, payments and handovers, and profit
+  // conversions into one event list. out/in are grams leaving/entering the shop (750 basis),
+  // cash is toman (+ received, − paid), pf is the profit, conv the grams of gold added.
   function events(db) {
-    const E = [];
+    const E = [], Z = ZP();
+    const ev = o => E.push({ out: 0, in: 0, cash: 0, amount: 0, w: 0, pf: Z, conv: 0, ...o });
     for (const x of db.tx || []) {
       if (x.void) continue;
       const sell = x.type === 'new' || x.dir === 'sell';
       const g = x.type === 'melt' ? x.w750 : x.w;
-      E.push({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -x.amount, amount: x.amount, w: x.w, extra: x.extra || 0 });
+      ev({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -x.amount, amount: x.amount, w: x.w, pf: x.pf || Z });
     }
     for (const c of db.inst || []) {
       if (c.void) continue;
       const w = c.items.reduce((a, it) => a + it.w, 0);
-      E.push({ kind: 'inst', t: c.t, no: c.no, ref: c, cid: c.cid, out: w, in: 0, cash: 0, amount: c.amount0, w, extra: c.extra || 0 });
+      // The gold stays in the shop until the debt is cleared: it leaves stock at the handover.
+      ev({ kind: 'inst', t: c.t, no: c.no, ref: c, cid: c.cid, amount: c.amount0, w });
       for (const p of c.payments || []) {
         if (p.void) continue;
-        E.push({ kind: 'pay', t: p.t, no: p.no, ref: p, contract: c, cid: c.cid, out: 0, in: 0, cash: p.amount, amount: p.amount, w: p.grams, extra: 0, grams: p.grams });
+        ev({ kind: 'pay', t: p.t, no: p.no, ref: p, contract: c, cid: c.cid, cash: p.amount, amount: p.amount, w: p.grams, grams: p.grams, pf: p.pf || Z });
       }
+      for (const d of c.dlv || []) if (!d.void) ev({ kind: 'deliver', t: d.t, no: d.no, ref: d, contract: c, cid: c.cid, out: w, w });
+    }
+    for (const v of db.conv || []) {
+      if (v.void) continue;
+      ev({ kind: 'conv', t: v.t, no: 0, ref: v, cid: null, in: v.stock ? v.grams : 0, cash: v.stock ? -v.amount : 0, amount: v.amount, w: v.grams, conv: v.grams });
     }
     E.sort((a, b) => new Date(a.t) - new Date(b.t));
     return E;
   }
 
   function aggregate(E) {
-    const z = { ex: 0, out: 0, in: 0, cash: 0, nW: 0, nA: 0, nN: 0, iW: 0, iN: 0, payA: 0, payG: 0, uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, n: E.length };
+    const z = { out: 0, in: 0, cash: 0, n: E.length, nW: 0, nA: 0, nN: 0, iW: 0, iA: 0, iN: 0, payA: 0, payG: 0, dW: 0, dN: 0, uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, ...ZP() };
     for (const e of E) {
-      z.ex += e.extra; z.out += e.out; z.in += e.in; z.cash += e.cash;
+      z.out += e.out; z.in += e.in; z.cash += e.cash;
+      for (const k of Object.keys(e.pf)) z[k] += e.pf[k];
       switch (e.kind) {
-        case 'new': z.nW += e.w; z.nA += e.amount; z.nN++; break;
-        case 'inst': z.iW += e.w; z.iN++; break;
-        case 'pay': z.payA += e.amount; z.payG += e.grams; break;
-        case 'used-buy': z.uB += e.w; z.uBA += e.amount; break;
-        case 'used-sell': z.uS += e.w; z.uSA += e.amount; break;
-        case 'melt-buy': z.mB += e.out + e.in; z.mBA += e.amount; break;
-        case 'melt-sell': z.mS += e.out + e.in; z.mSA += e.amount; break;
+        case 'new': z.nW += e.w; z.nA += e.amount; z.nN++; z.pNew += e.pf.total; break;
+        case 'inst': z.iW += e.w; z.iA += e.amount; z.iN++; break;
+        case 'pay': z.payA += e.amount; z.payG += e.grams; z.pInst += e.pf.total; break;
+        case 'deliver': z.dW += e.w; z.dN++; break;
+        case 'used-buy': z.uB += e.w; z.uBA += e.amount; z.pUsed += e.pf.total; break;
+        case 'used-sell': z.uS += e.w; z.uSA += e.amount; z.pUsed += e.pf.total; break;
+        case 'melt-buy': z.mB += e.in; z.mBA += e.amount; z.pMelt += e.pf.total; break;
+        case 'melt-sell': z.mS += e.out; z.mSA += e.amount; z.pMelt += e.pf.total; break;
+        case 'conv': z.cvG += e.conv; z.cvA += e.amount; z.cvN++; break;
       }
     }
     return z;
   }
 
+  // Profit not yet turned into melted gold: all profit so far minus what was converted.
+  const unconverted = db => events(db).reduce((a, e) => a + e.pf.total - (e.kind === 'conv' ? e.amount : 0), 0);
+
   const KIND = {
     new: 'فروش طلای نو', inst: 'فروش قسطی', pay: 'دریافت قسط',
     'used-buy': 'خرید دست دوم', 'used-sell': 'فروش دست دوم',
-    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده'
+    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده',
+    deliver: 'تحویل طلای قسطی', conv: 'تبدیل سود به آبشده'
   };
 
   /* ---------- verification code ---------- */
@@ -168,8 +210,8 @@
   return {
     toEn, num, fa, fy, f2, faD, fm, esc, words, MN, WD, jp, dS, tS, dL, dKey,
     normNid, normPhone, validNid, validMobile,
-    rnd, effW, newAmount, newExtra, usedAmount, w750, meltEff, meltAmount, meltExtra,
+    rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
-    events, aggregate, KIND, signText, codeFromHex
+    ZP, saleProfit, payProfit, tradeProfit, events, aggregate, unconverted, KIND, signText, codeFromHex
   };
 });

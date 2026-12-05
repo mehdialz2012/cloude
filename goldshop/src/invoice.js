@@ -23,7 +23,7 @@
     opt = opt || {};
     const ed = !!opt.edit;
     const rows = doc.rows.length
-      ? doc.rows.map((r, i) => `<tr><td class="c">${fa(i + 1)}</td><td>${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</td><td class="n">${fa(r.w, 3)}</td><td class="n">${fa(r.amount)}</td>${ed ? `<td class="noprint n"><button class="rb" data-ed="${i}">ویرایش</button><button class="rb" data-rm="${i}">حذف</button></td>` : ''}</tr>`).join('')
+      ? doc.rows.map((r, i) => `<tr><td class="c">${fa(i + 1)}</td><td>${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</td><td class="n">${fa(r.w, 3)}</td><td class="n">${r.amount == null ? '—' : fa(r.amount)}</td>${ed ? `<td class="noprint n"><button class="rb" data-ed="${i}">ویرایش</button><button class="rb" data-rm="${i}">حذف</button></td>` : ''}</tr>`).join('')
       : `<tr class="er"><td colspan="${ed ? 5 : 4}">${esc(opt.empty || 'هنوز ردیفی اضافه نشده.')}</td></tr>`;
     const contact = [S.addr ? `<p>${esc(S.addr)}</p>` : '', S.tel ? `<p>تلفن: <span class="ltr">${esc(C.faD(S.tel))}</span></p>` : ''].join('') || '<p class="miss">نشانی و تلفن را در تنظیمات بنویسید.</p>';
     const who = doc.whoLbl || 'خریدار';

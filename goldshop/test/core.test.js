@@ -47,7 +47,6 @@ test('new gold: (weight + wage% + 7% + 2%) x gram price', () => {
   const it = { w: 5.18, wage: 15 };
   assert.ok(Math.abs(C.effW(5.18, 15, S) - 6.4232) < 1e-9);
   assert.equal(C.newAmount(it, 11041000, S), 70919000);
-  assert.ok(Math.abs(C.newExtra(it, S) - 5.18 * 0.22) < 1e-9);
 });
 
 test('second-hand and melted gold', () => {
@@ -95,24 +94,54 @@ test('Persian digits keep leading zeros', () => {
   assert.equal(C.faD('0084575948'), '۰۰۸۴۵۷۵۹۴۸');
 });
 
+test('profit of a sale is the money received minus the same weight of melted gold', () => {
+  // the user's example: a 2 g bangle paid 40,000,000 when melted gold is 40M / 2.3 a gram
+  const vp = 40e6 / 2.3;
+  const z = C.saleProfit([{ w: 2, wage: 20, bw: 8 }], 16e6, vp, S, 40e6);
+  assert.ok(Math.abs(z.total - (40e6 - 2 * vp)) < 1e-6);
+  assert.ok(Math.abs(z.total / vp - 0.3) < 1e-9); // 0.3 g of melted gold
+  assert.ok(Math.abs(z.wage - 2 * 0.20 * 16e6) < 1e-6);
+  assert.ok(Math.abs(z.bw - 2 * 0.08 * 16e6) < 1e-6);
+  assert.ok(Math.abs(z.p7 - 2 * 0.07 * 16e6) < 1e-6 && Math.abs(z.p2 - 2 * 0.02 * 16e6) < 1e-6);
+  // the parts add up to the total
+  assert.ok(Math.abs(z.wage + z.p7 + z.p2 + z.diff + z.other - z.total) < 1e-6);
+});
+
+test('trade profit values gold at the melted price', () => {
+  // buying 10 g second-hand at 2% under a board price equal to the melted price earns 2%
+  const vp = 10e6, paid = 10 * 0.98 * vp;
+  assert.ok(Math.abs(C.tradeProfit(10, 0, -paid, vp).total - 0.02 * 10 * vp) < 1e-6);
+  // selling 5 g at 10.5M earns the gap
+  assert.ok(Math.abs(C.tradeProfit(0, 5, 52.5e6, vp).total - 2.5e6) < 1e-6);
+});
+
 test('report events and totals', () => {
+  const pf = t => ({ ...C.ZP(), total: t, other: t });
   const db = {
     tx: [
-      { type: 'new', t: '2026-12-01T10:00:00Z', w: 10, amount: 120e6, extra: 1.8 },
-      { type: 'used', dir: 'buy', t: '2026-12-01T11:00:00Z', w: 5, amount: 50e6 },
-      { type: 'melt', dir: 'sell', t: '2026-12-01T12:00:00Z', w: 20, w750: 20, amount: 202e6, extra: 0.2 },
-      { type: 'new', t: '2026-12-01T13:00:00Z', w: 3, amount: 1, void: true }
+      { type: 'new', t: '2026-12-01T10:00:00Z', w: 10, amount: 120e6, pf: { ...C.ZP(), total: 15e6, wage: 9e6, bw: 3e6, other: 6e6 } },
+      { type: 'used', dir: 'buy', t: '2026-12-01T11:00:00Z', w: 5, amount: 50e6, pf: pf(1e6) },
+      { type: 'melt', dir: 'sell', t: '2026-12-01T12:00:00Z', w: 20, w750: 20, amount: 202e6, pf: pf(2e6) },
+      { type: 'new', t: '2026-12-01T13:00:00Z', w: 3, amount: 1, void: true, pf: pf(99) }
     ],
-    inst: [{ t: '2026-12-02T10:00:00Z', items: [{ w: 4, wage: 10 }], amount0: 47e6, grams0: 4.76, extra: 0.68,
-      payments: [{ t: '2026-12-02T10:00:00Z', amount: 10e6, grams: 1 }] }]
+    inst: [{ t: '2026-12-02T10:00:00Z', items: [{ w: 4, wage: 10 }], amount0: 47e6, grams0: 4, f: 1.19,
+      payments: [{ t: '2026-12-02T10:00:00Z', amount: 10e6, grams: 1, pf: pf(1.5e6) }], dlv: [{ t: '2026-12-08T10:00:00Z', no: 8, void: true }, { t: '2026-12-09T10:00:00Z', no: 9 }] }],
+    conv: [{ t: '2026-12-03T10:00:00Z', amount: 12e6, grams: 0.9, stock: true }, { t: '2026-12-03T11:00:00Z', amount: 1e6, grams: 0.1, stock: false }]
   };
   const z = C.aggregate(C.events(db));
   assert.equal(z.nN, 1);
+  assert.equal(z.iN, 1);
+  // the installment gold leaves stock at the handover, not at the contract
   assert.equal(z.out, 10 + 20 + 4);
-  assert.equal(z.in, 5);
-  assert.equal(z.cash, 120e6 - 50e6 + 202e6 + 10e6);
-  assert.ok(Math.abs(z.ex - (1.8 + 0.2 + 0.68)) < 1e-9);
-  assert.equal(z.payG, 1);
+  assert.equal(z.dW, 4);
+  assert.ok(Math.abs(z.in - (5 + 0.9)) < 1e-9);
+  assert.equal(z.cash, 120e6 - 50e6 + 202e6 + 10e6 - 12e6);
+  assert.equal(z.total, 15e6 + 1e6 + 2e6 + 1.5e6);
+  assert.equal(z.wage - z.bw, 6e6);
+  assert.ok(Math.abs(z.cvG - 1) < 1e-9);
+  assert.equal(C.unconverted(db), 19.5e6 - 13e6);
+  const z1 = C.aggregate(C.events({ ...db, inst: [{ ...db.inst[0], dlv: [] }] }));
+  assert.equal(z1.out, 10 + 20);
 });
 
 test('verification code format', () => {
