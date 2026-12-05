@@ -1,0 +1,43 @@
+/* The printed A5 sheet. Units are millimetres and points so screen preview and paper match. */
+.sheet{position:relative;width:148mm;min-height:210mm;background:#fff;color:#1d1418;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;overflow:hidden;box-sizing:border-box}
+.sheet *{box-sizing:border-box}
+.sheet .sec{position:absolute;inset:0;pointer-events:none}
+.sheet .sec svg{display:block;width:148mm;height:210mm}
+.sheet .ib{position:relative;min-height:210mm;display:flex;flex-direction:column;padding:14.5mm 15mm 13mm;font-size:9.5pt;line-height:1.55}
+.ih{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:.5mm solid #1d1418;padding-bottom:2.5mm}
+.ih h1{font:400 19pt/1.15 Lalezar,Vazirmatn,serif;color:#5c1428;margin:0}
+.ih p{margin:.6mm 0 0;font-size:8.2pt;color:#3a2a30}
+.ih p.miss{color:#a34}
+.ih .dt{text-align:left;display:grid;gap:.4mm;font-size:8.5pt;color:#3a2a30;white-space:nowrap}
+.ih .dt b{font-size:11pt;color:#1d1418}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ic{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2mm;margin:3mm 0;background:rgba(255,255,255,.6);border:.25mm solid #cdb9bf;border-radius:1.5mm;padding:2mm 3mm}
+.ic span{display:block;font-size:7.6pt;color:#6e5b62}
+.ic b{font-size:10pt;font-weight:700}
+.it{width:100%;border-collapse:collapse;font-size:9.5pt;background:rgba(255,255,255,.55)}
+.it th{background:rgba(243,233,236,.85);font-weight:700;text-align:right;padding:1.6mm 2mm;border-bottom:.3mm solid #cdb9bf;white-space:nowrap;font-size:8.5pt}
+.it td{padding:1.8mm 2mm;border-bottom:.2mm solid #e6dadd;vertical-align:top}
+.it td small{display:block;color:#6e5b62;font-size:7.8pt}
+.it .c{width:9mm;text-align:center}
+.it .n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.it .er td{color:#7a6870;text-align:center;padding:6mm 2mm}
+.itot{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-top:.5mm solid #1d1418;margin-top:2.5mm;padding-top:2mm;background:rgba(255,255,255,.88)}
+.itot span{font-size:11pt;font-weight:700}
+.itot b{font-size:16pt;font-weight:800;color:#5c1428;white-space:nowrap}
+.itot small{font-size:9pt}
+.iw{margin:1mm 0 0;font-size:8.3pt;color:#3a2a30;background:rgba(255,255,255,.85)}
+.ix{display:grid;grid-template-columns:auto 1fr;gap:.6mm 5mm;margin:2.5mm 0 0;padding:2mm 3mm;border:.25mm dashed #b8a2a9;border-radius:1.5mm;font-size:8.8pt;background:rgba(255,255,255,.9)}
+.ix dt{color:#5a464d}
+.ix dd{margin:0;font-weight:700;text-align:left;white-space:nowrap}
+.inote2{margin:2mm 0 0;font-size:8.3pt;color:#3a2a30;background:rgba(255,255,255,.85)}
+.inote{margin:auto 0 0;position:relative;top:0;border:.35mm solid #5c1428;border-radius:1.5mm;padding:2mm 3mm;font-weight:700;font-size:8.6pt;color:#5c1428;background:rgba(252,243,245,.95)}
+.isig{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:3.5mm;font-size:8pt;color:#5a464d}
+.isig div{border-top:.25mm dashed #9c868d;padding-top:1mm;min-height:16mm}
+.icode{display:flex;align-items:center;gap:4mm;margin-top:2mm;font-size:7.6pt;color:#5a464d;background:rgba(255,255,255,.88);border-radius:1.5mm}
+.icode div{border:.3mm solid #5c1428;border-radius:1.2mm;padding:.8mm 2.5mm;text-align:center;white-space:nowrap}
+.icode span{display:block;font-size:6.8pt}
+.icode b{font-size:10.5pt;letter-spacing:.4mm;color:#5c1428;font-family:Vazirmatn,Consolas,monospace}
+.icode p{margin:0}
+.void-stamp{position:absolute;top:70mm;left:20mm;right:20mm;text-align:center;font:400 46pt Lalezar,Vazirmatn;color:rgba(179,38,30,.35);transform:rotate(-18deg);border:1.5mm solid rgba(179,38,30,.35);border-radius:4mm}
+.rb{border:0;background:none;color:#9b2744;font:inherit;font-size:8pt;padding:.5mm 1mm;text-decoration:underline;cursor:pointer}
+@media print{.noprint{display:none!important}}

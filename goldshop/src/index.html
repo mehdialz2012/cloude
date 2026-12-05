@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>طلافروشی علی‌زاده</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="invoice.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-view="sale">
+<header class="hd">
+  <div class="top">
+    <div class="sign"><h1 id="shopName">طلا و جواهر محمد علی‌زاده</h1><p class="clock"><span id="today"></span>، <span id="clock"></span></p></div>
+    <div class="board" id="board" aria-live="polite"></div>
+    <button class="lock" id="lockBtn" aria-pressed="false" title="قیمت‌ها تا ثبت برگه‌ی بعدی ثابت می‌مانند">قفل قیمت‌ها</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="sale">فروش طلای نو</button>
+    <button role="tab" data-v="used">دست دوم</button>
+    <button role="tab" data-v="melt">آبشده</button>
+    <button role="tab" data-v="inst">قسطی</button>
+    <button role="tab" data-v="cust">مشتریان</button>
+    <button role="tab" data-v="reports">گزارش</button>
+    <button role="tab" data-v="setup">تنظیمات</button>
+  </nav>
+</header>
+
+<main>
+<section id="v-sale"></section>
+<section id="v-used" hidden></section>
+<section id="v-melt" hidden></section>
+
+<section id="v-inst" hidden>
+  <div class="per">
+    <div class="seg" id="iSeg"><button data-s="list" aria-pressed="true">قراردادها</button><button data-s="new" aria-pressed="false">قرارداد قسطی جدید</button></div>
+    <div class="row" id="iFilt"><input id="iQ" class="search" placeholder="جستجو: نام، کد ملی، شماره قرارداد" autocomplete="off"><select id="iSt" aria-label="وضعیت"><option value="open">باز</option><option value="done">تسویه‌شده</option><option value="all">همه</option></select></div>
+  </div>
+  <div id="instList"></div>
+  <div id="instNew" hidden></div>
+</section>
+
+<section id="v-cust" hidden>
+  <div id="custList">
+    <div class="split">
+      <div>
+        <div class="per"><input id="cQ" class="search" placeholder="جستجو: نام، کد ملی یا شماره همراه" autocomplete="off"><span class="muted" id="cCount"></span></div>
+        <div class="card"><div class="scroll"><table class="lt"><thead><tr><th>نام</th><th>کد ملی</th><th>تلفن همراه</th><th>معامله</th><th>آخرین</th><th>بدهی قسطی</th></tr></thead><tbody id="cBody"></tbody></table></div></div>
+      </div>
+      <div>
+        <div class="card"><h3>استعلام اصالت برگه</h3>
+          <p class="muted">شماره و کد اعتبار پایین برگه را بنویسید.</p>
+          <div class="two"><label>شماره برگه<input id="vNo" inputmode="numeric" dir="ltr" autocomplete="off"></label><label>کد اعتبار<input id="vCode" dir="ltr" placeholder="ABCD-EF23" autocomplete="off"></label></div>
+          <div class="row"><button class="pri" id="vBtn">استعلام</button></div>
+          <div id="vRes" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="custProf" hidden></div>
+</section>
+
+<section id="v-reports" hidden>
+  <div class="per">
+    <div class="seg" id="rSeg"><button data-per="day" aria-pressed="true">روزانه</button><button data-per="month" aria-pressed="false">ماهانه</button><button data-per="year" aria-pressed="false">سالانه</button></div>
+    <div class="pnav"><button id="rPv">قبلی</button><b id="rLbl"></b><button id="rNx">بعدی</button><button id="rToday">امروز</button></div>
+  </div>
+  <h2 class="t" id="rFind"></h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="rep">
+    <div class="chart"><h3>طلای فروخته‌شده و خریداری‌شده (گرم)</h3>
+      <div class="lg"><span><i style="background:var(--wine)"></i>فروش، بالای خط</span><span><i style="background:var(--bar2)"></i>خرید، پایین خط</span></div>
+      <div class="fig"><svg id="chart" role="img" aria-label="نمودار فروش و خرید طلا به گرم"></svg><div class="tip" id="tip" hidden></div></div>
+    </div>
+    <div class="card how"><h3>طلای اضافه‌شده چطور حساب می‌شود؟</h3>
+      <code id="howF"></code>
+      <p id="howEx"></p>
+    </div>
+  </div>
+  <div class="card mt"><div class="cardhd"><h3>معامله‌ها <span class="muted" id="rCount"></span></h3><button class="ghost" id="rCsv">خروجی اکسل (CSV)</button></div>
+    <div class="scroll"><table class="lt"><thead><tr><th>زمان</th><th>شماره</th><th>نوع</th><th>طرف معامله</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th><th>اضافه (گرم)</th></tr></thead><tbody id="rBody"></tbody></table></div>
+  </div>
+</section>
+
+<section id="v-setup" hidden>
+  <h2 class="t">تنظیمات</h2>
+  <p class="sub">یک بار وارد می‌کنید و ثابت می‌ماند. موقع فروش فقط وزن و درصد اجرت هر قطعه عوض می‌شود.</p>
+  <div class="setgrid">
+    <div>
+      <div class="card"><h3>سربرگ فاکتور</h3>
+        <label>نام فروشگاه<input id="sShop"></label>
+        <label>نشانی<input id="sAddr"></label>
+        <label>تلفن<input id="sTel" dir="ltr"></label>
+        <label>متن ثابت پایین فاکتور<textarea id="sFoot" rows="3"></textarea></label>
+      </div>
+      <div class="card"><h3>درصدهای ثابت</h3>
+        <div class="two"><label>درصد ثابت اول (سود) ٪<input id="sProfit" inputmode="decimal" dir="ltr"></label><label>درصد ثابت دوم (مالیات) ٪<input id="sTax" inputmode="decimal" dir="ltr"></label></div>
+        <div class="two"><label>سود آبشده، ٪ وزن<input id="sMelt" inputmode="decimal" dir="ltr"></label><label>گرد کردن مبلغ<select id="sRound"><option value="0">گرد نشود</option><option value="1000">به هزار تومان</option><option value="10000">به ده هزار تومان</option><option value="100000">به صد هزار تومان</option></select></label></div>
+        <p class="muted">فروش نو: (وزن + اجرت٪ + درصد اول + درصد دوم) × قیمت گرم. هیچ‌کدام از این درصدها روی فاکتور چاپ نمی‌شود.</p>
+      </div>
+      <div class="card"><h3>چاپ</h3>
+        <label>چاپگر<select id="sPrinter"><option value="">چاپگر پیش‌فرض ویندوز</option></select></label>
+        <div class="two"><label>تعداد نسخه<select id="sCopies"><option value="1">یک نسخه</option><option value="2">دو نسخه</option></select></label>
+        <label>پنجره‌ی چاپ<select id="sSilent"><option value="0">نشان بده (انتخاب چاپگر و کاغذ)</option><option value="1">نه، مستقیم چاپ کن</option></select></label></div>
+        <p class="muted">برگه‌ها A5 عمودی هستند. اگر چاپ مستقیم را انتخاب کنید، کاغذ پیش‌فرض چاپگر را در ویندوز روی A5 بگذارید.</p>
+      </div>
+      <div class="card"><h3>موجودی اول طلا</h3>
+        <label>موجودی طلای مغازه در روز شروع (گرم)<input id="sOpen" inputmode="decimal" dir="ltr"></label>
+        <p class="muted">گزارش «موجودی فعلی» از این عدد شروع می‌کند و هر خرید و فروش را به آن اضافه یا از آن کم می‌کند.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3>قیمت‌های زنده (API)</h3>
+        <p class="muted">هر قیمت از یک آدرس خوانده می‌شود. اگر اینترنت قطع بود، روی قیمت در تابلوی بالا کلیک کنید و دستی بنویسید.</p>
+        <div id="apiBox"></div>
+        <label>به‌روزرسانی هر چند ثانیه<input id="sEvery" inputmode="numeric" dir="ltr"></label>
+      </div>
+      <div class="card"><h3>پشتیبان</h3>
+        <p class="muted">هر روز یک نسخه خودکار در پوشه‌ی داده ذخیره می‌شود. هفته‌ای یک بار هم روی فلش پشتیبان بگیرید.</p>
+        <div class="row"><button class="ghost" id="bSave">پشتیبان روی فلش یا پوشه</button><button class="ghost" id="bRestore">بازگردانی از پشتیبان</button><button class="ghost" id="bOpen">باز کردن پوشه‌ی داده</button></div>
+        <p class="muted" id="dataDir"></p>
+      </div>
+    </div>
+  </div>
+  <div class="savebar"><button class="pri big" id="sSave">ذخیره تنظیمات</button><span class="muted" id="sMsg"></span></div>
+</section>
+</main>
+
+<datalist id="itemNames"></datalist>
+<datalist id="custDL"></datalist>
+
+<dialog id="dv" class="dv" aria-labelledby="dvT">
+  <div class="dvbar"><b id="dvT"></b><div class="row"><button class="pri" id="dvPrint">چاپ</button><button class="ghost" id="dvPdf">ذخیره PDF</button><button class="ghost" id="dvClose">بستن</button></div></div>
+  <div class="dvbody"><div class="pv" id="dvPv"></div></div>
+</dialog>
+
+<dialog id="dc" class="dv wide" aria-labelledby="dcT">
+  <div class="dvbar"><b id="dcT"></b><button class="ghost" id="dcClose">بستن</button></div>
+  <div class="dvbody" id="dcBody"></div>
+</dialog>
+
+<dialog id="dlg" class="dlg" aria-labelledby="dlgT">
+  <form method="dialog" id="dlgF">
+    <h3 id="dlgT"></h3>
+    <div id="dlgB"></div>
+    <div class="row end"><button class="pri" value="ok" id="dlgOk"></button><button class="ghost" value="cancel" id="dlgNo" formnovalidate></button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="core.js"></script>
+<script src="guilloche.js"></script>
+<script src="invoice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

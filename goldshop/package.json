@@ -1,0 +1,68 @@
+{
+  "name": "zar-alizadeh",
+  "productName": "طلافروشی علی‌زاده",
+  "version": "1.0.0",
+  "description": "نرم‌افزار فروش و حسابداری طلافروشی محمد علی‌زاده",
+  "main": "main.js",
+  "author": "Mohammad Alizadeh Gold Shop",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "fonts": "node scripts/copy-fonts.js",
+    "dist": "node scripts/dist.js",
+    "icon": "node scripts/make-icon.js"
+  },
+  "devDependencies": {
+    "@fontsource/lalezar": "5.3.0",
+    "@fontsource/vazirmatn": "5.3.0",
+    "electron": "45.3.4",
+    "electron-builder": "26.18.1",
+    "resedit": "3.1.1"
+  },
+  "build": {
+    "appId": "ir.alizadeh.gold",
+    "productName": "طلافروشی علی‌زاده",
+    "executableName": "ZarAlizadeh",
+    "artifactName": "ZarAlizadeh-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "طلافروشی علی‌زاده",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1065",
+      "runAfterFinish": true,
+      "uninstallDisplayName": "طلافروشی علی‌زاده"
+    },
+    "afterPack": "scripts/after-pack.js",
+    "publish": null
+  }
+}

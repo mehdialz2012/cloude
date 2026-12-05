@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+/* Stands in for Wine when the Windows installer is built on Linux (see scripts/dist.js).
+   electron-builder runs a stub installer under Wine only to get the uninstaller out of it.
+   This reads the uninstaller out of the stub with electron-builder's own UninstallerReader
+   (what it does on macOS), so nothing is executed and Wine is not needed. */
+const path = require('path');
+const root = path.join(__dirname, '..', '..', '..');
+const { UninstallerReader } = require(path.join(root, 'node_modules', 'app-builder-lib', 'out', 'targets', 'nsis', 'nsisUtil.js'));
+const stub = process.argv[2];
+const out = path.join(process.env.ZAR_DIST_DIR || path.join(root, 'dist'), path.basename(stub, 'exe') + '__uninstaller.exe');
+UninstallerReader.exec(stub, out).then(
+  () => console.log('uninstaller extracted:', path.basename(out)),
+  e => { console.error('could not extract the uninstaller:', e.message); process.exit(1); }
+);
