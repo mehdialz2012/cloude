@@ -1,0 +1,38 @@
+{
+  "name": "teaser-france",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cinematic 60s vertical opening teaser for France gold jewelry shop",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/prepare-assets.mjs",
+    "check": "node scripts/check.mjs",
+    "studio": "node scripts/prepare-assets.mjs && remotion studio src/index.ts",
+    "export-config": "node scripts/export-config.mjs",
+    "audio": "node scripts/export-config.mjs && python3 scripts/audio/synth.py",
+    "stills": "node scripts/prepare-assets.mjs && node scripts/stills.mjs",
+    "render": "node scripts/render.mjs",
+    "render:draft": "node scripts/render.mjs --draft",
+    "verify": "node scripts/verify.mjs out/teaser_france_9x16.mp4",
+    "typecheck": "tsc -p .",
+    "render:title": "node scripts/render.mjs --only=s8"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@react-three/fiber": "9.2.0",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549",
+    "three": "0.178.0",
+    "vazirmatn": "33.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.178.1",
+    "typescript": "5.9.3"
+  }
+}

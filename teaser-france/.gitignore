@@ -1,0 +1,10 @@
+node_modules/
+build/
+out/tmp/
+out/audio/stems/
+public/user-assets/
+.remotion/
+*.log
+__pycache__/
+out/audio/
+out/*.mp4
