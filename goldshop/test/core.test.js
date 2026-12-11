@@ -97,14 +97,17 @@ test('Persian digits keep leading zeros', () => {
 test('profit of a sale is the money received minus the same weight of melted gold', () => {
   // the user's example: a 2 g bangle paid 40,000,000 when melted gold is 40M / 2.3 a gram
   const vp = 40e6 / 2.3;
+  const z0 = C.saleProfit([{ w: 2, wage: 20 }], 16e6, vp, S, 40e6);
+  assert.ok(Math.abs(z0.total - (40e6 - 2 * vp)) < 1e-6);
+  assert.ok(Math.abs(z0.total / vp - 0.3) < 1e-9); // 0.3 g of melted gold
+  // the wholesaler's wage is paid to the wholesaler: it comes off the profit
   const z = C.saleProfit([{ w: 2, wage: 20, bw: 8 }], 16e6, vp, S, 40e6);
-  assert.ok(Math.abs(z.total - (40e6 - 2 * vp)) < 1e-6);
-  assert.ok(Math.abs(z.total / vp - 0.3) < 1e-9); // 0.3 g of melted gold
-  assert.ok(Math.abs(z.wage - 2 * 0.20 * 16e6) < 1e-6);
   assert.ok(Math.abs(z.bw - 2 * 0.08 * 16e6) < 1e-6);
+  assert.ok(Math.abs(z.total - (40e6 - 2 * vp - z.bw)) < 1e-6);
+  assert.ok(Math.abs(z.wage - 2 * 0.20 * 16e6) < 1e-6);
   assert.ok(Math.abs(z.p7 - 2 * 0.07 * 16e6) < 1e-6 && Math.abs(z.p2 - 2 * 0.02 * 16e6) < 1e-6);
-  // the parts add up to the total
-  assert.ok(Math.abs(z.wage + z.p7 + z.p2 + z.diff + z.other - z.total) < 1e-6);
+  // the parts add up to the total: wage profit (wage − wholesaler's wage), the percentages, price gap, rounding
+  assert.ok(Math.abs((z.wage - z.bw) + z.p7 + z.p2 + z.diff + z.other - z.total) < 1e-6);
 });
 
 test('trade profit values gold at the melted price', () => {
@@ -155,10 +158,10 @@ test('exchange: new pieces sold, old gold taken in, on one invoice', () => {
   const items = [{ name: 'النگو', w: 5, wage: 12, bw: 6 }];
   const out = C.newAmount(items[0], p, s), inn = C.usedAmount(4, pe, s);
   const z = C.exchProfit(items, p, vp, s, out, 4, inn);
-  // profit = (money for the new gold − its value) + (value of the old gold − what it was credited)
-  assert.ok(Math.abs(z.total - ((out - 5 * vp) + (4 * vp - inn))) < 1e-6);
+  // profit = (money for the new gold − its value − the wholesaler's wage) + (value of the old gold − what it was credited)
+  assert.ok(Math.abs(z.total - ((out - 5 * vp - 5 * 0.06 * p) + (4 * vp - inn))) < 1e-6);
   assert.ok(Math.abs(z.trade - (4 * vp - inn)) < 1e-6);
-  assert.ok(Math.abs(z.wage + z.p7 + z.p2 + z.diff + z.trade + z.other - z.total) < 1e-6);
+  assert.ok(Math.abs(z.wage - z.bw + z.p7 + z.p2 + z.diff + z.trade + z.other - z.total) < 1e-6);
 });
 
 test('purchases paid later and colleague accounts', () => {
@@ -183,4 +186,82 @@ test('purchases paid later and colleague accounts', () => {
   assert.deepEqual([z.cN, z.cA, z.xN, z.upA], [2, 6e6, 1, 10e6]);
   const b = C.peerBalance(db, 'p1');
   assert.ok(Math.abs(b.g - (-10.5 + 2)) < 1e-9);
+});
+
+test('Jalali dates: conversion back from the calendar, month steps, typed dates', () => {
+  // every day from 1395 to 1415 converts back to itself
+  let t = C.fromJ(1395, 1, 1);
+  for (let i = 0; i < 365 * 20 + 5; i++) {
+    const j = C.jp(t);
+    const back = C.fromJ(j.y, j.m, j.d);
+    assert.equal(C.dKey(back), C.dKey(t));
+    t = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1, 12);
+  }
+  // Esfand has 30 days only in leap years
+  for (let y = 1395; y < 1415; y++) {
+    const lastEsfand = C.jp(new Date(C.fromJ(y + 1, 1, 1).getTime() - 864e5)).d;
+    assert.equal(C.monthLen(y, 12), lastEsfand, 'esfand ' + y);
+  }
+  assert.equal(C.dS(C.addMonthsJ(C.fromJ(1405, 6, 31), 1)), '۱۴۰۵/۰۷/۳۰');
+  assert.equal(C.dS(C.addMonthsJ(C.fromJ(1405, 11, 15), 3)), '۱۴۰۶/۰۲/۱۵');
+  assert.equal(C.dS(C.parseJ('۱۴۰۳/۱۲/۳۰')), '۱۴۰۳/۱۲/۳۰');
+  assert.equal(C.parseJ('1405/12/30'), null);
+  assert.equal(C.parseJ('1405/13/01'), null);
+  assert.equal(C.daysBetween(C.fromJ(1405, 9, 1), C.fromJ(1405, 9, 20)), 19);
+});
+
+test('money the shop owes: purchases, coin purchases, exchanges with money back', () => {
+  const ex = { type: 'exch', t: '2026-12-02T11:00:00Z', w: 2, wIn: 5, amount: -30e6, paid0: 10e6, pays: [{ t: '2026-12-04T10:00:00Z', amount: 5e6 }] };
+  assert.equal(C.owed(ex), 30e6);
+  assert.equal(C.txDue(ex), 15e6);
+  assert.equal(C.txDue({ ...ex, amount: 30e6 }), 0);
+  const cb = { type: 'coin', dir: 'buy', t: '2026-12-03T10:00:00Z', amount: 60e6, coins: [{ name: 'ربع', n: 2, price: 30e6, amount: 60e6 }] };
+  assert.equal(C.txDue(cb), 0);
+  const z = C.aggregate(C.events({ tx: [ex, cb] }));
+  assert.equal(z.cash, -10e6 - 5e6 - 60e6);
+  assert.deepEqual([z.cbN, z.cbA, z.upA], [2, 60e6, 5e6]);
+});
+
+test('coin stock, average price and coin profit', () => {
+  const db = { tx: [
+    { type: 'coin', dir: 'buy', t: '2026-12-01T10:00:00Z', coins: [{ name: 'ربع', n: 2, price: 30e6, amount: 60e6 }] },
+    { type: 'new', t: '2026-12-02T10:00:00Z', coins: [{ name: 'ربع', n: 1, price: 33e6, amount: 33e6 }] },
+    { type: 'coin', dir: 'buy', t: '2026-12-03T10:00:00Z', coins: [{ name: 'ربع', n: 3, price: 32e6, amount: 96e6 }] },
+    { type: 'coin', dir: 'buy', t: '2026-12-03T11:00:00Z', void: true, coins: [{ name: 'ربع', n: 9, price: 1, amount: 9 }] }
+  ] };
+  const b = C.coinBook(db, { 'ربع': { n: 1, cost: 28e6 }, 'نیم': { n: 2 } })['ربع'];
+  // 1 at 28M + 2 at 30M = 3 at 29.333M; 1 sold; then 3 at 32M: (2 × 29.333 + 3 × 32) / 5
+  assert.equal(b.n, 5);
+  assert.ok(Math.abs(b.avg - (2 * (28e6 + 60e6) / 3 + 96e6) / 5) < 1e-3);
+  const z = C.coinProfit([{ n: 2, amount: 70e6, cost: 32e6 }, { n: 1, amount: 9e6, cost: null }]);
+  assert.equal(z.total, 6e6);
+  assert.equal(z.coin, 6e6);
+});
+
+test('payment methods split the cash of each movement', () => {
+  assert.deepEqual(C.pmOf({ pos: 70, card: 20 }, 100), { cash: 10, pos: 70, card: 20, chq: 0 });
+  assert.deepEqual(C.pmOf(undefined, -50), { cash: -50, pos: 0, card: 0, chq: 0 });
+  assert.deepEqual(C.pmOf({ pos: 80 }, -50), { cash: 0, pos: -50, card: 0, chq: 0 });
+  const db = { tx: [
+    { type: 'new', t: '2026-12-02T10:00:00Z', w: 1, amount: 100, pm: { pos: 60 } },
+    { type: 'used', dir: 'buy', t: '2026-12-02T11:00:00Z', w: 1, amount: 40, pm: { card: 40 } }
+  ] };
+  const z = C.aggregate(C.events(db));
+  assert.deepEqual([z.pm.cash.in, z.pm.pos.in, z.pm.card.out, z.pm.cash.out], [40, 60, 40, 0]);
+});
+
+test('next installment date, message text, scale lines', () => {
+  const c = { t: C.fromJ(1405, 9, 1).toISOString(), every: 1, payments: [] };
+  assert.equal(C.dS(C.nextDue(c)), '۱۴۰۵/۱۰/۰۱');
+  c.payments.push({ t: C.fromJ(1405, 10, 5).toISOString(), amount: 1 });
+  assert.equal(C.dS(C.nextDue(c)), '۱۴۰۵/۱۱/۰۵');
+  c.next = C.fromJ(1405, 11, 20).toISOString();
+  assert.equal(C.dS(C.nextDue(c)), '۱۴۰۵/۱۱/۲۰');
+  assert.equal(C.nextDue({ ...c, every: 0 }), null);
+  assert.equal(C.fillTpl('{نام} عزیز، مانده {مانده} گرم {x}', { 'نام': 'سارا', 'مانده': '۲' }), 'سارا عزیز، مانده ۲ گرم {x}');
+  assert.deepEqual(C.parseScale('ST,GS,+0012.345 g'), { w: 12.345, stable: true });
+  assert.deepEqual(C.parseScale('US,GS,+0012.300 g'), { w: 12.3, stable: false });
+  assert.deepEqual(C.parseScale('N     +    5.67 g'), { w: 5.67, stable: true });
+  assert.deepEqual(C.parseScale('  10.00 ct'), { w: 2, stable: true });
+  assert.equal(C.parseScale('OK'), null);
 });

@@ -54,5 +54,37 @@
     return `<div class="sheet"><div class="sec">${sec(doc.code || 'preview', S.shop).replace(/__U__/g, '-' + (++n))}</div><div class="ib"${z ? ` style="zoom:${z};min-height:${(210 / z).toFixed(2)}mm"` : ''}>${body(doc, S, opt)}</div></div>`;
   };
 
-  return { body, sheet, sec };
+  // A statement: a long list on plain A5 pages (no security background), with the totals on the last page.
+  // doc = { title, t, cust, whoLbl, head:[...], rows:[[...]], totals:[[label,value]], note, wide:[column index] }
+  // Every cell stays on one line, so each page holds a fixed number of rows.
+  const PER = 22;
+  function statement(doc, S, opt) {
+    opt = opt || {};
+    const chunks = [];
+    for (let i = 0; i < doc.rows.length; i += PER) chunks.push(doc.rows.slice(i, i + PER));
+    if (!chunks.length) chunks.push([]);
+    if (chunks[chunks.length - 1].length > PER - 9) chunks.push([]);
+    const n = chunks.length, wide = new Set(doc.wide || []), who = doc.whoLbl || 'طرف حساب';
+    const contact = [S.addr ? `<p>${esc(S.addr)}</p>` : '', S.tel ? `<p>تلفن: <span class="ltr">${esc(C.faD(S.tel))}</span></p>` : ''].join('');
+    // Each narrow column is as wide as its longest value, so dates and amounts are never cut;
+    // the description column takes what is left. A very wide set of numbers shrinks the font instead.
+    const len = v => String(v == null ? '' : v).length;
+    const ems = doc.head.map((h, i) => wide.has(i) ? 0 : Math.max(len(h) * 0.5, ...doc.rows.map(r => len(r[i]) * 0.58)) + 1);
+    const fixed = ems.reduce((a, b) => a + b, 0), room = 124 / (7.6 * 0.3528);
+    const pt = Math.max(5.8, Math.min(7.6, 7.6 * (room - 12) / (fixed || 1)));
+    const cols = ems.map((e, i) => wide.has(i) ? '<col>' : `<col style="width:${e.toFixed(2)}em">`).join('');
+    const isNum = v => /^[+−-]?[۰-۹0-9٬٫,./]+$/.test(String(v));
+    const td = (c, i) => wide.has(i) ? `<td title="${esc(c)}">${esc(c)}</td>` : `<td${isNum(c) ? ' class="n"' : ''}>${esc(c)}</td>`;
+    const table = rows => `<table class="stt" style="font-size:${pt.toFixed(2)}pt"><colgroup>${cols}</colgroup><thead><tr>${doc.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(td).join('')}</tr>`).join('') || `<tr><td colspan="${doc.head.length}" class="er">چیزی ثبت نشده.</td></tr>`}</tbody></table>`;
+    return chunks.map((rows, pi) => `<div class="sheet st"><div class="ib">` +
+      `<header class="ih"><div><h1>${esc(S.shop)}</h1>${contact}</div><div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>تهیه ${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span><span>صفحه ${fa(pi + 1)} از ${fa(n)}</span></div></header>` +
+      `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid || '')) || '—'}</b></div><div><span>تلفن</span><b class="ltr">${esc(C.faD(doc.cust.phone || '')) || '—'}</b></div></div>` +
+      (rows.length || pi === 0 ? table(rows) : '') +
+      (pi === n - 1
+        ? `<dl class="ix">${doc.totals.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${doc.note ? `<p class="inote2">${esc(doc.note)}</p>` : ''}<div class="isig"><div>امضا و مهر فروشگاه</div><div>امضای ${esc(who)}</div></div>`
+        : '<p class="stmore">ادامه در صفحه‌ی بعد</p>') +
+      `</div></div>`).join('');
+  }
+
+  return { body, sheet, sec, statement };
 });

@@ -209,3 +209,35 @@ dialog::backdrop{background:rgba(20,8,12,.62)}
 .cardhd .row{flex-wrap:nowrap}
 .cardhd .row .search{width:min(300px,40vw)}
 .cardhd .row select{width:auto;min-height:40px;padding:6px 10px}
+
+/* header buttons: price lock, manager PIN, scale */
+.hbtns{display:grid;gap:6px;justify-items:stretch}
+.hbtns .lock{max-width:none;min-height:36px;padding:3px 14px}
+.lock.scale[aria-pressed=true]{background:#1d1417;color:#f6e2a8;border-color:#f6e2a8;font-variant-numeric:tabular-nums}
+.lcd .sbtn{flex:none;align-self:center;border:1px solid #6d5a3a;background:transparent;color:#f6e2a8;border-radius:8px;min-height:36px;min-width:40px;font-size:18px;padding:0 8px}
+.lcd .sbtn:hover{background:#3b2a31}
+
+/* payment method */
+.pmw{display:grid;gap:8px}
+.pmsplit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px dashed var(--field);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.pmsplit p{grid-column:1/-1;margin:0}
+.pmsplit input{min-height:40px}
+
+/* opening coin stock dialog */
+.cogrid{display:grid;grid-template-columns:1.4fr 1fr 1.3fr;gap:6px 8px;align-items:center;max-height:52vh;overflow:auto}
+.cogrid b{font-size:14px;color:var(--mut)}
+.cogrid input{min-height:38px;padding:6px 10px}
+
+/* cash drawer */
+.cash h3{margin:0}
+.cashg{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:16px;align-items:start}
+.drawer{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.drawer dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:0;font-size:15px}
+.drawer dd{margin:0;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
+.drawer .em{font-weight:800;border-top:1px solid var(--line);padding-top:4px}
+.brk .em{font-weight:800;color:var(--ink)}
+.kpi small .lnk{font-size:13px}
+.kpi.hero small .lnk{color:var(--leaf)}
+.card h4{margin:6px 0 0;font-size:15px}
+.lt td small.neg{color:var(--dn)}
+@media(max-width:1000px){.cashg{grid-template-columns:minmax(0,1fr)}.pmsplit{grid-template-columns:1fr 1fr}}

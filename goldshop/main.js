@@ -1,5 +1,5 @@
-/* Main process: window, data file, backups, live prices, printing. */
-const { app, BrowserWindow, ipcMain, dialog, shell, Menu } = require('electron');
+/* Main process: window, data file, backups, live prices, printing, manager PIN, text messages, scale port. */
+const { app, BrowserWindow, ipcMain, dialog, shell, Menu, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -56,6 +56,7 @@ function loadDb() {
   if (!db.meta.secret) db.meta.secret = crypto.randomBytes(32).toString('hex');
   saveDb();
   dailyBackup();
+  extraBackup(true);
 }
 
 function saveDb() { writeAtomic(DATA(), JSON.stringify(db)); }
@@ -70,7 +71,111 @@ function dailyBackup() {
   } catch (e) { console.error('backup', e); }
 }
 
-const forRenderer = () => { const { secret, ...meta } = db.meta; return { ...db, meta }; };
+// A second copy in a folder the shop chooses (a Google Drive folder or a flash drive), at most every
+// 30 minutes while working and when the app closes; the last 90 days are kept there.
+let b2 = { t: null, ok: null, err: '', file: '' }, b2Last = 0;
+function extraBackup(force) {
+  const dir = db && db.settings && db.settings.backup2;
+  if (!dir) return b2;
+  if (!force && Date.now() - b2Last < 30 * 60e3) return b2;
+  b2Last = Date.now();
+  try {
+    if (!fs.existsSync(dir)) throw new Error('پوشه در دسترس نیست؛ فلش وصل است؟');
+    const name = 'ZarAlizadeh-auto-' + Core.dKey(new Date()) + '.json';
+    writeAtomic(path.join(dir, name), JSON.stringify(db));
+    const all = fs.readdirSync(dir).filter(n => /^ZarAlizadeh-auto-\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort();
+    for (const n of all.slice(0, Math.max(0, all.length - 90))) fs.unlinkSync(path.join(dir, n));
+    b2 = { t: new Date().toISOString(), ok: true, err: '', file: path.join(dir, name) };
+  } catch (e) { b2 = { t: new Date().toISOString(), ok: false, err: e.message, file: '' }; }
+  return b2;
+}
+
+// The window never sees the signing secret or the PIN hash.
+const forRenderer = () => { const { secret, pin, ...meta } = db.meta; return { ...db, meta }; };
+
+/* ---------------- manager PIN ---------------- */
+// Stored as a salted scrypt hash. Five wrong tries lock it for a minute.
+const pinHash = (pin, salt) => crypto.scryptSync(String(pin), salt, 32);
+let pinFails = 0, pinWait = 0;
+function pinOk(pin) {
+  const p = db.meta.pin;
+  return !!p && crypto.timingSafeEqual(pinHash(pin, p.salt), Buffer.from(p.hash, 'hex'));
+}
+ipcMain.handle('pin:check', (_e, pin) => {
+  if (Date.now() < pinWait) return { ok: false, err: 'چند بار اشتباه وارد شد؛ یک دقیقه صبر کنید.' };
+  if (pinOk(pin)) { pinFails = 0; return { ok: true }; }
+  if (++pinFails >= 5) { pinFails = 0; pinWait = Date.now() + 60e3; }
+  return { ok: false, err: 'رمز درست نیست.' };
+});
+ipcMain.handle('pin:set', (_e, o) => {
+  if (db.meta.pin && !pinOk(o.old || '')) return { ok: false, err: 'رمز فعلی درست نیست.' };
+  if (!o.pin) delete db.meta.pin;
+  else { const salt = crypto.randomBytes(16).toString('hex'); db.meta.pin = { salt, hash: pinHash(o.pin, salt).toString('hex') }; }
+  saveDb();
+  return { ok: true, has: !!db.meta.pin };
+});
+
+/* ---------------- text messages ---------------- */
+// One message through the SMS panel set in the settings: Kavenegar, SMS.ir, or any panel with a send URL.
+async function sendSms(to, text) {
+  const c = (db.settings && db.settings.sms) || {};
+  if (process.env.ZAR_SMS_LOG) { // for testing: write messages to a file instead of sending
+    fs.appendFileSync(process.env.ZAR_SMS_LOG, JSON.stringify({ to, text, provider: c.provider }) + '\n');
+    return { ok: true };
+  }
+  if (!c.provider) return { ok: false, err: 'پنل پیامک در تنظیمات انتخاب نشده.' };
+  if (c.provider !== 'url' && !c.key) return { ok: false, err: 'کلید API پنل پیامک در تنظیمات نیست.' };
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    if (c.provider === 'kavenegar') {
+      const p = new URLSearchParams({ receptor: to, message: text });
+      if (c.line) p.set('sender', c.line);
+      const res = await fetch(`https://api.kavenegar.com/v1/${encodeURIComponent(c.key)}/sms/send.json`, { method: 'POST', body: p, signal: ctl.signal });
+      const b = await res.json().catch(() => null), r = b && b.return;
+      return r && r.status === 200 ? { ok: true } : { ok: false, err: (r && r.message) || 'پاسخ ' + res.status };
+    }
+    if (c.provider === 'smsir') {
+      const res = await fetch('https://api.sms.ir/v1/send/bulk', {
+        method: 'POST', signal: ctl.signal,
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-API-KEY': c.key },
+        body: JSON.stringify({ lineNumber: Number(c.line) || c.line, MessageText: text, Mobiles: [to], SendDateTime: null })
+      });
+      const b = await res.json().catch(() => null);
+      return res.ok && b && (b.status === 1 || (b.data && b.data.packId)) ? { ok: true } : { ok: false, err: (b && b.message) || 'پاسخ ' + res.status };
+    }
+    const url = String(c.url || '').replace(/\{(mobile|text|key|line)\}/g, (_m, k) => encodeURIComponent({ mobile: to, text, key: c.key || '', line: c.line || '' }[k]));
+    if (!/^https?:\/\//i.test(url)) return { ok: false, err: 'آدرس ارسال پیامک درست نیست.' };
+    const res = await fetch(url, { signal: ctl.signal });
+    const t = await res.text();
+    return res.ok ? { ok: true } : { ok: false, err: 'پاسخ ' + res.status + ': ' + t.slice(0, 200) };
+  } catch (e) {
+    return { ok: false, err: e.name === 'AbortError' ? 'پنل پیامک پاسخ نداد (۲۰ ثانیه).' : 'خطای شبکه: ' + e.message };
+  } finally { clearTimeout(timer); }
+}
+
+/* ---------------- scale on a serial port ---------------- */
+// The window reads the scale with Web Serial; the port is chosen here, by the name saved in the settings,
+// or from a list when the settings ask for it or the saved one is not there.
+let scaleAsk = false;
+function setupSerial() {
+  const ses = session.defaultSession;
+  ses.on('select-serial-port', async (event, ports, _wc, callback) => {
+    event.preventDefault();
+    const want = db.settings && db.settings.scale && db.settings.scale.port;
+    const hit = !scaleAsk && ports.find(p => p.portName === want);
+    if (hit) return callback(hit.portId);
+    scaleAsk = false;
+    if (!ports.length) return callback('');
+    const labels = ports.map(p => p.portName + (p.displayName ? ' (' + p.displayName + ')' : ''));
+    const r = await dialog.showMessageBox(win, { type: 'question', title: 'ترازو', message: 'ترازو به کدام درگاه وصل است؟', buttons: [...labels, 'انصراف'], cancelId: labels.length, noLink: true });
+    if (r.response >= ports.length) return callback('');
+    win.webContents.send('scale:port', ports[r.response].portName);
+    callback(ports[r.response].portId);
+  });
+  ses.setDevicePermissionHandler(d => d.deviceType === 'serial');
+}
+ipcMain.handle('scale:ask', (_e, on) => { scaleAsk = !!on; return true; });
 
 /* ---------------- live prices ---------------- */
 async function fetchOne(c) {
@@ -167,12 +272,13 @@ function createWindow() {
 }
 
 /* ---------------- IPC ---------------- */
-ipcMain.handle('db:load', () => ({ db: forRenderer(), dir: DIR(), version: app.getVersion(), warn, live }));
+ipcMain.handle('db:load', () => ({ db: forRenderer(), dir: DIR(), version: app.getVersion(), warn, live, hasPin: !!db.meta.pin, b2 }));
 ipcMain.handle('db:save', (_e, next) => {
   if (!isDb(next)) return { ok: false, err: 'داده نامعتبر' };
   dailyBackup(); // the first save of a new day keeps the previous day's file
-  db = { ...next, meta: { ...next.meta, secret: db.meta.secret } };
+  db = { ...next, meta: { ...next.meta, secret: db.meta.secret, pin: db.meta.pin } };
   saveDb();
+  extraBackup(false);
   return { ok: true };
 });
 ipcMain.handle('sign', (_e, d) => Core.codeFromHex(crypto.createHmac('sha256', db.meta.secret).update(Core.signText(d)).digest('hex')));
@@ -200,12 +306,19 @@ ipcMain.handle('backup:restore', async () => {
     if (!isDb(next)) return { ok: false, err: 'این فایل پشتیبان این نرم‌افزار نیست.' };
     fs.copyFileSync(DATA(), path.join(BACKUPS(), 'before-restore-' + Date.now() + '.json'));
     if (!next.meta.secret) next.meta.secret = db.meta.secret;
+    if (!next.meta.pin && db.meta.pin) next.meta.pin = db.meta.pin;
     db = next;
     saveDb();
     startPoller();
-    return { ok: true, db: forRenderer() };
+    return { ok: true, db: forRenderer(), hasPin: !!db.meta.pin };
   } catch (e) { return { ok: false, err: e.message }; }
 });
+ipcMain.handle('backup2:pick', async () => {
+  const r = await dialog.showOpenDialog(win, { title: 'پوشه‌ی پشتیبان خودکار (مثلاً پوشه‌ی Google Drive یا فلش)', properties: ['openDirectory', 'createDirectory'] });
+  return r.canceled || !r.filePaths[0] ? { ok: false } : { ok: true, dir: r.filePaths[0] };
+});
+ipcMain.handle('backup2:run', () => extraBackup(true));
+ipcMain.handle('sms:send', (_e, o) => sendSms(String(o.to || ''), String(o.text || '')));
 ipcMain.handle('csv:save', async (_e, o) => {
   const r = await dialog.showSaveDialog(win, { title: 'ذخیره فایل اکسل (CSV)', defaultPath: path.join(app.getPath('documents'), (o.name || 'report') + '.csv'), filters: [{ name: 'CSV', extensions: ['csv'] }] });
   if (r.canceled || !r.filePath) return { ok: false, canceled: true };
@@ -218,7 +331,7 @@ ipcMain.handle('prices:test', (_e, c) => fetchOne(c));
 
 /* ---------------- lifecycle ---------------- */
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-app.whenReady().then(() => { loadDb(); createWindow(); startPoller(); });
+app.whenReady().then(() => { loadDb(); setupSerial(); createWindow(); startPoller(); });
 app.on('window-all-closed', () => app.quit());
-app.on('before-quit', () => { try { if (db) saveDb(); } catch {} });
+app.on('before-quit', () => { try { if (db) { saveDb(); extraBackup(true); } } catch {} });
 

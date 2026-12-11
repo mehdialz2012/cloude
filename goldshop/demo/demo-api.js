@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const C = window.Core;
-  const KEY = 'zar-demo-2';
+  const KEY = 'zar-demo-3';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -55,7 +55,8 @@
   ];
   async function seed() {
     const S = { profit: 7, tax: 2, melt: 1, usedBuy: 2, exch: 1, round: 1000 }, set = { profit: 7, tax: 2, round: 1000 };
-    const db = { meta: { version: 1, seq: 0, created: now() }, settings: { open: 850 }, customers: [], tx: [], inst: [], conv: [], peers: [], ledger: [] };
+    const coinOpen = { 'ربع سکه': { n: 6, cost: 27200000 }, 'نیم سکه': { n: 3, cost: 53800000 }, 'سکه تمام بهار آزادی': { n: 1, cost: 104500000 } };
+    const db = { meta: { version: 1, seq: 0, created: now() }, settings: { open: 850, cash0: 120000000, coinOpen }, customers: [], tx: [], inst: [], conv: [], peers: [], ledger: [], closes: [], smsLog: [] };
     let n = 0;
     const id = () => Date.now().toString(36) + (++n).toString(36) + Math.random().toString(36).slice(2, 6);
     const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
@@ -75,25 +76,35 @@
       rec.code = await sign({ no: rec.no, t: rec.t, nid: nidv, amount });
     };
     const seen = (x, t) => { if (!x.t || x.t > t.toISOString()) x.t = t.toISOString(); };
+    // How a customer paid: 'pos' / 'card' for the whole amount, or { pos: 30000000 } with the rest in cash.
+    const pmv = (pm, amount) => (!pm ? undefined : typeof pm === 'string' ? { [pm]: Math.abs(amount) } : pm);
     const priced = (items, p) => items.map(([name, w, wage, bw]) => { const it = { name, w, wage, bw }; return { ...it, amount: C.newAmount(it, p, S) }; });
 
-    async function sale(t, i, items, coins) {
+    async function sale(t, i, items, coins, pm) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), goldA = sum(its, it => it.amount);
-      const cs = (coins || []).map(([name, k, price]) => ({ name, n: k, price, amount: k * price }));
+      const book = C.coinBook(db, coinOpen);
+      const cs = (coins || []).map(([name, k, price]) => ({ name, n: k, price, amount: k * price, cost: book[name] && book[name].avg != null ? Math.round(book[name].avg) : null }));
       const amount = goldA + sum(cs, x => x.amount);
-      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr.n, pr.m, set, goldA), set };
+      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.addZ(C.saleProfit(its, pr.n, pr.m, set, goldA), C.coinProfit(cs)), set, pm: pmv(pm, amount) };
       if (cs.length) r.coins = cs;
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
     }
-    async function used(t, i, dir, desc, w, paid0) {
-      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy';
-      const p = buy ? Math.round(pr.n * (1 - S.usedBuy / 100)) : pr.u, amount = C.usedAmount(w, p, S);
-      const r = { id: id(), type: 'used', dir, cid: x.id, cust: c, desc, w, p, vp: pr.m, amount, pf: C.tradeProfit(buy ? w : 0, buy ? 0 : w, buy ? -amount : amount, pr.m) };
+    async function coinBuy(t, i, coins, pm, paid0) {
+      const { x, c } = who(i), cs = coins.map(([name, k, price]) => ({ name, n: k, price, amount: k * price })), amount = sum(cs, k => k.amount);
+      const r = { id: id(), type: 'coin', dir: 'buy', cid: x.id, cust: c, coins: cs, w: 0, amount, pm: pmv(pm, paid0 == null ? amount : paid0) };
       if (paid0 != null) { r.paid0 = paid0; r.pays = []; }
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
       return r;
     }
-    function payLater(t, r, amount, note) { r.pays.push({ id: id(), t: t.toISOString(), amount, note }); }
+    async function used(t, i, dir, desc, w, paid0, pm) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy';
+      const p = buy ? Math.round(pr.n * (1 - S.usedBuy / 100)) : pr.u, amount = C.usedAmount(w, p, S);
+      const r = { id: id(), type: 'used', dir, cid: x.id, cust: c, desc, w, p, vp: pr.m, amount, pf: C.tradeProfit(buy ? w : 0, buy ? 0 : w, buy ? -amount : amount, pr.m), pm: pmv(pm, paid0 == null ? amount : paid0) };
+      if (paid0 != null) { r.paid0 = paid0; r.pays = []; }
+      await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
+      return r;
+    }
+    function payLater(t, r, amount, note, pm) { r.pays.push({ id: id(), t: t.toISOString(), amount, note, pm: pmv(pm, amount) }); }
     async function exch(t, i, items, olds) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), pe = Math.round(pr.n * (1 - S.exch / 100));
       const O = olds.map(([name, w]) => ({ name, w, amount: C.usedAmount(w, pe, S) }));
@@ -106,27 +117,29 @@
       db.peers.push(p);
       return p;
     }
-    function ledger(t, p, type, v, note) { db.ledger.push({ id: id(), pid: p.id, t: t.toISOString(), type, v, ...C.ledgerEntry(type, v), note: note || '' }); }
-    async function melt(t, i, dir, w, ayar) {
+    function ledger(t, p, type, v, note, pm) { const e = C.ledgerEntry(type, v); db.ledger.push({ id: id(), pid: p.id, t: t.toISOString(), type, v, ...e, note: note || '', pm: pmv(pm, e.cash || e.m) }); }
+    async function melt(t, i, dir, w, ayar, pm) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy', g = C.w750(w, ayar);
       const amount = C.meltAmount(w, ayar, S.melt, dir, pr.m, S);
-      const r = { id: id(), type: 'melt', dir, cid: x.id, cust: c, desc: 'طلای آبشده', w, ayar, pct: S.melt, w750: g, p: pr.m, vp: pr.m, amount, pf: C.tradeProfit(buy ? g : 0, buy ? 0 : g, buy ? -amount : amount, pr.m) };
+      const r = { id: id(), type: 'melt', dir, cid: x.id, cust: c, desc: 'طلای آبشده', w, ayar, pct: S.melt, w750: g, p: pr.m, vp: pr.m, amount, pf: C.tradeProfit(buy ? g : 0, buy ? 0 : g, buy ? -amount : amount, pr.m), pm: pmv(pm, amount) };
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
     }
-    async function contract(t, i, items, down, note) {
+    async function contract(t, i, items, down, note, o = {}) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), w = sum(its, it => it.w);
-      const ct = { id: id(), cid: x.id, cust: c, items: its, p0: pr.n, grams0: w, f: C.instGrams0(its, S) / w, amount0: sum(its, it => it.amount), payments: [], note, set };
+      const ct = { id: id(), cid: x.id, cust: c, items: its, p0: pr.n, grams0: w, f: C.instGrams0(its, S) / w, amount0: sum(its, it => it.amount), payments: [], note, set, every: o.every == null ? 1 : o.every };
+      if (o.next) ct.next = o.next.toISOString();
       await stamp(ct, t, c.nid, ct.amount0); seen(x, t);
+      ct.items = ct.items.map(it => ({ ...it, p: pr.n, t: ct.t }));
       const g = C.payGrams(ct, down, pr.n, S);
-      ct.payments.push({ id: id(), no: ct.no, t: ct.t, code: ct.code, amount: down, p: pr.n, vp: pr.m, grams: g, before: ct.grams0, rem: Math.max(0, ct.grams0 - g), down: true, pf: C.payProfit(ct, g, down, pr.n, pr.m) });
+      ct.payments.push({ id: id(), no: ct.no, t: ct.t, code: ct.code, amount: down, p: pr.n, vp: pr.m, grams: g, before: ct.grams0, rem: Math.max(0, ct.grams0 - g), down: true, pf: C.payProfit(ct, g, down, pr.n, pr.m), pm: pmv(o.pm, down) });
       db.inst.push(ct);
       return ct;
     }
-    async function pay(t, ct, amt) {
+    async function pay(t, ct, amt, pm) {
       const pr = pricesAgo(dayOf(t));
       if (amt === 'all') amt = C.payoff(ct, pr.n, S);
       const g = C.payGrams(ct, amt, pr.n, S);
-      const p = { id: id(), amount: amt, p: pr.n, vp: pr.m, grams: g, before: C.instRemain(ct), pf: C.payProfit(ct, g, amt, pr.n, pr.m) };
+      const p = { id: id(), amount: amt, p: pr.n, vp: pr.m, grams: g, before: C.instRemain(ct), pf: C.payProfit(ct, g, amt, pr.n, pr.m), pm: pmv(pm, amt) };
       await stamp(p, t, ct.cust.nid, amt);
       ct.payments.push(p);
       p.rem = C.instRemain(ct);
@@ -144,31 +157,37 @@
 
     await sale(at(19, 10, 40), 0, [['انگشتر', 3.12, 18, 10]]);
     await used(at(17, 12, 15), 1, 'buy', 'النگوی شکسته', 7.85);
-    const c1 = await contract(at(15, 11, 5), 2, [['نیم‌ست', 12.4, 14, 8]], 60000000, 'اقساط ماهانه');
-    await sale(at(14, 17, 30), 3, [['زنجیر', 6.3, 9, 5], ['پلاک', 1.45, 20, 12]]);
+    // This one's first installment was due two days ago and is not paid: it shows as late.
+    const c1 = await contract(at(15, 11, 5), 2, [['نیم‌ست', 12.4, 14, 8]], 60000000, 'اقساط ماهانه', { next: at(2, 12, 0), pm: 'card' });
+    await sale(at(14, 17, 30), 3, [['زنجیر', 6.3, 9, 5], ['پلاک', 1.45, 20, 12]], null, 'pos');
+    await coinBuy(at(13, 11, 0), 5, [['ربع سکه', 2, 27600000]]);
     const c2 = await contract(at(13, 16, 20), 0, [['حلقه', 2.9, 12, 7]], 10000000, '');
-    await melt(at(12, 13, 20), 4, 'buy', 25.6, 740);
+    await melt(at(12, 13, 20), 4, 'buy', 25.6, 740, 'card');
     const c3 = await contract(at(11, 10, 10), 5, [['گوشواره', 4.2, 16, 9]], 15000000, 'دو قسط');
-    await sale(at(10, 16, 45), 1, [['دستبند', 5.18, 15, 9]]);
+    await sale(at(10, 16, 45), 1, [['دستبند', 5.18, 15, 9]], null, { pos: 30000000 });
+    const c4 = await contract(at(10, 12, 30), 1, [['گردنبند', 7.6, 13, 7]], 40000000, '', { pm: 'pos' });
     convert(at(9, 12, 0), 4, 'از بنکدار');
     await pay(at(8, 11, 30), c3, 20000000);
     await used(at(7, 18, 10), 0, 'sell', 'انگشتر دست دوم', 2.35);
-    await pay(at(6, 10, 25), c1, 40000000);
+    await pay(at(6, 10, 25), c1, 40000000, 'card');
     await sale(at(6, 12, 40), 3, [['آویز', 1.8, 15, 8]], [['ربع سکه', 2, 28500000]]);
-    await pay(at(5, 15, 40), c3, 'all');
+    const k1 = await coinBuy(at(5, 11, 20), 4, [['نیم سکه', 1, 54500000], ['ربع سکه', 1, 27900000]], 'card', 50000000);
+    await pay(at(5, 15, 40), c3, 'all', 'pos');
     await deliver(at(4, 12, 50), c3);
     await exch(at(4, 16, 30), 1, [['النگو', 9.6, 12, 7]], [['النگوی کهنه', 8.2], ['انگشتر کهنه', 1.9]]);
-    await sale(at(3, 14, 0), 4, [['گردنبند', 8.75, 13, 7]]);
+    await sale(at(3, 14, 0), 4, [['گردنبند', 8.75, 13, 7]], [['نیم سکه', 1, 56000000]], 'card');
+    payLater(at(3, 14, 5), k1, 32400000, 'از مبلغ فاکتور', '');
     await pay(at(3, 17, 15), c2, 'all');
     const u1 = await used(at(3, 17, 50), 4, 'buy', 'سرویس کهنه', 14.3, 80000000);
-    await melt(at(2, 11, 15), 3, 'sell', 12, 750);
-    payLater(at(1, 10, 15), u1, 50000000, 'کارت به کارت');
-    await sale(at(1, 17, 5), 2, [['انگشتر نگین‌دار', 3.42, 18, 10]]);
+    await melt(at(2, 11, 15), 3, 'sell', 12, 750, 'card');
+    payLater(at(1, 10, 15), u1, 50000000, '', 'card');
+    await sale(at(1, 17, 5), 2, [['انگشتر نگین‌دار', 3.42, 18, 10]], [['ربع سکه', 1, 28800000]]);
     await sale(ago(150, 0), 5, [['النگو', 2, 12, 6]]);
     await used(ago(95, 1), 3, 'buy', 'گوشواره‌ی شکسته', 3.1);
     await used(ago(60, 2), 5, 'buy', 'زنجیر پاره', 4.05, 20000000);
     await exch(ago(45, 3), 0, [['انگشتر', 2.6, 18, 10]], [['حلقه کهنه', 2.1]]);
-    await pay(ago(30, 4), c1, 25000000);
+    await pay(ago(30, 4), c4, 25000000, 'pos');
+    await sale(ago(20, 5), 0, [['پلاک', 1.2, 20, 12]], null, 'card');
     // A customer with her own percentage, and two colleagues with their accounts.
     db.customers.find(x => x.nid === nid(PEOPLE[3][1])).pct = { profit: 5 };
     const b1 = peer('بنکداری طلوع', 'بنکدار', '02155667788', 'بازار بزرگ، سرای طلا', at(20, 9, 0));
@@ -176,10 +195,18 @@
     ledger(at(18, 10, 0), b1, 'open', { g: -20, m: 0 }, 'مانده از قبل');
     ledger(at(12, 11, 0), b1, 'getGoods', { w: 64.5, wage: 3, wm: 4500000 }, 'فاکتور ۲۱۴');
     ledger(at(9, 12, 10), b1, 'giveGold', { w: 4 }, 'آبشده');
-    ledger(at(5, 13, 0), b1, 'payForGold', { w: 30, price: pricesAgo(5).m }, '');
+    ledger(at(5, 13, 0), b1, 'payForGold', { w: 30, price: pricesAgo(5).m }, '', 'card');
     ledger(at(5, 13, 5), b1, 'giveMoney', { amt: 4500000 }, 'اجرت فاکتور ۲۱۴');
     ledger(at(8, 16, 0), b2, 'giveGoods', { w: 6.2, wage: 0, wm: 0 }, 'امانی');
     ledger(at(2, 17, 30), b2, 'getForGold', { w: 2.7, price: pricesAgo(2).m }, 'تسویه‌ی بخشی از جنس امانی');
+    // The coin form remembers the last sale price of each kind of coin.
+    db.settings.coinLast = {};
+    for (const x of db.tx) if (x.type === 'new' && x.coins) for (const k of x.coins) db.settings.coinLast[k.name] = k.price;
+    // Yesterday's cash count, 50,000 short, like the drawer in the reports tab would record it.
+    const cashOf = e => (e.cash ? C.pmOf(e.pm, e.cash).cash : 0), y0 = at(1, 0, 0), y1 = at(0, 0, 0), E = C.events(db);
+    const open = 120000000 + sum(E.filter(e => new Date(e.t) < y0), cashOf), T = E.filter(e => new Date(e.t) >= y0 && new Date(e.t) < y1).map(cashOf);
+    const exp = Math.round(open + sum(T, v => v));
+    db.closes.push({ id: id(), day: C.dKey(y0), t: at(1, 20, 30).toISOString(), open: Math.round(open), expected: exp, counted: exp - 50000, diff: -50000, note: 'شمارش آخر شب' });
     return db;
   }
   const isDb = d => d && d.meta && Array.isArray(d.tx) && Array.isArray(d.customers) && Array.isArray(d.inst);
@@ -187,12 +214,25 @@
   const NOPRINT = 'این نسخه‌ی نمایشی در مرورگر است و چاپ نمی‌کند؛ برنامه‌ی ویندوز همین برگه را روی کاغذ A5 چاپ می‌کند.';
   const NOFILE = 'در نسخه‌ی نمایشی مرورگر فایل ذخیره یا باز نمی‌شود؛ در برنامه‌ی ویندوز کار می‌کند.';
   const no = err => async () => ({ ok: false, err });
+  // A short note at the foot of the page, for buttons that only work in the Windows app.
+  let noteT = 0;
+  const note = text => {
+    let el = document.querySelector('.demonote');
+    if (!el) { el = document.createElement('div'); el.className = 'demonote'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = text; el.hidden = false;
+    clearTimeout(noteT); noteT = setTimeout(() => { el.hidden = true; }, 5000);
+  };
+  // The manager PIN: kept as a salted SHA-256 hash in this browser, never in the data.
+  const PINK = KEY + '-pin';
+  const pinHash = async (pin, salt) => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + '|' + pin))));
+  const pinRec = () => { try { return JSON.parse(store.get(PINK)); } catch { return null; } };
+  const pinOk = async pin => { const r = pinRec(); return !r || (await pinHash(pin, r.salt)) === r.hash; };
   window.api = {
     async load() {
       let db = null;
       try { db = JSON.parse(store.get(KEY)); } catch {}
       if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
-      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.0.0', warn: '', live: live() };
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.2.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
     },
     async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
     sign,
@@ -201,7 +241,19 @@
     openData() {},
     pricesRestart: async () => {},
     pricesTest: no('نسخه‌ی نمایشی به اینترنت وصل نمی‌شود؛ در برنامه‌ی ویندوز همین دکمه API را آزمایش می‌کند.'),
-    onPrices(cb) { subs.push(cb); }
+    onPrices(cb) { subs.push(cb); },
+    async pinCheck(pin) { return (await pinOk(pin)) ? { ok: true } : { ok: false, err: 'رمز درست نیست.' }; },
+    async pinSet(o) {
+      if (pinRec() && !(await pinOk(o.old || ''))) return { ok: false, err: 'رمز فعلی درست نیست.' };
+      if (!o.pin) store.del(PINK);
+      else { const salt = hex(crypto.getRandomValues(new Uint8Array(16))); store.set(PINK, JSON.stringify({ salt, hash: await pinHash(o.pin, salt) })); }
+      return { ok: true, has: !!o.pin };
+    },
+    async backup2Pick() { note('در نسخه‌ی نمایشی پوشه انتخاب نمی‌شود؛ در برنامه‌ی ویندوز پوشه‌ی Google Drive یا فلش را انتخاب می‌کنید.'); return { ok: false, canceled: true }; },
+    backup2Run: async () => ({ ok: false, t: now(), err: NOFILE }),
+    sms: no('نسخه‌ی نمایشی پیامک نمی‌فرستد؛ در برنامه‌ی ویندوز با پنل پیامک شما فرستاده می‌شود.'),
+    scaleAsk: async () => {},
+    onScalePort() {}
   };
 
   /* ---------- a small note on the page, with a reset ---------- */
@@ -209,16 +261,17 @@
   st.textContent = `.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;background:#f3dfa6;color:#3a2a12;padding:4px 12px;font-size:13.5px;line-height:1.5;text-align:center}
 .demo button{flex:none;min-height:32px;padding:2px 12px;border-radius:8px;border:1px solid #b8892d;background:#fff8e6;color:#3a2a12;font:inherit;font-weight:700;cursor:pointer}
 .demo button:focus-visible{outline:3px solid #b8892d;outline-offset:2px}
+.demonote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(560px,90vw);background:#3a2a12;color:#fff8e6;padding:10px 16px;border-radius:10px;font-size:14px;line-height:1.6;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 @media(max-width:900px){.sale{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}.three label:last-child{grid-column:auto}}
 @media(max-width:600px){.kpis,.kpis.k3{grid-template-columns:minmax(0,1fr)}}`;
   document.head.appendChild(st);
   const bar = document.createElement('div');
   bar.className = 'demo';
   bar.setAttribute('role', 'note');
-  bar.innerHTML = '<span>نسخه‌ی نمایشی: مشتری‌ها، برگه‌ها و قیمت‌ها نمونه‌اند و فقط در همین مرورگر می‌مانند. چاپ فقط در برنامه‌ی ویندوز.</span><button type="button">شروع دوباره</button>';
+  bar.innerHTML = '<span>نسخه‌ی نمایشی: مشتری‌ها، برگه‌ها و قیمت‌ها نمونه‌اند و فقط در همین مرورگر می‌مانند. چاپ، پیامک، ترازو و پشتیبان فقط در برنامه‌ی ویندوز.</span><button type="button">شروع دوباره</button>';
   const btn = bar.querySelector('button');
   btn.onclick = () => {
-    if (btn.dataset.sure) { store.del(KEY); location.reload(); return; }
+    if (btn.dataset.sure) { store.del(KEY); store.del(PINK); location.reload(); return; }
     btn.dataset.sure = '1';
     btn.textContent = 'همه پاک شود؟ دوباره بزنید';
     setTimeout(() => { delete btn.dataset.sure; btn.textContent = 'شروع دوباره'; }, 4000);

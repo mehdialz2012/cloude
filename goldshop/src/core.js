@@ -52,6 +52,59 @@
   const tS = t => { t = new Date(t); return f2(t.getHours()) + ':' + f2(t.getMinutes()); };
   const dL = t => { t = new Date(t); const j = jp(t); return WD[t.getDay()] + ' ' + fa(j.d) + ' ' + MN[j.m - 1] + ' ' + fy(j.y); };
   const dKey = t => { const j = jp(t); return j.y + '-' + String(j.m).padStart(2, '0') + '-' + String(j.d).padStart(2, '0'); };
+  // Jalali to Gregorian (the jalaali-js algorithm); the tests check it against the calendar above.
+  const div = (a, b) => ~~(a / b), mod = (a, b) => a - ~~(a / b) * b;
+  const BRK = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+  function jalCal(jy) {
+    const gy = jy + 621;
+    let leapJ = -14, jp0 = BRK[0], jump = 0;
+    for (let i = 1; i < BRK.length; i++) {
+      const jm = BRK[i];
+      jump = jm - jp0;
+      if (jy < jm) break;
+      leapJ += div(jump, 33) * 8 + div(mod(jump, 33), 4);
+      jp0 = jm;
+    }
+    let n = jy - jp0;
+    leapJ += div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+    if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+    const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+    const march = 20 + leapJ - leapG;
+    if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+    let leap = mod(mod(n + 1, 33) - 1, 4);
+    if (leap === -1) leap = 4;
+    return { leap, gy, march };
+  }
+  const g2d = (gy, gm, gd) => {
+    let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4) + div(153 * mod(gm + 9, 12) + 2, 5) + gd - 34840408;
+    return d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+  };
+  const d2g = jdn => {
+    let j = 4 * jdn + 139361631;
+    j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+    const i = div(mod(j, 1461), 4) * 5 + 308;
+    const gd = div(mod(i, 153), 5) + 1, gm = mod(div(i, 153), 12) + 1, gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+    return { gy, gm, gd };
+  };
+  const monthLen = (y, m) => (m <= 6 ? 31 : m <= 11 ? 30 : jalCal(y).leap === 0 ? 30 : 29);
+  // The day y/m/d of the Jalali calendar, at noon local time.
+  const fromJ = (y, m, d) => { const r = jalCal(y), g = d2g(g2d(r.gy, 3, r.march) + (m - 1) * 31 - div(m, 7) * (m - 7) + d - 1); return new Date(g.gy, g.gm - 1, g.gd, 12); };
+  // Same day k Jalali months later (the last day of the month when it is shorter).
+  const addMonthsJ = (t, k) => {
+    const j = jp(t), mm = j.m - 1 + k, y = j.y + Math.floor(mm / 12), m = ((mm % 12) + 12) % 12 + 1;
+    return fromJ(y, m, Math.min(j.d, monthLen(y, m)));
+  };
+  // Reads a typed Jalali date such as ۱۴۰۵/۱۰/۲۰; null when it is not a real date.
+  const parseJ = s => {
+    const p = toEn(s).trim().split(/[\/\-.\s]+/).map(Number);
+    if (p.length !== 3 || p.some(x => !Number.isInteger(x))) return null;
+    let [y, m, d] = p;
+    if (y < 100) y += 1400;
+    if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > monthLen(y, m)) return null;
+    return fromJ(y, m, d);
+  };
+  // Whole days from a to b, by calendar day.
+  const daysBetween = (a, b) => Math.round((new Date(b).setHours(12, 0, 0, 0) - new Date(a).setHours(12, 0, 0, 0)) / 864e5);
 
   /* ---------- validation ---------- */
   const normNid = s => toEn(s).replace(/\D/g, '');
@@ -107,11 +160,11 @@
   /* ---------- profit ---------- */
   // Profit is measured against melted gold: money and gold the shop received, minus money and
   // gold it gave, with gold valued at vp (the melted-gold price per gram at that moment).
-  const ZP = () => ({ total: 0, wage: 0, bw: 0, p7: 0, p2: 0, diff: 0, trade: 0, other: 0 });
+  const ZP = () => ({ total: 0, wage: 0, bw: 0, p7: 0, p2: 0, diff: 0, trade: 0, coin: 0, other: 0 });
   const addZ = (a, b) => { const z = ZP(); for (const k of Object.keys(z)) z[k] = (a[k] || 0) + (b[k] || 0); return z; };
   // Selling pieces of new gold for `amount` at board price p. The profit is split into the wage
-  // (bw = the wholesaler's part of it, which is not the shop's profit), the shop's two fixed
-  // percentages, the gap between the board price and the melted price, and rounding.
+  // less the wholesaler's wage (bw, paid to the wholesaler, so not the shop's), the shop's two
+  // fixed percentages, the gap between the board price and the melted price, and rounding.
   function saleProfit(items, p, vp, s, amount) {
     const z = ZP();
     let w = 0;
@@ -123,8 +176,8 @@
       z.p2 += it.w * s.tax / 100 * p;
     }
     z.diff = w * (p - vp);
-    z.total = amount - w * vp;
-    z.other = z.total - z.wage - z.p7 - z.p2 - z.diff;
+    z.total = amount - w * vp - z.bw;
+    z.other = z.total - (z.wage - z.bw) - z.p7 - z.p2 - z.diff;
     return z;
   }
   // An installment payment that clears g grams of the pieces earns that share of the sale's profit.
@@ -136,12 +189,49 @@
   const tradeProfit = (gIn, gOut, cash, vp) => { const z = ZP(); z.total = z.trade = cash + (gIn - gOut) * vp; return z; };
   // Exchange: new pieces sold as in a sale, old gold taken in at the exchange price, on one invoice.
   const exchProfit = (items, p, vp, s, amountOut, wIn, amountIn) => addZ(saleProfit(items, p, vp, s, amountOut), tradeProfit(wIn, 0, -amountIn, vp));
+  // Coins sold: price minus the average price they were bought at (no profit counted when that is unknown).
+  const coinProfit = coins => { const z = ZP(); for (const c of coins || []) if (c.cost != null) z.coin += c.amount - c.cost * c.n; z.total = z.coin; return z; };
 
-  /* ---------- money owed to sellers ---------- */
-  // A purchase can be paid in part on the day and the rest later; paid0 is what was paid on the day.
-  const paidNow = x => (x.paid0 == null ? x.amount : x.paid0);
+  /* ---------- coin stock ---------- */
+  // Count and average purchase price of each coin type: opening stock, purchases, minus coins sold.
+  function coinBook(db, open) {
+    const B = {};
+    const g = name => (B[name] = B[name] || { n: 0, avg: null, bought: 0, sold: 0 });
+    for (const [name, o] of Object.entries(open || {})) { const b = g(name); b.n = +o.n || 0; b.avg = o.cost > 0 ? +o.cost : null; }
+    const tx = (db.tx || []).filter(x => !x.void && x.coins && x.coins.length).sort((a, b) => String(a.t).localeCompare(String(b.t)));
+    for (const x of tx) {
+      for (const c of x.coins) {
+        const b = g(c.name);
+        if (x.type === 'coin' && x.dir === 'buy') {
+          const n0 = Math.max(0, b.n);
+          b.avg = b.avg == null || !n0 ? c.price : (n0 * b.avg + c.n * c.price) / (n0 + c.n);
+          b.n += c.n; b.bought += c.n;
+        } else { b.n -= c.n; b.sold += c.n; }
+      }
+    }
+    return B;
+  }
+
+  /* ---------- money the shop owes ---------- */
+  // What the shop pays for a sheet: a purchase, or an exchange where the old gold is worth more.
+  // It can be paid in part on the day (paid0) and the rest later (pays).
+  const owed = x => (x.dir === 'buy' ? x.amount : x.type === 'exch' && x.amount < 0 ? -x.amount : 0);
+  const paidNow = x => (x.paid0 == null ? owed(x) : x.paid0);
   const txPaid = x => paidNow(x) + (x.pays || []).filter(p => !p.void).reduce((a, p) => a + p.amount, 0);
-  const txDue = x => (x.void || x.dir !== 'buy' ? 0 : Math.max(0, x.amount - txPaid(x)));
+  const txDue = x => (x.void || !owed(x) ? 0 : Math.max(0, owed(x) - txPaid(x)));
+
+  /* ---------- payment methods ---------- */
+  const PM = { cash: 'نقد', pos: 'کارتخوان', card: 'کارت به کارت', chq: 'چک' };
+  // The money of one movement split by method, signed like cash. A movement without a split is cash.
+  function pmOf(pm, cash) {
+    const o = { cash: 0, pos: 0, card: 0, chq: 0 };
+    if (!cash) return o;
+    const sg = cash < 0 ? -1 : 1;
+    let left = Math.abs(cash);
+    for (const k of ['pos', 'card', 'chq']) { const v = Math.min(left, Math.max(0, +(pm && pm[k]) || 0)); if (v) o[k] = sg * v; left -= v; }
+    if (left) o.cash = sg * left;
+    return o;
+  }
 
   /* ---------- colleagues and wholesalers ---------- */
   // Each entry changes the balance with the colleague (g grams, m toman; + = they owe the shop)
@@ -174,13 +264,15 @@
     for (const x of db.tx || []) {
       if (x.void) continue;
       if (x.type === 'exch') {
-        ev({ kind: 'exch', t: x.t, no: x.no, ref: x, cid: x.cid, out: x.w, in: x.wIn, cash: x.amount, amount: x.amount, w: x.w, pf: x.pf || Z });
-        continue;
+        ev({ kind: 'exch', t: x.t, no: x.no, ref: x, cid: x.cid, out: x.w, in: x.wIn, cash: x.amount >= 0 ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z, pm: x.pm });
+      } else if (x.type === 'coin') {
+        ev({ kind: 'coin-buy', t: x.t, no: x.no, ref: x, cid: x.cid, cash: -paidNow(x), amount: x.amount, w: 0, pf: x.pf || Z, pm: x.pm });
+      } else {
+        const sell = x.type === 'new' || x.dir === 'sell';
+        const g = x.type === 'melt' ? x.w750 : x.w;
+        ev({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z, pm: x.pm });
       }
-      const sell = x.type === 'new' || x.dir === 'sell';
-      const g = x.type === 'melt' ? x.w750 : x.w;
-      ev({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z });
-      for (const p of x.pays || []) if (!p.void) ev({ kind: 'upay', t: p.t, no: 0, ref: p, tx: x, cid: x.cid, cash: -p.amount, amount: p.amount });
+      for (const p of x.pays || []) if (!p.void) ev({ kind: 'upay', t: p.t, no: 0, ref: p, tx: x, cid: x.cid, cash: -p.amount, amount: p.amount, pm: p.pm });
     }
     for (const c of db.inst || []) {
       if (c.void) continue;
@@ -189,18 +281,18 @@
       ev({ kind: 'inst', t: c.t, no: c.no, ref: c, cid: c.cid, amount: c.amount0, w });
       for (const p of c.payments || []) {
         if (p.void) continue;
-        ev({ kind: 'pay', t: p.t, no: p.no, ref: p, contract: c, cid: c.cid, cash: p.amount, amount: p.amount, w: p.grams, grams: p.grams, pf: p.pf || Z });
+        ev({ kind: 'pay', t: p.t, no: p.no, ref: p, contract: c, cid: c.cid, cash: p.amount, amount: p.amount, w: p.grams, grams: p.grams, pf: p.pf || Z, pm: p.pm });
       }
       for (const d of c.dlv || []) if (!d.void) ev({ kind: 'deliver', t: d.t, no: d.no, ref: d, contract: c, cid: c.cid, out: w, w });
     }
     const peers = new Map((db.peers || []).map(p => [p.id, p]));
     for (const e of db.ledger || []) {
       if (e.void) continue;
-      ev({ kind: 'peer', t: e.t, no: 0, ref: e, peer: peers.get(e.pid) || {}, cid: null, in: e.gin, out: e.gout, cash: e.cash, amount: Math.abs(e.cash), w: e.gin || e.gout || Math.abs(e.g) });
+      ev({ kind: 'peer', t: e.t, no: 0, ref: e, peer: peers.get(e.pid) || {}, cid: null, in: e.gin, out: e.gout, cash: e.cash, amount: Math.abs(e.cash), w: e.gin || e.gout || Math.abs(e.g), pm: e.pm });
     }
     for (const v of db.conv || []) {
       if (v.void) continue;
-      ev({ kind: 'conv', t: v.t, no: 0, ref: v, cid: null, in: v.stock ? v.grams : 0, cash: v.stock ? -v.amount : 0, amount: v.amount, w: v.grams, conv: v.grams });
+      ev({ kind: 'conv', t: v.t, no: 0, ref: v, cid: null, in: v.stock ? v.grams : 0, cash: v.stock ? -v.amount : 0, amount: v.amount, w: v.grams, conv: v.grams, pm: v.pm });
     }
     E.sort((a, b) => new Date(a.t) - new Date(b.t));
     return E;
@@ -210,10 +302,12 @@
     const z = {
       out: 0, in: 0, cash: 0, n: E.length, nW: 0, nA: 0, nN: 0, cN: 0, cA: 0, iW: 0, iA: 0, iN: 0, payA: 0, payG: 0, dW: 0, dN: 0,
       uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, upA: 0, upN: 0, xN: 0, xW: 0, xI: 0, xA: 0, prIn: 0, prOut: 0, prN: 0,
-      cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, ...ZP()
+      cbN: 0, cbA: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, ...ZP(),
+      pm: { cash: { in: 0, out: 0 }, pos: { in: 0, out: 0 }, card: { in: 0, out: 0 }, chq: { in: 0, out: 0 } }
     };
     for (const e of E) {
       z.out += e.out; z.in += e.in; z.cash += e.cash;
+      if (e.cash) { const m = pmOf(e.pm, e.cash); for (const k of Object.keys(m)) { if (m[k] > 0) z.pm[k].in += m[k]; else z.pm[k].out -= m[k]; } }
       for (const k of Object.keys(e.pf)) z[k] += e.pf[k];
       switch (e.kind) {
         case 'new':
@@ -229,6 +323,7 @@
         case 'melt-buy': z.mB += e.in; z.mBA += e.amount; z.pMelt += e.pf.total; break;
         case 'melt-sell': z.mS += e.out; z.mSA += e.amount; z.pMelt += e.pf.total; break;
         case 'upay': z.upA += e.amount; z.upN++; break;
+        case 'coin-buy': for (const c of e.ref.coins || []) { z.cbN += c.n; z.cbA += c.amount; } break;
         case 'peer': z.prIn += e.in; z.prOut += e.out; z.prN++; break;
         case 'conv': z.cvG += e.conv; z.cvA += e.amount; z.cvN++; break;
       }
@@ -242,9 +337,37 @@
   const KIND = {
     new: 'فروش طلای نو', exch: 'معاوضه', inst: 'فروش قسطی', pay: 'دریافت قسط',
     'used-buy': 'خرید دست دوم', 'used-sell': 'فروش دست دوم',
-    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده', upay: 'پرداخت به فروشنده',
+    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده', upay: 'پرداخت بعدی', 'coin-buy': 'خرید سکه',
     deliver: 'تحویل طلای قسطی', peer: 'حساب همکار', conv: 'تبدیل سود به آبشده'
   };
+
+  /* ---------- installment due date ---------- */
+  // Next installment: `every` months after the last payment (or the contract), unless a date was set by hand.
+  function nextDue(c) {
+    if (!c.every) return null;
+    const P = (c.payments || []).filter(p => !p.void);
+    const last = P.reduce((a, p) => (p.t > a ? p.t : a), c.t);
+    const set = c.next && c.next > last ? new Date(c.next) : null;
+    return set || addMonthsJ(last, c.every);
+  }
+
+  /* ---------- text messages ---------- */
+  // Fills {name} placeholders; unknown ones are left as they are.
+  const fillTpl = (tpl, v) => String(tpl || '').replace(/\{([^{}]+)\}/g, (m, k) => (v[k.trim()] != null ? String(v[k.trim()]) : m));
+
+  /* ---------- scale ---------- */
+  // Reads a weight from one line a digital scale sends, such as "ST,GS,+0012.345 g" or "N  +  12.35 g".
+  function parseScale(line) {
+    const s = toEn(line);
+    const nums = s.match(/[-+]?\s*\d+(?:[.,]\d+)?/g);
+    if (!nums) return null;
+    const pick = nums.find(n => /[.,]/.test(n)) || nums[0];
+    let w = parseFloat(pick.replace(/\s/g, '').replace(',', '.'));
+    if (!isFinite(w)) return null;
+    if (/\bct\b/i.test(s)) w *= 0.2;
+    else if (/\bkg\b/i.test(s)) w *= 1000;
+    return { w: Math.round(w * 1000) / 1000, stable: !/\bUS\b|unst|\?/i.test(s) };
+  }
 
   /* ---------- verification code ---------- */
   // The text that gets signed (HMAC in the main process) to make an invoice's verification code.
@@ -258,11 +381,12 @@
   };
 
   return {
-    toEn, num, fa, fy, f2, faD, fm, esc, words, MN, WD, jp, dS, tS, dL, dKey,
+    toEn, num, fa, fy, f2, faD, fm, esc, words, MN, WD, jp, dS, tS, dL, dKey, fromJ, addMonthsJ, parseJ, monthLen, daysBetween,
     normNid, normPhone, validNid, validMobile,
     rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
-    ZP, saleProfit, payProfit, tradeProfit, exchProfit, paidNow, txPaid, txDue, LEDGER, ledgerEntry, peerBalance,
+    ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, coinBook, owed, paidNow, txPaid, txDue, PM, pmOf,
+    LEDGER, ledgerEntry, peerBalance, nextDue, fillTpl, parseScale,
     events, aggregate, unconverted, KIND, signText, codeFromHex
   };
 });

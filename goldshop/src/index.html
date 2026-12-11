@@ -13,13 +13,18 @@
   <div class="top">
     <div class="sign"><h1 id="shopName">طلا و جواهر محمد علی‌زاده</h1><p class="clock"><span id="today"></span>، <span id="clock"></span></p></div>
     <div class="board" id="board" aria-live="polite"></div>
-    <button class="lock" id="lockBtn" aria-pressed="false" title="قیمت‌ها تا ثبت برگه‌ی بعدی ثابت می‌مانند">قفل قیمت‌ها</button>
+    <div class="hbtns">
+      <button class="lock" id="lockBtn" aria-pressed="false" title="قیمت‌ها تا ثبت برگه‌ی بعدی ثابت می‌مانند">قفل قیمت‌ها</button>
+      <button class="lock" id="mgrBtn" aria-pressed="false" hidden title="رمز مدیر: ابطال، قیمت و درصد، گزارش و تنظیمات">مدیر: قفل</button>
+      <button class="lock scale" id="scaleBtn" aria-pressed="false" hidden title="کلیک: وصل کردن ترازو، یا نوشتن وزن در خانه‌ی وزن (F8)">ترازو</button>
+    </div>
   </div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-v="sale">فروش طلای نو</button>
     <button role="tab" data-v="exch">معاوضه</button>
     <button role="tab" data-v="used">دست دوم</button>
     <button role="tab" data-v="melt">آبشده</button>
+    <button role="tab" data-v="coins">سکه</button>
     <button role="tab" data-v="inst">قسطی</button>
     <button role="tab" data-v="cust">مشتریان</button>
     <button role="tab" data-v="peers">همکاران</button>
@@ -33,11 +38,12 @@
 <section id="v-exch" hidden></section>
 <section id="v-used" hidden></section>
 <section id="v-melt" hidden></section>
+<section id="v-coins" hidden></section>
 
 <section id="v-inst" hidden>
   <div class="per">
     <div class="seg" id="iSeg"><button data-s="list" aria-pressed="true">قراردادها</button><button data-s="new" aria-pressed="false">قرارداد قسطی جدید</button></div>
-    <div class="row" id="iFilt"><input id="iQ" class="search" placeholder="جستجو: نام، کد ملی، شماره قرارداد" autocomplete="off"><select id="iSt" aria-label="وضعیت"><option value="open">باز</option><option value="ready">آماده تحویل</option><option value="dlv">تحویل‌شده</option><option value="all">همه</option></select></div>
+    <div class="row" id="iFilt"><input id="iQ" class="search" placeholder="جستجو: نام، کد ملی، شماره قرارداد" autocomplete="off"><select id="iSt" aria-label="وضعیت"><option value="open">باز</option><option value="ready">آماده تحویل</option><option value="late">قسط عقب‌افتاده</option><option value="dlv">تحویل‌شده</option><option value="all">همه</option></select></div>
   </div>
   <div id="instList"></div>
   <div id="instNew" hidden></div>
@@ -73,6 +79,7 @@
   <h2 class="t" id="rFind"></h2>
   <div id="kpis"></div>
   <div class="card conv" id="convBox"></div>
+  <div class="card cash" id="cashBox"></div>
   <div class="rep">
     <div class="chart"><h3>طلای فروخته‌شده و خریداری‌شده (گرم)</h3>
       <div class="lg"><span><i style="background:var(--wine)"></i>فروش، بالای خط</span><span><i style="background:var(--bar2)"></i>خرید، پایین خط</span></div>
@@ -111,9 +118,20 @@
         <label>پنجره‌ی چاپ<select id="sSilent"><option value="0">نشان بده (انتخاب چاپگر و کاغذ)</option><option value="1">نه، مستقیم چاپ کن</option></select></label></div>
         <p class="muted">برگه‌ها A5 عمودی هستند. اگر چاپ مستقیم را انتخاب کنید، کاغذ پیش‌فرض چاپگر را در ویندوز روی A5 بگذارید.</p>
       </div>
-      <div class="card"><h3>موجودی اول طلا</h3>
-        <label>موجودی طلای مغازه در روز شروع (گرم)<input id="sOpen" inputmode="decimal" dir="ltr"></label>
-        <p class="muted">گزارش «موجودی فعلی» از این عدد شروع می‌کند و هر خرید و فروش را به آن اضافه یا از آن کم می‌کند.</p>
+      <div class="card"><h3>موجودی اول و صندوق</h3>
+        <div class="two"><label>موجودی طلای مغازه در روز شروع (گرم)<input id="sOpen" inputmode="decimal" dir="ltr"></label>
+        <label>موجودی نقد صندوق در روز شروع (تومان)<input id="sCash0" inputmode="numeric" dir="ltr"></label></div>
+        <label>روش پرداخت پیش‌فرض در فرم‌ها<select id="sPmDef"><option value="cash">نقد</option><option value="pos">کارتخوان</option><option value="card">کارت به کارت</option><option value="chq">چک</option></select></label>
+        <p class="muted">گزارش «موجودی فعلی» از موجودی طلای روز شروع حساب می‌شود. صندوق هر روز از شمارش آخرین «بستن صندوق» شروع می‌کند؛ تا اولین بستن، از موجودی نقد بالا.</p>
+      </div>
+      <div class="card"><h3>رمز مدیر</h3>
+        <p class="muted" id="pinSt"></p>
+        <div class="two"><label id="pinOldL">رمز فعلی<input id="pinOld" type="password" inputmode="numeric" dir="ltr" autocomplete="off"></label>
+        <label>رمز تازه (۴ تا ۱۲ رقم)<input id="pinNew" type="password" inputmode="numeric" dir="ltr" autocomplete="off"></label></div>
+        <div class="two"><label>تکرار رمز تازه<input id="pinNew2" type="password" inputmode="numeric" dir="ltr" autocomplete="off"></label>
+        <label>قفل خودکار پس از<select id="sLockMin"><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="60">یک ساعت</option></select></label></div>
+        <div class="row"><button class="ghost" id="pinSave">گذاشتن رمز</button><button class="ghost" id="pinDel">برداشتن رمز</button></div>
+        <p class="muted">با رمز، فروشنده فاکتور صادر می‌کند ولی ابطال برگه، تغییر قیمت و درصد، گزارش و سود، و تنظیمات رمز می‌خواهد. «قفل خودکار» با دکمه‌ی ذخیره‌ی پایین صفحه ذخیره می‌شود.</p>
       </div>
     </div>
     <div>
@@ -123,9 +141,32 @@
         <label>به‌روزرسانی هر چند ثانیه<input id="sEvery" inputmode="numeric" dir="ltr"></label>
       </div>
       <div class="card"><h3>پشتیبان</h3>
-        <p class="muted">هر روز یک نسخه خودکار در پوشه‌ی داده ذخیره می‌شود. هفته‌ای یک بار هم روی فلش پشتیبان بگیرید.</p>
+        <p class="muted">هر روز یک نسخه خودکار در پوشه‌ی داده روی همین لپ‌تاپ ذخیره می‌شود.</p>
         <div class="row"><button class="ghost" id="bSave">پشتیبان روی فلش یا پوشه</button><button class="ghost" id="bRestore">بازگردانی از پشتیبان</button><button class="ghost" id="bOpen">باز کردن پوشه‌ی داده</button></div>
         <p class="muted" id="dataDir"></p>
+        <h4>پشتیبان خودکار بیرون از لپ‌تاپ</h4>
+        <p class="muted" id="b2St"></p>
+        <div class="row"><button class="ghost" id="b2Pick">انتخاب پوشه</button><button class="ghost" id="b2Run">همین حالا پشتیبان بگیر</button><button class="ghost" id="b2Off">خاموش کن</button></div>
+        <p class="muted">اگر Google Drive یا OneDrive روی لپ‌تاپ نصب است، پوشه‌ای از آن را انتخاب کنید تا پشتیبان‌ها به اینترنت هم برود. هر نیم ساعت کار و موقع بستن برنامه، نسخه‌ی همان روز به‌روز می‌شود؛ ۹۰ روز آخر نگه داشته می‌شود.</p>
+      </div>
+      <div class="card"><h3>ترازو</h3>
+        <label class="chk"><input type="checkbox" id="scOn"> ترازو به کامپیوتر وصل است (درگاه سریال یا USB)</label>
+        <div class="two"><label>سرعت درگاه (baud)<select id="scBaud"><option>1200</option><option>2400</option><option>4800</option><option>9600</option><option>19200</option><option>38400</option></select></label>
+        <label>دستور درخواست وزن<input id="scCmd" class="code" dir="ltr" autocomplete="off" placeholder="خالی: ترازو خودش می‌فرستد"></label></div>
+        <div class="row"><button class="ghost" id="scConnect">انتخاب درگاه و اتصال</button><span class="muted" id="scSt"></span></div>
+        <p class="muted">وزن ترازو بالای صفحه دیده می‌شود. در هر خانه‌ی وزن، دکمه‌ی ⚖ یا کلید F8 وزن را می‌نویسد. سرعت درگاه را از دفترچه‌ی ترازو بردارید.</p>
+      </div>
+      <div class="card"><h3>پیامک</h3>
+        <div class="two"><label>پنل پیامک<select id="smProv"><option value="">خاموش</option><option value="kavenegar">کاوه‌نگار</option><option value="smsir">SMS.ir</option><option value="url">آدرس دلخواه</option></select></label>
+        <label>شماره‌ی خط فرستنده<input id="smLine" dir="ltr" autocomplete="off"></label></div>
+        <label>کلید API پنل<input id="smKey" type="password" dir="ltr" autocomplete="off"></label>
+        <label id="smUrlL" hidden>آدرس ارسال (GET)<input id="smUrl" class="code" dir="ltr" autocomplete="off" placeholder="https://…?to={mobile}&amp;text={text}&amp;key={key}"></label>
+        <label>متن پیامک برگه‌ها<textarea id="smTpl1" rows="4"></textarea></label>
+        <label>متن یادآوری قسط<textarea id="smTpl2" rows="3"></textarea></label>
+        <p class="muted">جای‌نگه‌دارها: {shop} {name} {title} {no} {amount} {date} {code}؛ در یادآوری: {name} {no} {due} {rem} {payoff}</p>
+        <label class="chk"><input type="checkbox" id="smAuto"> بعد از ثبت هر برگه، پیامک خودکار برای مشتری فرستاده شود</label>
+        <div class="row"><input id="smTo" class="search sm" dir="ltr" inputmode="tel" placeholder="09…" autocomplete="off" aria-label="شماره برای پیامک آزمایشی"><button class="ghost" id="smTest">پیامک آزمایشی</button><span id="smRes" class="muted"></span></div>
+        <p class="muted" id="smLog"></p>
       </div>
     </div>
   </div>
@@ -138,7 +179,7 @@
 <datalist id="coinNames"><option value="تمام بهار آزادی"></option><option value="نیم سکه"></option><option value="ربع سکه"></option><option value="سکه گرمی"></option><option value="سکه پارسیان"></option></datalist>
 
 <dialog id="dv" class="dv" aria-labelledby="dvT">
-  <div class="dvbar"><b id="dvT"></b><div class="row"><button class="pri" id="dvPrint">چاپ</button><button class="ghost" id="dvPdf">ذخیره PDF</button><button class="ghost" id="dvClose">بستن</button></div></div>
+  <div class="dvbar"><b id="dvT"></b><div class="row"><button class="pri" id="dvPrint">چاپ</button><button class="ghost" id="dvPdf">ذخیره PDF</button><button class="ghost" id="dvSms" hidden>ارسال پیامک</button><button class="ghost" id="dvClose">بستن</button></div></div>
   <div class="dvbody"><div class="pv" id="dvPv"></div></div>
 </dialog>
 

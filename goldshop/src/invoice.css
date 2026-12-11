@@ -69,3 +69,15 @@
 .ib:has(>.dz) .isig{margin-top:2mm}
 .ib:has(>.dz) .isig div{min-height:11mm}
 .ib:has(>.dz) .icode{margin-top:1.2mm}
+/* statements: plain pages, one line per row */
+.sheet.st .ib{padding:12mm 12mm 11mm;line-height:1.45}
+.sheet.st .ih h1{font-size:16pt}
+.sheet.st .ic{margin:2.5mm 0}
+.stt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:7.6pt}
+.stt th{text-align:right;font-weight:700;border-bottom:.3mm solid #1d1418;padding:1mm 1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.97em}
+.stt td{border-bottom:.15mm solid #ddd;padding:.9mm 1.2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;height:5.6mm}
+.stt td.n{direction:ltr;text-align:right;text-overflow:clip}
+.stt td.er{text-align:center;color:#666;padding:4mm}
+.stmore{margin:auto 0 0;text-align:center;font-size:7.6pt;color:#555}
+.sheet.st .ix{margin-top:3mm}
+.sheet.st .isig{margin-top:auto;padding-top:4mm}
