@@ -222,37 +222,40 @@
   }
   const fitRo = new ResizeObserver(es => { for (const e of es) fit(e.target); });
   window.addEventListener('resize', () => { for (const el of document.querySelectorAll('.pv')) fit(el); });
-  // Draws a sheet into a preview box. The security layer is rebuilt only when the seed changes.
+  // Draws a sheet into a preview box, its writing made small enough to stay inside the frame.
+  // The security layer is rebuilt only when the seed changes.
   function paint(el, doc, opt) {
     if (!el.dataset.fit) { el.dataset.fit = '1'; fitRo.observe(el); }
+    el._pv = [doc, opt];
+    opt = Object.assign({}, opt, fitOf(doc, opt));
     const seed = doc.code || 'preview', ib = el.querySelector('.ib');
     if (ib && el.dataset.seed === seed) ib.innerHTML = Invoice.body(doc, S, opt);
     else { el.innerHTML = Invoice.sheet(doc, S, opt); el.dataset.seed = seed; }
   }
 
-  // A sheet that would run past one A5 page is drawn smaller so it fits on it.
+  // The writing is measured on an unscaled copy off screen (without the security layer, which does not move it).
+  // The print window measures again on its own, so paper is right even if the screen differs a little.
   const fitBox = document.createElement('div');
   fitBox.style.cssText = 'position:fixed;left:-4000px;top:0;visibility:hidden;pointer-events:none';
   document.body.append(fitBox);
-  function fitZoom(doc) {
-    fitBox.innerHTML = Invoice.sheet(doc, S, { copy: 'نسخه‌ی فروشگاه' });
-    const h = fitBox.querySelector('.ib').scrollHeight, H = SHEET_H;
+  function fitOf(doc, opt) {
+    fitBox.innerHTML = `<div class="sheet"><div class="ib">${Invoice.body(doc, S, opt)}</div></div>`;
+    const f = Invoice.fit(fitBox.firstElementChild) || { k: 1, tight: false };
     fitBox.innerHTML = '';
-    return h > H + 1 ? Math.max(0.6, Math.floor(H / h * 100) / 100) : 1;
+    return f;
   }
 
   // A statement (doc.stmt) runs over as many plain A5 pages as it needs; every other sheet is one page.
-  let vDoc = null, vZoom = 1;
+  let vDoc = null;
   const htmlOf = (doc, opt) => (doc.stmt ? Invoice.statement(doc, S, opt) : Invoice.sheet(doc, S, opt));
   function openViewer(doc, autoPrint) {
     vDoc = doc;
-    vZoom = doc.stmt ? 1 : fitZoom(doc);
     $('dvT').textContent = doc.stmt ? doc.title + '، ' + doc.cust.name : doc.title + '، شماره ' + fy(doc.no) + (doc.void ? '، باطل‌شده' : '');
     $('dvSms').hidden = !!doc.stmt || !smsOn() || !C.validMobile((doc.cust || {}).phone || '');
     if (!$('dv').open) $('dv').showModal();
     $('dvPv').dataset.seed = '';
     if (doc.stmt) { if (!$('dvPv').dataset.fit) { $('dvPv').dataset.fit = '1'; fitRo.observe($('dvPv')); } $('dvPv').innerHTML = htmlOf(doc, {}); }
-    else paint($('dvPv'), doc, { zoom: vZoom });
+    else paint($('dvPv'), doc, {});
     $('dv').querySelector('.dvbody').scrollTop = 0;
     if (autoPrint) printDoc(doc);
   }
@@ -262,7 +265,7 @@
     return n === 1 ? [''] : ['نسخه‌ی ' + (doc.whoLbl || 'خریدار'), 'نسخه‌ی فروشگاه', 'نسخه‌ی بایگانی'].slice(0, n);
   }
   async function printDoc(doc) {
-    const zoom = doc.stmt ? 1 : fitZoom(doc), html = copyLabels(doc).map(l => htmlOf(doc, l ? { copy: l, zoom } : { zoom })).join('');
+    const html = copyLabels(doc).map(l => htmlOf(doc, l ? { copy: l } : {})).join('');
     const r = await api.print({ html, silent: !!S.print.silent, copies: 1, deviceName: S.print.device || '' });
     if (r && r.ok) toast('برگه برای چاپ فرستاده شد.');
     else if (r && r.err && !/cancel/i.test(r.err)) toast('چاپ نشد: ' + r.err);
@@ -270,7 +273,7 @@
   $('dvPrint').onclick = () => vDoc && printDoc(vDoc);
   $('dvPdf').onclick = async () => {
     if (!vDoc) return;
-    const r = await api.pdf({ html: htmlOf(vDoc, { zoom: vZoom }), name: (vDoc.stmt ? 'صورت‌حساب-' + vDoc.cust.name : 'برگه-' + vDoc.no).replace(/[\\/:*?"<>|]/g, '-') });
+    const r = await api.pdf({ html: htmlOf(vDoc, {}), name: (vDoc.stmt ? 'صورت‌حساب-' + vDoc.cust.name : 'برگه-' + vDoc.no).replace(/[\\/:*?"<>|]/g, '-') });
     if (r.ok) toast('PDF ذخیره شد.');
     else if (!r.canceled) toast('ذخیره نشد: ' + r.err);
   };
@@ -2701,7 +2704,12 @@
     clock();
     setInterval(clock, 10000);
     show('sale');
-    document.fonts.ready.then(() => { moveInk(); requestAnimationFrame(() => document.body.classList.add('ready')); });
+    document.fonts.ready.then(() => {
+      moveInk();
+      requestAnimationFrame(() => document.body.classList.add('ready'));
+      // Sheets drawn before the fonts arrived were measured with the wrong letters.
+      for (const el of document.querySelectorAll('.pv')) if (el._pv && el.querySelector('.iz')) paint(el, ...el._pv);
+    });
     api.onPrices(v => { live = v || {}; pricesChanged(); });
     if (r.warn) await tell('توجه', `<p>${esc(r.warn)}</p>`);
     await expireManual(true);

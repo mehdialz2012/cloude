@@ -2,7 +2,7 @@
    doc = { title, no, t, code, whoLbl, cust:{name,nid,phone}, rows:[{name,sub,w,amount,neg,key}],
            sums:[[label,value]], total, totalLabel, extra:[[label,value]], table:{title,head,rows,more}, note, void }
    A row's w or amount may be null (shown as a dash); neg rows are subtracted (old gold in an exchange).
-   opt = { edit, empty, copy (a label such as «نسخه‌ی خریدار») } */
+   opt = { edit, empty, copy (a label such as «نسخه‌ی خریدار»), k, tight (from fit) } */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'), require('./guilloche.js'));
   else root.Invoice = factory(root.Core, root.Guilloche);
@@ -30,9 +30,8 @@
       : `<tr class="er"><td colspan="${ed ? 5 : 4}">${esc(opt.empty || 'هنوز ردیفی اضافه نشده.')}</td></tr>`;
     const contact = [S.addr ? `<p>${esc(S.addr)}</p>` : '', S.tel ? `<p>تلفن: <span class="ltr">${esc(C.faD(S.tel))}</span></p>` : ''].join('') || '<p class="miss">نشانی و تلفن را در تنظیمات بنویسید.</p>';
     const who = doc.whoLbl || 'خریدار';
-    // Long sheets (a contract with its payments) get tighter spacing so they stay on one A5 page.
-    const load = doc.rows.length + (doc.extra || []).length + (doc.sums || []).length + (doc.table && doc.table.rows.length ? doc.table.rows.length + 2 : 0) + (doc.note ? 2 : 0);
-    return (load > 9 ? '<i class="dz" hidden></i>' : '') + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>شماره ${doc.no ? C.fy(doc.no) : '—'}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
+    const k = opt.k > 0 && opt.k < 1 ? +opt.k : 0;
+    return `<div class="iz${opt.tight ? ' tight' : ''}"${k ? ` style="--k:${k}"` : ''}>` + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>شماره ${doc.no ? C.fy(doc.no) : '—'}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid)) || '—'}</b></div><div><span>تلفن همراه</span><b class="ltr">${esc(C.faD(doc.cust.phone)) || '—'}</b></div></div>` +
       `<table class="it"><thead><tr><th class="c">ردیف</th><th>شرح</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th>${ed ? '<th class="noprint"></th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` +
       (doc.sums && doc.sums.length ? `<div class="isum">${doc.sums.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : '') +
@@ -43,17 +42,43 @@
       (doc.note ? `<p class="inote2">${esc(doc.note)}</p>` : '') +
       `<div class="inote">${esc(S.foot)}</div>` +
       `<div class="isig"><div>امضا و مهر فروشگاه</div><div>امضای ${esc(who)}</div></div>` +
-      `<div class="icode"><div><span>کد اعتبار</span><b class="ltr">${doc.code ? esc(doc.code) : 'پس از ثبت'}</b></div><p>اصالت این برگه را با شماره و کد اعتبار در فروشگاه استعلام کنید.</p></div>` +
+      `<div class="icode"><div><span>کد اعتبار</span><b class="ltr">${doc.code ? esc(doc.code) : 'پس از ثبت'}</b></div><p>اصالت این برگه را با شماره و کد اعتبار در فروشگاه استعلام کنید.</p></div></div>` +
       (doc.void ? '<div class="void-stamp">باطل شد</div>' : '');
   }
 
   // Each sheet on a page gets its own clip ids, so several sheets can share a document.
   let n = 0;
-  // opt.zoom (below 1) shrinks the writing so a long sheet still fits on one page; the page itself keeps its size.
-  const sheet = (doc, S, opt) => {
-    const z = opt && opt.zoom > 0 && opt.zoom < 1 ? opt.zoom : 0;
-    return `<div class="sheet"><div class="sec">${sec(doc.code || 'preview', S.shop).replace(/__U__/g, '-' + (++n))}</div><div class="ib"${z ? ` style="zoom:${z};min-height:${(210 / z).toFixed(2)}mm"` : ''}>${body(doc, S, opt)}</div></div>`;
-  };
+  const sheet = (doc, S, opt) => `<div class="sheet"><div class="sec">${sec(doc.code || 'preview', S.shop).replace(/__U__/g, '-' + (++n))}</div><div class="ib">${body(doc, S, opt)}</div></div>`;
+
+  // Makes an invoice's writing fit inside the frame. At 12pt it usually does; when it does not, the spacing
+  // is tightened first, and then all of the writing is drawn smaller (--k), down to 45%.
+  // el is a .sheet in a document, drawn at its real size (not inside a scaled preview). Returns { k, tight }.
+  function fit(el, min) {
+    const iz = el && el.querySelector('.iz');
+    if (!iz) return null;
+    min = min || 0.45;
+    const cs = getComputedStyle(iz.parentElement), pad = p => parseFloat(cs[p]) || 0;
+    const parts = [iz, ...iz.querySelectorAll('*')].filter(e => !e.closest('.noprint'));
+    // Something is out when its box crosses the writing area, or its text runs past its own box.
+    const out = () => {
+      const s = el.getBoundingClientRect();
+      const L = s.left + pad('paddingLeft') - 0.5, R = s.right - pad('paddingRight') + 0.5, B = s.bottom - pad('paddingBottom') + 0.5;
+      return parts.some(e => {
+        const r = e.getBoundingClientRect();
+        if (!r.width && !r.height) return false;
+        return r.left < L || r.right > R || r.bottom > B || (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1);
+      });
+    };
+    const set = (k, tight) => { iz.style.setProperty('--k', String(k)); iz.classList.toggle('tight', tight); return !out(); };
+    if (set(1, false)) return { k: 1, tight: false };
+    if (set(1, true)) return { k: 1, tight: true };
+    if (!set(min, true)) return { k: min, tight: true };
+    let lo = min, hi = 1;
+    for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; if (set(m, true)) lo = m; else hi = m; }
+    const k = Math.floor(lo * 100) / 100;
+    set(k, true);
+    return { k, tight: true };
+  }
 
   // A statement: a long list on plain A5 pages (no security background), with the totals on the last page.
   // doc = { title, t, cust, whoLbl, head:[...], rows:[[...]], totals:[[label,value]], note, wide:[column index] }
@@ -87,5 +112,5 @@
       `</div></div>`).join('');
   }
 
-  return { body, sheet, sec, statement };
+  return { body, sheet, sec, statement, fit };
 });

@@ -239,7 +239,7 @@
       let db = null;
       try { db = JSON.parse(store.get(KEY)); } catch {}
       if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
-      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.3.1', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.3.2', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
     },
     async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
     sign,

@@ -239,7 +239,8 @@ async function renderSheet(html) {
   const w = new BrowserWindow({ show: false, width: 600, height: 850, webPreferences: { sandbox: true, contextIsolation: true, javascript: true } });
   w.on('closed', () => fs.unlink(file, () => {}));
   await w.loadFile(file);
-  await w.webContents.executeJavaScript('document.fonts.ready.then(() => true)');
+  // Each invoice is measured here, on the page that is printed, and its writing shrunk until it fits inside the frame.
+  await w.webContents.executeJavaScript('document.fonts.ready.then(() => { for (const s of document.querySelectorAll(".sheet")) Invoice.fit(s); return true; })');
   return w;
 }
 
