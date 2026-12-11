@@ -15,7 +15,7 @@
 .ic span{display:block;font-size:7.6pt;color:#6e5b62}
 .ic b{font-size:10pt;font-weight:700}
 .it{width:100%;border-collapse:collapse;font-size:9.5pt;background:rgba(255,255,255,.55)}
-.it th{background:rgba(243,233,236,.85);font-weight:700;text-align:right;padding:1.6mm 2mm;border-bottom:.3mm solid #cdb9bf;white-space:nowrap;font-size:8.5pt}
+.it th{background:rgba(246,242,243,.92);font-weight:700;text-align:right;padding:1.6mm 2mm;border-bottom:.3mm solid #cdb9bf;white-space:nowrap;font-size:8.5pt}
 .it td{padding:1.8mm 2mm;border-bottom:.2mm solid #e6dadd;vertical-align:top}
 .it td small{display:block;color:#6e5b62;font-size:7.8pt}
 .it .c{width:9mm;text-align:center}
@@ -30,7 +30,18 @@
 .ix dt{color:#5a464d}
 .ix dd{margin:0;font-weight:700;text-align:left;white-space:nowrap}
 .inote2{margin:2mm 0 0;font-size:8.3pt;color:#3a2a30;background:rgba(255,255,255,.85)}
-.inote{margin:auto 0 0;position:relative;top:0;border:.35mm solid #5c1428;border-radius:1.5mm;padding:2mm 3mm;font-weight:700;font-size:8.6pt;color:#5c1428;background:rgba(252,243,245,.95)}
+.inote{margin:auto 0 0;position:relative;top:0;border:.35mm solid #5c1428;border-radius:1.5mm;padding:2mm 3mm;font-weight:700;font-size:8.6pt;color:#5c1428;background:rgba(255,255,255,.95)}
+.isum{display:grid;gap:.4mm;margin-top:2mm;padding:1.5mm 2mm;font-size:9pt;background:rgba(255,255,255,.9)}
+.isum div{display:flex;justify-content:space-between;gap:4mm}
+.isum b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.it .neg td{color:#3a2a30}
+.ipt{margin-top:2mm;font-size:8pt;background:rgba(255,255,255,.9)}
+.ipt h4{margin:0 0 .8mm;font-size:8.5pt}
+.ipt table{width:100%;border-collapse:collapse}
+.ipt th{text-align:right;font-weight:700;border-bottom:.25mm solid #cdb9bf;padding:.6mm 1.5mm;white-space:nowrap}
+.ipt td{border-bottom:.15mm solid #e6dadd;padding:.6mm 1.5mm;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ipt p{margin:.6mm 0 0;color:#5a464d}
+.icopy{font-size:7.6pt;border:.25mm solid #5a464d;border-radius:1mm;padding:0 1.5mm;justify-self:end;color:#3a2a30}
 .isig{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:3.5mm;font-size:8pt;color:#5a464d}
 .isig div{border-top:.25mm dashed #9c868d;padding-top:1mm;min-height:16mm}
 .icode{display:flex;align-items:center;gap:4mm;margin-top:2mm;font-size:7.6pt;color:#5a464d;background:rgba(255,255,255,.88);border-radius:1.5mm}
@@ -41,3 +52,20 @@
 .void-stamp{position:absolute;top:70mm;left:20mm;right:20mm;text-align:center;font:400 46pt Lalezar,Vazirmatn;color:rgba(179,38,30,.35);transform:rotate(-18deg);border:1.5mm solid rgba(179,38,30,.35);border-radius:4mm}
 .rb{border:0;background:none;color:#9b2744;font:inherit;font-size:8pt;padding:.5mm 1mm;text-decoration:underline;cursor:pointer}
 @media print{.noprint{display:none!important}}
+/* tighter spacing for long sheets */
+.ib:has(>.dz){padding:11mm 14mm 10mm;line-height:1.45}
+.ib:has(>.dz) .ih{padding-bottom:1.8mm}
+.ib:has(>.dz) .ih h1{font-size:16pt}
+.ib:has(>.dz) .ic{margin:2mm 0;padding:1.3mm 3mm}
+.ib:has(>.dz) .it th{padding:1mm 2mm}
+.ib:has(>.dz) .it td{padding:1mm 2mm}
+.ib:has(>.dz) .itot{margin-top:1.5mm;padding-top:1.2mm}
+.ib:has(>.dz) .itot b{font-size:14pt}
+.ib:has(>.dz) .ix{gap:0 5mm;margin-top:1.5mm;padding:1.2mm 3mm;font-size:8.2pt}
+.ib:has(>.dz) .ipt{margin-top:1.5mm;font-size:7.6pt}
+.ib:has(>.dz) .ipt th,.ib:has(>.dz) .ipt td{padding:.35mm 1.5mm}
+.ib:has(>.dz) .inote2{margin-top:1.2mm;font-size:7.7pt;line-height:1.4}
+.ib:has(>.dz) .inote{padding:1.3mm 3mm;font-size:8pt}
+.ib:has(>.dz) .isig{margin-top:2mm}
+.ib:has(>.dz) .isig div{min-height:11mm}
+.ib:has(>.dz) .icode{margin-top:1.2mm}

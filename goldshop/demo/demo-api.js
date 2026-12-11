@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const C = window.Core;
-  const KEY = 'zar-demo-1';
+  const KEY = 'zar-demo-2';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -54,8 +54,8 @@
     ['علی حسینی', '273648195', '09381196420'], ['فاطمه رضایی', '361528947', '09126604187'], ['حمید نوری', '498216735', '09179932051']
   ];
   async function seed() {
-    const S = { profit: 7, tax: 2, melt: 1, usedBuy: 2, round: 1000 }, set = { profit: 7, tax: 2, round: 1000 };
-    const db = { meta: { version: 1, seq: 0, created: now() }, settings: { open: 850 }, customers: [], tx: [], inst: [], conv: [] };
+    const S = { profit: 7, tax: 2, melt: 1, usedBuy: 2, exch: 1, round: 1000 }, set = { profit: 7, tax: 2, round: 1000 };
+    const db = { meta: { version: 1, seq: 0, created: now() }, settings: { open: 850 }, customers: [], tx: [], inst: [], conv: [], peers: [], ledger: [] };
     let n = 0;
     const id = () => Date.now().toString(36) + (++n).toString(36) + Math.random().toString(36).slice(2, 6);
     const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
@@ -77,17 +77,36 @@
     const seen = (x, t) => { if (!x.t || x.t > t.toISOString()) x.t = t.toISOString(); };
     const priced = (items, p) => items.map(([name, w, wage, bw]) => { const it = { name, w, wage, bw }; return { ...it, amount: C.newAmount(it, p, S) }; });
 
-    async function sale(t, i, items) {
-      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), amount = sum(its, it => it.amount);
-      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr.n, pr.m, set, amount), set };
+    async function sale(t, i, items, coins) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), goldA = sum(its, it => it.amount);
+      const cs = (coins || []).map(([name, k, price]) => ({ name, n: k, price, amount: k * price }));
+      const amount = goldA + sum(cs, x => x.amount);
+      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr.n, pr.m, set, goldA), set };
+      if (cs.length) r.coins = cs;
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
     }
-    async function used(t, i, dir, desc, w) {
+    async function used(t, i, dir, desc, w, paid0) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy';
       const p = buy ? Math.round(pr.n * (1 - S.usedBuy / 100)) : pr.u, amount = C.usedAmount(w, p, S);
       const r = { id: id(), type: 'used', dir, cid: x.id, cust: c, desc, w, p, vp: pr.m, amount, pf: C.tradeProfit(buy ? w : 0, buy ? 0 : w, buy ? -amount : amount, pr.m) };
+      if (paid0 != null) { r.paid0 = paid0; r.pays = []; }
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
+      return r;
     }
+    function payLater(t, r, amount, note) { r.pays.push({ id: id(), t: t.toISOString(), amount, note }); }
+    async function exch(t, i, items, olds) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), pe = Math.round(pr.n * (1 - S.exch / 100));
+      const O = olds.map(([name, w]) => ({ name, w, amount: C.usedAmount(w, pe, S) }));
+      const aOut = sum(its, it => it.amount), aIn = sum(O, o => o.amount), wIn = sum(O, o => o.w);
+      const r = { id: id(), type: 'exch', cid: x.id, cust: c, items: its, olds: O, p: pr.n, pe, xpct: S.exch, set, w: sum(its, it => it.w), wIn, amountOut: aOut, amountIn: aIn, amount: aOut - aIn, vp: pr.m, pf: C.exchProfit(its, pr.n, pr.m, set, aOut, wIn, aIn) };
+      await stamp(r, t, c.nid, r.amount); seen(x, t); db.tx.push(r);
+    }
+    function peer(name, kind, phone, note, t) {
+      const p = { id: id(), name, kind, phone, note, t: t.toISOString() };
+      db.peers.push(p);
+      return p;
+    }
+    function ledger(t, p, type, v, note) { db.ledger.push({ id: id(), pid: p.id, t: t.toISOString(), type, v, ...C.ledgerEntry(type, v), note: note || '' }); }
     async function melt(t, i, dir, w, ayar) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy', g = C.w750(w, ayar);
       const amount = C.meltAmount(w, ayar, S.melt, dir, pr.m, S);
@@ -135,15 +154,32 @@
     await pay(at(8, 11, 30), c3, 20000000);
     await used(at(7, 18, 10), 0, 'sell', 'انگشتر دست دوم', 2.35);
     await pay(at(6, 10, 25), c1, 40000000);
+    await sale(at(6, 12, 40), 3, [['آویز', 1.8, 15, 8]], [['ربع سکه', 2, 28500000]]);
     await pay(at(5, 15, 40), c3, 'all');
     await deliver(at(4, 12, 50), c3);
+    await exch(at(4, 16, 30), 1, [['النگو', 9.6, 12, 7]], [['النگوی کهنه', 8.2], ['انگشتر کهنه', 1.9]]);
     await sale(at(3, 14, 0), 4, [['گردنبند', 8.75, 13, 7]]);
     await pay(at(3, 17, 15), c2, 'all');
+    const u1 = await used(at(3, 17, 50), 4, 'buy', 'سرویس کهنه', 14.3, 80000000);
     await melt(at(2, 11, 15), 3, 'sell', 12, 750);
+    payLater(at(1, 10, 15), u1, 50000000, 'کارت به کارت');
     await sale(at(1, 17, 5), 2, [['انگشتر نگین‌دار', 3.42, 18, 10]]);
     await sale(ago(150, 0), 5, [['النگو', 2, 12, 6]]);
     await used(ago(95, 1), 3, 'buy', 'گوشواره‌ی شکسته', 3.1);
-    await pay(ago(30, 2), c1, 25000000);
+    await used(ago(60, 2), 5, 'buy', 'زنجیر پاره', 4.05, 20000000);
+    await exch(ago(45, 3), 0, [['انگشتر', 2.6, 18, 10]], [['حلقه کهنه', 2.1]]);
+    await pay(ago(30, 4), c1, 25000000);
+    // A customer with her own percentage, and two colleagues with their accounts.
+    db.customers.find(x => x.nid === nid(PEOPLE[3][1])).pct = { profit: 5 };
+    const b1 = peer('بنکداری طلوع', 'بنکدار', '02155667788', 'بازار بزرگ، سرای طلا', at(20, 9, 0));
+    const b2 = peer('طلافروشی امید', 'همکار', '09121119988', '', at(18, 9, 0));
+    ledger(at(18, 10, 0), b1, 'open', { g: -20, m: 0 }, 'مانده از قبل');
+    ledger(at(12, 11, 0), b1, 'getGoods', { w: 64.5, wage: 3, wm: 4500000 }, 'فاکتور ۲۱۴');
+    ledger(at(9, 12, 10), b1, 'giveGold', { w: 4 }, 'آبشده');
+    ledger(at(5, 13, 0), b1, 'payForGold', { w: 30, price: pricesAgo(5).m }, '');
+    ledger(at(5, 13, 5), b1, 'giveMoney', { amt: 4500000 }, 'اجرت فاکتور ۲۱۴');
+    ledger(at(8, 16, 0), b2, 'giveGoods', { w: 6.2, wage: 0, wm: 0 }, 'امانی');
+    ledger(at(2, 17, 30), b2, 'getForGold', { w: 2.7, price: pricesAgo(2).m }, 'تسویه‌ی بخشی از جنس امانی');
     return db;
   }
   const isDb = d => d && d.meta && Array.isArray(d.tx) && Array.isArray(d.customers) && Array.isArray(d.inst);

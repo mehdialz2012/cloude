@@ -1,5 +1,6 @@
 /* Security background for printed invoices, in the manner of cheques and banknotes:
    a woven guilloche border, a central rosette, fine pantograph lines and microtext.
+   Kept light and sparse: invoices go to a black-and-white printer, and the text must stay clear.
    The pattern is derived from a seed (the invoice's verification code), so every
    invoice carries its own pattern and a photocopy or a re-made sheet is easy to spot. */
 (function (root, factory) {
@@ -71,8 +72,8 @@
 
     // Woven border: two families of closed waves around the sheet.
     const fams = [
-      { c: wine, n: 6, k1: 60 + Math.floor(R() * 20), k2: 11 + Math.floor(R() * 6), w: .11 },
-      { c: gold, n: 6, k1: 47 + Math.floor(R() * 20), k2: 7 + Math.floor(R() * 6), w: .1 }
+      { c: wine, n: 3, k1: 52 + Math.floor(R() * 16), k2: 11 + Math.floor(R() * 6), w: .09 },
+      { c: gold, n: 3, k1: 41 + Math.floor(R() * 16), k2: 7 + Math.floor(R() * 6), w: .09 }
     ];
     const amp = band * .46;
     for (const f of fams) {
@@ -85,32 +86,31 @@
           const [x, y, nx, ny] = at(s);
           pts.push(r1(x + nx * off) + ',' + r1(y + ny * off));
         }
-        svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="${f.c}" stroke-width="${f.w}" stroke-opacity=".8"/>`;
+        svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="${f.c}" stroke-width="${f.w}" stroke-opacity=".38"/>`;
       }
     }
     // Hairline frame on both edges of the band.
-    for (const e of [m, m + band]) svg += `<rect x="${e}" y="${e}" width="${W - 2 * e}" height="${H - 2 * e}" rx="${e === m ? rc + band / 2 : Math.max(1, rc - band / 2)}" fill="none" stroke="${wine}" stroke-width=".18"/>`;
+    for (const e of [m, m + band]) svg += `<rect x="${e}" y="${e}" width="${W - 2 * e}" height="${H - 2 * e}" rx="${e === m ? rc + band / 2 : Math.max(1, rc - band / 2)}" fill="none" stroke="${wine}" stroke-width=".14" stroke-opacity=".45"/>`;
 
     // Fine pantograph lines over the writing area.
     const x0 = m + band + 1.2, x1 = W - x0, y0 = m + band + 1.2, y1 = H - y0;
     const lam = 9 + R() * 6, phs = R() * 6;
     let bg = '';
-    for (let y = y0 + 1.5; y < y1; y += 2.6) {
+    for (let y = y0 + 2.5; y < y1; y += 5.2) {
       const pts = [];
       for (let x = x0; x <= x1 + .01; x += 2) pts.push(r1(x) + ',' + r1(y + .55 * Math.sin(2 * Math.PI * x / lam + phs + y * .21)));
       bg += `<polyline points="${pts.join(' ')}"/>`;
     }
-    svg += `<g fill="none" stroke="${gold}" stroke-width=".07" stroke-opacity=".45">${bg}</g>`;
+    svg += `<g fill="none" stroke="${gold}" stroke-width=".06" stroke-opacity=".22">${bg}</g>`;
 
     // Central rosette, unique per seed.
     const RR = [96, 100, 105, 112, 120][Math.floor(R() * 5)];
     const rr = [29, 31, 37, 41, 43, 47][Math.floor(R() * 6)];
     const cx = W / 2, cy = H * .54, rad = 36;
     svg += `<g fill="none" stroke-width=".09">`;
-    svg += `<polyline points="${rosette(cx, cy, rad, RR, rr, rr * (.75 + R() * .3), R() * 6, 90)}" stroke="${gold}" stroke-opacity=".38"/>`;
-    svg += `<polyline points="${rosette(cx, cy, rad * .62, RR - 9, rr + 4, (rr + 4) * .8, R() * 6, 70)}" stroke="${wine}" stroke-opacity=".22"/>`;
-    // A small inner rosette fills the centre that the larger curves leave open.
-    svg += `<polyline points="${rosette(cx, cy, rad * .3, 64, [17, 19, 23][Math.floor(R() * 3)], 40, R() * 6, 60)}" stroke="${gold}" stroke-opacity=".32"/>`;
+    svg += `<polyline points="${rosette(cx, cy, rad, RR, rr, rr * (.75 + R() * .3), R() * 6, 90)}" stroke="${gold}" stroke-opacity=".2"/>`;
+    // A small inner rosette fills the centre that the larger curve leaves open.
+    svg += `<polyline points="${rosette(cx, cy, rad * .3, 64, [17, 19, 23][Math.floor(R() * 3)], 40, R() * 6, 60)}" stroke="${wine}" stroke-opacity=".14"/>`;
     svg += `</g>`;
 
     // Microtext on the inner edge of the band: reads as a line, legible under a loupe.
@@ -118,7 +118,7 @@
     const run = (txt + ' • ').repeat(Math.ceil(480 / Math.max(8, txt.length + 3)));
     const fs = 1.15, ins = m + band + .25, u = o.uid || '0';
     svg += `<defs><clipPath id="mc${u}"><rect x="${ins}" y="0" width="${W - 2 * ins}" height="${H}"/></clipPath><clipPath id="mv${u}"><rect x="0" y="${ins}" width="${W}" height="${H - 2 * ins}"/></clipPath></defs>`;
-    svg += `<g font-family="Vazirmatn,Tahoma,sans-serif" font-size="${fs}" fill="${wine}" fill-opacity=".85">`;
+    svg += `<g font-family="Vazirmatn,Tahoma,sans-serif" font-size="${fs}" fill="${wine}" fill-opacity=".5">`;
     svg += `<text clip-path="url(#mc${u})" x="${W - ins}" y="${ins + fs}" direction="rtl" text-anchor="start">${run}</text>`;
     svg += `<text clip-path="url(#mc${u})" x="${W - ins}" y="${H - ins - .25}" direction="rtl" text-anchor="start">${run}</text>`;
     svg += `<g clip-path="url(#mv${u})"><text transform="translate(${ins + fs},${ins}) rotate(90)" direction="rtl" text-anchor="end">${run}</text>`;

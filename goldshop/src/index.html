@@ -17,10 +17,12 @@
   </div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-v="sale">فروش طلای نو</button>
+    <button role="tab" data-v="exch">معاوضه</button>
     <button role="tab" data-v="used">دست دوم</button>
     <button role="tab" data-v="melt">آبشده</button>
     <button role="tab" data-v="inst">قسطی</button>
     <button role="tab" data-v="cust">مشتریان</button>
+    <button role="tab" data-v="peers">همکاران</button>
     <button role="tab" data-v="reports">گزارش</button>
     <button role="tab" data-v="setup">تنظیمات</button>
   </nav>
@@ -28,6 +30,7 @@
 
 <main>
 <section id="v-sale"></section>
+<section id="v-exch" hidden></section>
 <section id="v-used" hidden></section>
 <section id="v-melt" hidden></section>
 
@@ -44,7 +47,7 @@
   <div id="custList">
     <div class="split">
       <div>
-        <div class="per"><input id="cQ" class="search" placeholder="جستجو: نام، کد ملی یا شماره همراه" autocomplete="off"><span class="muted" id="cCount"></span></div>
+        <div class="per"><input id="cQ" class="search big" placeholder="🔍 جستجوی مشتری: نام، کد ملی یا شماره همراه" autocomplete="off" aria-label="جستجوی مشتری"><span class="muted" id="cCount"></span></div>
         <div class="card"><div class="scroll"><table class="lt"><thead><tr><th>نام</th><th>کد ملی</th><th>تلفن همراه</th><th>معامله</th><th>آخرین</th><th>بدهی قسطی</th></tr></thead><tbody id="cBody"></tbody></table></div></div>
       </div>
       <div>
@@ -59,6 +62,8 @@
   </div>
   <div id="custProf" hidden></div>
 </section>
+
+<section id="v-peers" hidden></section>
 
 <section id="v-reports" hidden>
   <div class="per">
@@ -78,7 +83,7 @@
       <p id="howEx"></p>
     </div>
   </div>
-  <div class="card mt"><div class="cardhd"><h3>معامله‌ها <span class="muted" id="rCount"></span></h3><button class="ghost" id="rCsv">خروجی اکسل (CSV)</button></div>
+  <div class="card mt"><div class="cardhd"><h3>معامله‌ها <span class="muted" id="rCount"></span></h3><div class="row"><input id="rQ" class="search sm" placeholder="جستجو: نام، شرح، شماره" autocomplete="off" aria-label="جستجو در معامله‌ها"><button class="ghost" id="rCsv">خروجی اکسل (CSV)</button></div></div>
     <div class="scroll"><table class="lt"><thead><tr><th>زمان</th><th>شماره</th><th>نوع</th><th>طرف معامله</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th><th>سود (تومان)</th></tr></thead><tbody id="rBody"></tbody></table></div>
   </div>
 </section>
@@ -97,12 +102,12 @@
       <div class="card"><h3>درصدهای ثابت</h3>
         <div class="two"><label>درصد ثابت اول (سود) ٪<input id="sProfit" inputmode="decimal" dir="ltr"></label><label>درصد ثابت دوم (مالیات) ٪<input id="sTax" inputmode="decimal" dir="ltr"></label></div>
         <div class="two"><label>سود آبشده، ٪ وزن<input id="sMelt" inputmode="decimal" dir="ltr"></label><label>خرید دست دوم، ٪ کمتر از طلای نو<input id="sUsedBuy" inputmode="decimal" dir="ltr"></label></div>
-        <div class="two"><label>گرد کردن مبلغ<select id="sRound"><option value="0">گرد نشود</option><option value="1000">به هزار تومان</option><option value="10000">به ده هزار تومان</option><option value="100000">به صد هزار تومان</option></select></label></div>
-        <p class="muted">فروش نو: (وزن + اجرت٪ + درصد اول + درصد دوم) × قیمت گرم. خرید دست دوم: قیمت طلای نو منهای درصد بالا؛ فروش دست دوم از API یا دستی. هیچ‌کدام از این درصدها روی فاکتور چاپ نمی‌شود.</p>
+        <div class="two"><label>معاوضه، ٪ کمتر از طلای نو<input id="sExch" inputmode="decimal" dir="ltr"></label><label>گرد کردن مبلغ<select id="sRound"><option value="0">گرد نشود</option><option value="1000">به هزار تومان</option><option value="10000">به ده هزار تومان</option><option value="100000">به صد هزار تومان</option></select></label></div>
+        <p class="muted">فروش نو: (وزن + اجرت٪ + درصد اول + درصد دوم) × قیمت گرم. خرید دست دوم: قیمت طلای نو منهای درصد بالا؛ فروش دست دوم از API یا دستی. معاوضه: طلای کهنه به قیمت طلای نو منهای درصد معاوضه. هیچ‌کدام از این درصدها روی فاکتور چاپ نمی‌شود. این‌ها پیش‌فرض‌اند: برای هر مشتری در فرم یا پرونده‌اش می‌توانید درصد ویژه بگذارید.</p>
       </div>
       <div class="card"><h3>چاپ</h3>
         <label>چاپگر<select id="sPrinter"><option value="">چاپگر پیش‌فرض ویندوز</option></select></label>
-        <div class="two"><label>تعداد نسخه<select id="sCopies"><option value="1">یک نسخه</option><option value="2">دو نسخه</option></select></label>
+        <div class="two"><label>تعداد نسخه<select id="sCopies"><option value="1">یک نسخه</option><option value="2">دو نسخه (خریدار و فروشگاه)</option><option value="3">سه نسخه</option></select></label>
         <label>پنجره‌ی چاپ<select id="sSilent"><option value="0">نشان بده (انتخاب چاپگر و کاغذ)</option><option value="1">نه، مستقیم چاپ کن</option></select></label></div>
         <p class="muted">برگه‌ها A5 عمودی هستند. اگر چاپ مستقیم را انتخاب کنید، کاغذ پیش‌فرض چاپگر را در ویندوز روی A5 بگذارید.</p>
       </div>
@@ -130,6 +135,7 @@
 
 <datalist id="itemNames"></datalist>
 <datalist id="custDL"></datalist>
+<datalist id="coinNames"><option value="تمام بهار آزادی"></option><option value="نیم سکه"></option><option value="ربع سکه"></option><option value="سکه گرمی"></option><option value="سکه پارسیان"></option></datalist>
 
 <dialog id="dv" class="dv" aria-labelledby="dvT">
   <div class="dvbar"><b id="dvT"></b><div class="row"><button class="pri" id="dvPrint">چاپ</button><button class="ghost" id="dvPdf">ذخیره PDF</button><button class="ghost" id="dvClose">بستن</button></div></div>

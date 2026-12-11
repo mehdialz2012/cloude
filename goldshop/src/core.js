@@ -107,7 +107,8 @@
   /* ---------- profit ---------- */
   // Profit is measured against melted gold: money and gold the shop received, minus money and
   // gold it gave, with gold valued at vp (the melted-gold price per gram at that moment).
-  const ZP = () => ({ total: 0, wage: 0, bw: 0, p7: 0, p2: 0, diff: 0, other: 0 });
+  const ZP = () => ({ total: 0, wage: 0, bw: 0, p7: 0, p2: 0, diff: 0, trade: 0, other: 0 });
+  const addZ = (a, b) => { const z = ZP(); for (const k of Object.keys(z)) z[k] = (a[k] || 0) + (b[k] || 0); return z; };
   // Selling pieces of new gold for `amount` at board price p. The profit is split into the wage
   // (bw = the wholesaler's part of it, which is not the shop's profit), the shop's two fixed
   // percentages, the gap between the board price and the melted price, and rounding.
@@ -132,20 +133,54 @@
     return saleProfit(c.items.map(it => ({ ...it, w: it.w * g / W })), p, vp, c.set || { profit: 0, tax: 0 }, amount);
   }
   // Buying or selling gold by weight: cash is + received / − paid.
-  const tradeProfit = (gIn, gOut, cash, vp) => { const z = ZP(); z.total = z.other = cash + (gIn - gOut) * vp; return z; };
+  const tradeProfit = (gIn, gOut, cash, vp) => { const z = ZP(); z.total = z.trade = cash + (gIn - gOut) * vp; return z; };
+  // Exchange: new pieces sold as in a sale, old gold taken in at the exchange price, on one invoice.
+  const exchProfit = (items, p, vp, s, amountOut, wIn, amountIn) => addZ(saleProfit(items, p, vp, s, amountOut), tradeProfit(wIn, 0, -amountIn, vp));
+
+  /* ---------- money owed to sellers ---------- */
+  // A purchase can be paid in part on the day and the rest later; paid0 is what was paid on the day.
+  const paidNow = x => (x.paid0 == null ? x.amount : x.paid0);
+  const txPaid = x => paidNow(x) + (x.pays || []).filter(p => !p.void).reduce((a, p) => a + p.amount, 0);
+  const txDue = x => (x.void || x.dir !== 'buy' ? 0 : Math.max(0, x.amount - txPaid(x)));
+
+  /* ---------- colleagues and wholesalers ---------- */
+  // Each entry changes the balance with the colleague (g grams, m toman; + = they owe the shop)
+  // and moves gold or cash in or out of the shop. wage is a percentage of the weight, in gold.
+  const LEDGER = {
+    getGoods: { label: 'دریافت جنس از همکار', f: ['w', 'wage', 'wm'], calc: v => ({ g: -v.w * (1 + v.wage / 100), m: -v.wm, gin: v.w }) },
+    giveGoods: { label: 'دادن جنس به همکار', f: ['w', 'wage', 'wm'], calc: v => ({ g: v.w * (1 + v.wage / 100), m: v.wm, gout: v.w }) },
+    getGold: { label: 'دریافت طلا یا آبشده', f: ['w'], calc: v => ({ g: -v.w, gin: v.w }) },
+    giveGold: { label: 'دادن طلا یا آبشده', f: ['w'], calc: v => ({ g: v.w, gout: v.w }) },
+    getMoney: { label: 'دریافت پول', f: ['amt'], calc: v => ({ m: -v.amt, cash: v.amt }) },
+    giveMoney: { label: 'پرداخت پول', f: ['amt'], calc: v => ({ m: v.amt, cash: -v.amt }) },
+    payForGold: { label: 'پرداخت پول بابت طلا (تسویه‌ی ریالی)', f: ['w', 'price'], calc: v => ({ g: v.w, cash: -Math.round(v.w * v.price) }) },
+    getForGold: { label: 'دریافت پول بابت طلا (تسویه‌ی ریالی)', f: ['w', 'price'], calc: v => ({ g: -v.w, cash: Math.round(v.w * v.price) }) },
+    open: { label: 'مانده‌ی اول حساب', f: ['g', 'm'], calc: v => ({ g: v.g, m: v.m }) }
+  };
+  function ledgerEntry(type, v) {
+    const d = LEDGER[type], vals = { w: 0, wage: 0, wm: 0, amt: 0, price: 0, g: 0, m: 0, ...v };
+    return { g: 0, m: 0, gin: 0, gout: 0, cash: 0, ...d.calc(vals) };
+  }
+  const peerBalance = (db, pid) => (db.ledger || []).filter(e => e.pid === pid && !e.void).reduce((a, e) => ({ g: a.g + e.g, m: a.m + e.m }), { g: 0, m: 0 });
 
   /* ---------- events for reports ---------- */
-  // Flattens sales, purchases, installment contracts, payments and handovers, and profit
-  // conversions into one event list. out/in are grams leaving/entering the shop (750 basis),
-  // cash is toman (+ received, − paid), pf is the profit, conv the grams of gold added.
+  // Flattens sales, purchases and later payments to sellers, exchanges, installment contracts,
+  // payments and handovers, colleague entries and profit conversions into one event list.
+  // out/in are grams leaving/entering the shop (750 basis), cash is toman (+ received, − paid),
+  // pf is the profit, conv the grams of gold added.
   function events(db) {
     const E = [], Z = ZP();
     const ev = o => E.push({ out: 0, in: 0, cash: 0, amount: 0, w: 0, pf: Z, conv: 0, ...o });
     for (const x of db.tx || []) {
       if (x.void) continue;
+      if (x.type === 'exch') {
+        ev({ kind: 'exch', t: x.t, no: x.no, ref: x, cid: x.cid, out: x.w, in: x.wIn, cash: x.amount, amount: x.amount, w: x.w, pf: x.pf || Z });
+        continue;
+      }
       const sell = x.type === 'new' || x.dir === 'sell';
       const g = x.type === 'melt' ? x.w750 : x.w;
-      ev({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -x.amount, amount: x.amount, w: x.w, pf: x.pf || Z });
+      ev({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z });
+      for (const p of x.pays || []) if (!p.void) ev({ kind: 'upay', t: p.t, no: 0, ref: p, tx: x, cid: x.cid, cash: -p.amount, amount: p.amount });
     }
     for (const c of db.inst || []) {
       if (c.void) continue;
@@ -158,6 +193,11 @@
       }
       for (const d of c.dlv || []) if (!d.void) ev({ kind: 'deliver', t: d.t, no: d.no, ref: d, contract: c, cid: c.cid, out: w, w });
     }
+    const peers = new Map((db.peers || []).map(p => [p.id, p]));
+    for (const e of db.ledger || []) {
+      if (e.void) continue;
+      ev({ kind: 'peer', t: e.t, no: 0, ref: e, peer: peers.get(e.pid) || {}, cid: null, in: e.gin, out: e.gout, cash: e.cash, amount: Math.abs(e.cash), w: e.gin || e.gout || Math.abs(e.g) });
+    }
     for (const v of db.conv || []) {
       if (v.void) continue;
       ev({ kind: 'conv', t: v.t, no: 0, ref: v, cid: null, in: v.stock ? v.grams : 0, cash: v.stock ? -v.amount : 0, amount: v.amount, w: v.grams, conv: v.grams });
@@ -167,12 +207,20 @@
   }
 
   function aggregate(E) {
-    const z = { out: 0, in: 0, cash: 0, n: E.length, nW: 0, nA: 0, nN: 0, iW: 0, iA: 0, iN: 0, payA: 0, payG: 0, dW: 0, dN: 0, uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, ...ZP() };
+    const z = {
+      out: 0, in: 0, cash: 0, n: E.length, nW: 0, nA: 0, nN: 0, cN: 0, cA: 0, iW: 0, iA: 0, iN: 0, payA: 0, payG: 0, dW: 0, dN: 0,
+      uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, upA: 0, upN: 0, xN: 0, xW: 0, xI: 0, xA: 0, prIn: 0, prOut: 0, prN: 0,
+      cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, ...ZP()
+    };
     for (const e of E) {
       z.out += e.out; z.in += e.in; z.cash += e.cash;
       for (const k of Object.keys(e.pf)) z[k] += e.pf[k];
       switch (e.kind) {
-        case 'new': z.nW += e.w; z.nA += e.amount; z.nN++; z.pNew += e.pf.total; break;
+        case 'new':
+          z.nW += e.w; z.nA += e.amount; z.nN++; z.pNew += e.pf.total;
+          for (const c of e.ref.coins || []) { z.cN += c.n; z.cA += c.amount; }
+          break;
+        case 'exch': z.xN++; z.xW += e.out; z.xI += e.in; z.xA += e.amount; z.pExch += e.pf.total; break;
         case 'inst': z.iW += e.w; z.iA += e.amount; z.iN++; break;
         case 'pay': z.payA += e.amount; z.payG += e.grams; z.pInst += e.pf.total; break;
         case 'deliver': z.dW += e.w; z.dN++; break;
@@ -180,6 +228,8 @@
         case 'used-sell': z.uS += e.w; z.uSA += e.amount; z.pUsed += e.pf.total; break;
         case 'melt-buy': z.mB += e.in; z.mBA += e.amount; z.pMelt += e.pf.total; break;
         case 'melt-sell': z.mS += e.out; z.mSA += e.amount; z.pMelt += e.pf.total; break;
+        case 'upay': z.upA += e.amount; z.upN++; break;
+        case 'peer': z.prIn += e.in; z.prOut += e.out; z.prN++; break;
         case 'conv': z.cvG += e.conv; z.cvA += e.amount; z.cvN++; break;
       }
     }
@@ -190,10 +240,10 @@
   const unconverted = db => events(db).reduce((a, e) => a + e.pf.total - (e.kind === 'conv' ? e.amount : 0), 0);
 
   const KIND = {
-    new: 'فروش طلای نو', inst: 'فروش قسطی', pay: 'دریافت قسط',
+    new: 'فروش طلای نو', exch: 'معاوضه', inst: 'فروش قسطی', pay: 'دریافت قسط',
     'used-buy': 'خرید دست دوم', 'used-sell': 'فروش دست دوم',
-    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده',
-    deliver: 'تحویل طلای قسطی', conv: 'تبدیل سود به آبشده'
+    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده', upay: 'پرداخت به فروشنده',
+    deliver: 'تحویل طلای قسطی', peer: 'حساب همکار', conv: 'تبدیل سود به آبشده'
   };
 
   /* ---------- verification code ---------- */
@@ -212,6 +262,7 @@
     normNid, normPhone, validNid, validMobile,
     rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
-    ZP, saleProfit, payProfit, tradeProfit, events, aggregate, unconverted, KIND, signText, codeFromHex
+    ZP, saleProfit, payProfit, tradeProfit, exchProfit, paidNow, txPaid, txDue, LEDGER, ledgerEntry, peerBalance,
+    events, aggregate, unconverted, KIND, signText, codeFromHex
   };
 });

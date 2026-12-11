@@ -149,3 +149,38 @@ test('verification code format', () => {
   assert.match(code, /^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
   assert.equal(C.signText({ no: 12, t: '2026-12-01T10:00:00.000Z', nid: '۰۰۸۴۵۷۵۹۴۸', amount: 1000.4 }), '12|2026-12-01T10:00:00.000Z|0084575948|1000');
 });
+
+test('exchange: new pieces sold, old gold taken in, on one invoice', () => {
+  const s = { profit: 7, tax: 2, round: 1000 }, p = 11e6, vp = 10.9e6, pe = p * 0.99;
+  const items = [{ name: 'النگو', w: 5, wage: 12, bw: 6 }];
+  const out = C.newAmount(items[0], p, s), inn = C.usedAmount(4, pe, s);
+  const z = C.exchProfit(items, p, vp, s, out, 4, inn);
+  // profit = (money for the new gold − its value) + (value of the old gold − what it was credited)
+  assert.ok(Math.abs(z.total - ((out - 5 * vp) + (4 * vp - inn))) < 1e-6);
+  assert.ok(Math.abs(z.trade - (4 * vp - inn)) < 1e-6);
+  assert.ok(Math.abs(z.wage + z.p7 + z.p2 + z.diff + z.trade + z.other - z.total) < 1e-6);
+});
+
+test('purchases paid later and colleague accounts', () => {
+  const x = { type: 'used', dir: 'buy', t: '2026-12-01T10:00:00Z', w: 5, amount: 50e6, paid0: 20e6, pays: [{ t: '2026-12-03T10:00:00Z', amount: 10e6 }, { t: '2026-12-03T11:00:00Z', amount: 5e6, void: true }] };
+  assert.equal(C.txDue(x), 20e6);
+  assert.equal(C.txDue({ ...x, paid0: undefined }), 0);
+  const e1 = C.ledgerEntry('getGoods', { w: 10, wage: 5, wm: 0 });
+  assert.ok(Math.abs(e1.g + 10.5) < 1e-9);
+  assert.equal(e1.gin, 10);
+  const e2 = C.ledgerEntry('payForGold', { w: 2, price: 10e6 });
+  assert.deepEqual([e2.g, e2.cash], [2, -20e6]);
+  const db = {
+    tx: [x, { type: 'new', t: '2026-12-02T10:00:00Z', w: 3, amount: 40e6, coins: [{ n: 2, amount: 6e6 }] },
+      { type: 'exch', t: '2026-12-02T11:00:00Z', w: 5, wIn: 4, amount: 25e6 }],
+    peers: [{ id: 'p1', name: 'بنکدار' }],
+    ledger: [{ pid: 'p1', t: '2026-12-04T10:00:00Z', ...e1 }, { pid: 'p1', t: '2026-12-04T11:00:00Z', ...e2 }]
+  };
+  const z = C.aggregate(C.events(db));
+  assert.equal(z.cash, -20e6 - 10e6 + 40e6 + 25e6 - 20e6);
+  assert.equal(z.out, 3 + 5);
+  assert.equal(z.in, 5 + 4 + 10);
+  assert.deepEqual([z.cN, z.cA, z.xN, z.upA], [2, 6e6, 1, 10e6]);
+  const b = C.peerBalance(db, 'p1');
+  assert.ok(Math.abs(b.g - (-10.5 + 2)) < 1e-9);
+});
