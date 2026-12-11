@@ -15,7 +15,7 @@
   const SMS_SHEET = '{shop}\n{title} شماره {no}\n{name} عزیز، مبلغ {amount} تومان\n{date}\nکد اعتبار: {code}';
   const SMS_DUE = '{name} عزیز، قسط قرارداد شماره {no} از تاریخ {due} سررسید شده است. مانده‌ی بدهی {rem} گرم طلاست.\n{shop}';
   const DEF = {
-    shop: 'طلا و جواهر محمد علی‌زاده', addr: '', tel: '', foot: FOOT,
+    shop: 'طلا و جواهر فرانسه', addr: 'نی‌ریز، فلکه اصلی شهر، پاساژ طلای گلدسنتر', tel: '', foot: FOOT,
     profit: 7, tax: 2, melt: 1, usedBuy: 2, exch: 1, round: 1000, open: 0, cash0: 0, pmDef: 'cash', lockMin: 15,
     man: { n: 0, u: 0, m: 0 }, manT: {},
     api: { every: 60, n: apiDef(), u: apiDef(), m: apiDef() },
@@ -133,9 +133,10 @@
       else if (L.v) { st = 'به‌روز نشد؛ قیمت ساعت ' + tS(L.t) + (L.err ? '، ' + L.err : ''); cls = 'd'; }
       else if (!(S.api[k] && S.api[k].url)) { st = 'API ندارد؛ کلیک کنید و دستی بنویسید'; cls = 'd'; }
       else { st = (L.err || 'در انتظار قیمت…') + '، کلیک برای قیمت دستی'; cls = 'd'; }
-      const fl = v && shown[k] && v !== shown[k];
+      // A price that moved flashes green or red for a moment, with an arrow.
+      const mv = v && shown[k] && v !== shown[k] ? (v > shown[k] ? 'up' : 'dn') : '';
       shown[k] = v;
-      return `<button class="cell" data-k="${k}" title="${esc(st)} (${tip})"><span>${PK[k]}، هر گرم (تومان)</span><b class="${fl ? 'fl' : ''}">${v ? fa(v) : '—'}</b><i class="${cls}">${esc(st)}</i></button>`;
+      return `<button class="cell${mv ? ' ' + mv : ''}" data-k="${k}" title="${esc(st)} (${tip})"><span>${PK[k]}، هر گرم (تومان)</span><b>${v ? fa(v) : '—'}${mv ? `<em class="arr">${mv === 'up' ? '▲' : '▼'}</em>` : ''}</b><i class="${cls}">${esc(st)}</i></button>`;
     }).join('');
   }
   $('board').onclick = async e => {
@@ -491,7 +492,7 @@
   }
 
   /* ---------------- sheets for records ---------------- */
-  const TITLES = { new: 'فاکتور فروش', exch: 'فاکتور معاوضه', 'used-buy': 'رسید خرید طلای دست دوم', 'used-sell': 'فاکتور فروش طلای دست دوم', 'melt-buy': 'رسید خرید طلای آبشده', 'melt-sell': 'فاکتور فروش طلای آبشده', 'coin-buy': 'رسید خرید سکه' };
+  const TITLES = { new: 'فاکتور فروش', exch: 'فاکتور معاوضه', 'used-buy': 'رسید خرید طلای دست دوم', 'used-sell': 'فاکتور فروش طلای دست دوم', 'melt-buy': 'رسید خرید طلای آبشده', 'melt-sell': 'فاکتور فروش طلای آبشده', 'coin-buy': 'رسید خرید سکه', 'coin-sell': 'فاکتور فروش سکه' };
   const kindOf = x => (x.type === 'new' || x.type === 'exch' ? x.type : x.type + '-' + x.dir);
   const coinRow = c => ({ name: c.name, sub: fa(c.n) + ' عدد' + (c.n > 1 && c.price ? '، هر عدد ' + fa(c.price) : ''), w: null, amount: c.amount });
   // How a sum was paid, e.g. «کارتخوان» or «کارتخوان ۵۰٬۰۰۰٬۰۰۰، نقد ۱۰٬۰۰۰٬۰۰۰».
@@ -703,7 +704,7 @@
   }
   const setItem = (f, it) => { f('IName').value = it ? it.name : ''; f('IW').value = it ? it.w : ''; f('IWage').value = it ? it.wage : ''; f('IBw').value = it && it.bw ? it.bw : ''; };
 
-  /* ---------------- new gold: cash sale (with coins) and installment contract ---------------- */
+  /* ---------------- new gold: cash sale and installment contract ---------------- */
   function SaleForm(p, inst) {
     const host = $(inst ? 'instNew' : 'v-sale');
     const what = inst ? 'قرارداد' : 'فاکتور';
@@ -714,12 +715,6 @@
         <div class="card notice" id="${p}Merge" hidden></div>` : ''}
       ${custHtml(p, 'خریدار')}
       ${itemCard(p, 'افزودن قطعه طلا')}
-      ${inst ? '' : `<div class="card"><h3 id="${p}CnT">افزودن سکه</h3>
-        <div class="three"><label>نوع سکه<input id="${p}CName" list="coinNames" autocomplete="off" placeholder="مثلاً تمام بهار آزادی"></label>
-        <label>تعداد<input id="${p}CN" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="1"></label>
-        <label>قیمت هر عدد (تومان)<input id="${p}CP" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="دستی"></label></div>
-        <p class="hint" id="${p}CHint"></p>
-        <div class="row"><button class="ghost" id="${p}CAdd">افزودن سکه به فاکتور</button><button class="ghost" id="${p}CCancel" hidden>انصراف از ویرایش</button></div></div>`}
       ${inst ? `<div class="card"><h3>پیش‌پرداخت و قسط‌ها</h3>
         <div class="two"><label id="${p}DownL">پیش‌پرداخت امروز (تومان)<input id="${p}Down" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="0"></label>
         <label>توضیح روی قرارداد<input id="${p}Note" autocomplete="off" placeholder="اختیاری"></label></div>
@@ -731,7 +726,7 @@
     </div><div class="sticky"><div class="pv" id="${p}Pv"></div></div></div>`;
 
     const f = id => $(p + id);
-    let items = [], coins = [], ed = null, editC = null;
+    let items = [], ed = null, editC = null;
     const pct = Pct(p, ['profit', 'tax'], () => render());
     const cust = Cust(p, () => render(), c => { if (!editC) pct.load(c); mergeHint(c); });
     const pm = PayM(p, () => render());
@@ -739,7 +734,6 @@
     const ctSet = c => c.set || { profit: +S.profit, tax: +S.tax, round: S.round };
     const ps = () => (editC ? { ...S, ...ctSet(editC) } : { ...S, ...pct.get() });
     const setOf = () => { if (editC) return { ...ctSet(editC) }; const g = pct.get(); return { profit: g.profit, tax: g.tax, round: S.round }; };
-    const coinAmt = c => Math.round(c.n * c.price);
     // The first installment date: typed (Jalali), or one period after today.
     function sched() {
       const every = +f('Every').value || 0, s = f('Next').value.trim();
@@ -760,8 +754,7 @@
       const g = C.payGrams(k, down, pr, S);
       return { down, g, rem: Math.max(0, k.grams0 - g) };
     }
-    const rowsOf = pr => [...priced(pr).map((it, i) => ({ name: it.name, sub: editC && it.t && dS(it.t) !== dS(editC.t) ? 'افزوده‌شده ' + dS(it.t) : '', w: it.w, amount: it.amount, key: 'g' + i })),
-      ...coins.map((c, i) => ({ ...coinRow({ ...c, amount: coinAmt(c) }), key: 'c' + i }))];
+    const rowsOf = pr => priced(pr).map((it, i) => ({ name: it.name, sub: editC && it.t && dS(it.t) !== dS(editC.t) ? 'افزوده‌شده ' + dS(it.t) : '', w: it.w, amount: it.amount, key: 'g' + i }));
     function doc() {
       const pr = price('n'), c = cust.get();
       if (!inst) { const rows = rowsOf(pr); return { title: 'فاکتور فروش', no: db.meta.seq + 1, t: new Date(), cust: c, rows, total: sum(rows, r => r.amount || 0) }; }
@@ -776,7 +769,6 @@
     }
     function render() {
       itemHint(f, ps(), price('n'));
-      if (!inst) coinHint();
       if (inst) {
         const pr = price('n'), k = contractOf(pr), d = downInfo(k, pr);
         if (editC) {
@@ -793,42 +785,24 @@
       }
       paint(f('Pv'), doc(), { edit: true, empty: 'هنوز قطعه‌ای اضافه نشده. وزن و اجرت را در فرم بنویسید.' });
     }
-    function coinHint() {
-      const n = Math.round(num(f('CN').value) || 1), pc = Math.round(num(f('CP').value)), name = normFa(f('CName').value);
-      const b = name && C.coinBook(db, S.coinOpen)[name];
-      const inFact = sum(coins.filter((c, i) => c.name === name && !(ed && ed.k === 'c' && ed.i === i)), c => c.n);
-      const st = b ? `<br>موجودی ${esc(name)}: ${fa(b.n - inFact)} عدد${b.avg ? '، میانگین خرید ' + fa(Math.round(b.avg)) + ' تومان' : ''}${b.n - inFact < n ? ' <span class="err">(کمتر از تعداد فروش)</span>' : ''}` : '';
-      f('CHint').innerHTML = (pc > 0 ? `${fa(n)} عدد × ${fa(pc)} = <b>${fa(n * pc)} تومان</b>` : 'قیمت سکه دستی نوشته می‌شود؛ قیمت آخرین فروش هر سکه یادآوری می‌شود.') + st;
-    }
     function clearEd() {
       ed = null;
       f('ItT').textContent = 'افزودن قطعه طلا';
       f('Add').textContent = 'افزودن به ' + what;
       f('Cancel').hidden = true;
       setItem(f, null);
-      if (!inst) { f('CnT').textContent = 'افزودن سکه'; f('CAdd').textContent = 'افزودن سکه به فاکتور'; f('CCancel').hidden = true; f('CName').value = ''; f('CN').value = ''; f('CP').value = ''; }
     }
     function add() {
       const it = readItem(f), err = itemErr(it, f);
       if (err) { f('IHint').innerHTML = `<span class="err">${err}</span>`; return; }
       const x = { name: it.name, w: it.w, wage: it.wage, bw: it.bw || 0 };
-      if (ed && ed.k === 'g') items[ed.i] = { ...items[ed.i], ...x }; else items.push(x);
+      if (ed) items[ed.i] = { ...items[ed.i], ...x }; else items.push(x);
       clearEd();
       render();
       f('IName').focus();
     }
-    function addCoin() {
-      const name = normFa(f('CName').value) || 'سکه', n = Math.round(num(f('CN').value) || 1), pc = Math.round(num(f('CP').value));
-      if (!(n > 0)) { f('CHint').innerHTML = '<span class="err">تعداد را بنویسید.</span>'; f('CN').focus(); return; }
-      if (!(pc > 0)) { f('CHint').innerHTML = '<span class="err">قیمت هر عدد سکه را بنویسید.</span>'; f('CP').focus(); return; }
-      const c = { name, n, price: pc };
-      if (ed && ed.k === 'c') coins[ed.i] = c; else coins.push(c);
-      S.coinLast = { ...(S.coinLast || {}), [name]: pc };
-      clearEd();
-      render();
-    }
     function reset() {
-      items = []; coins = [];
+      items = [];
       clearEd();
       if (inst) { f('Down').value = ''; f('Note').value = ''; f('Every').value = '1'; f('Next').value = ''; }
       pm.reset();
@@ -841,7 +815,6 @@
     function edit(c) {
       editC = c;
       items = c.items.map(it => ({ name: it.name, w: it.w, wage: it.wage, bw: it.bw || 0, p: it.p || c.p0, t: it.t || c.t }));
-      coins = [];
       clearEd();
       cust.set(custById(c.cid) || { id: c.cid, ...c.cust });
       cust.lock(true);
@@ -901,15 +874,6 @@
       f(id).addEventListener('input', () => itemHint(f, ps(), price('n')));
       f(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
     }
-    if (!inst) {
-      f('CAdd').onclick = addCoin;
-      f('CCancel').onclick = () => { clearEd(); render(); };
-      f('CName').addEventListener('input', () => { const last = (S.coinLast || {})[normFa(f('CName').value)]; if (last && !f('CP').value) f('CP').value = last; coinHint(); });
-      for (const id of ['CN', 'CP']) {
-        f(id).addEventListener('input', coinHint);
-        f(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCoin(); } });
-      }
-    }
     if (inst) {
       for (const id of ['Down', 'Note']) f(id).addEventListener('input', render);
       f('EdStop').onclick = () => { stopEdit(); render(); };
@@ -927,41 +891,31 @@
       if (!b) return;
       const key = b.dataset.ed ?? b.dataset.rm;
       if (key == null) return;
-      const k = key[0], i = +key.slice(1);
-      if (b.dataset.rm != null) { (k === 'g' ? items : coins).splice(i, 1); if (ed) clearEd(); render(); return; }
-      ed = { k, i };
-      if (k === 'g') {
-        setItem(f, items[i]);
-        f('ItT').textContent = 'ویرایش ردیف ' + fa(i + 1);
-        f('Add').textContent = 'ذخیره تغییرات ردیف';
-        f('Cancel').hidden = false;
-        itemHint(f, ps(), price('n'));
-        f('IW').focus();
-      } else {
-        const c = coins[i];
-        f('CName').value = c.name; f('CN').value = c.n; f('CP').value = c.price;
-        f('CnT').textContent = 'ویرایش سکه';
-        f('CAdd').textContent = 'ذخیره تغییرات سکه';
-        f('CCancel').hidden = false;
-        coinHint();
-        f('CN').focus();
-      }
+      const i = +key.slice(1);
+      if (b.dataset.rm != null) { items.splice(i, 1); if (ed) clearEd(); render(); return; }
+      ed = { i };
+      setItem(f, items[i]);
+      f('ItT').textContent = 'ویرایش ردیف ' + fa(i + 1);
+      f('Add').textContent = 'ذخیره تغییرات ردیف';
+      f('Cancel').hidden = false;
+      itemHint(f, ps(), price('n'));
+      f('IW').focus();
     });
     f('Clear').onclick = async () => {
-      if ((items.length || coins.length) && !(await ask({ title: what + ' خالی؟', body: '<p>قطعه‌ها و مشخصات خریدار پاک می‌شود.</p>', ok: 'پاک کن' }))) return;
+      if (items.length && !(await ask({ title: what + ' خالی؟', body: '<p>قطعه‌ها و مشخصات خریدار پاک می‌شود.</p>', ok: 'پاک کن' }))) return;
       reset();
       f('Nid').focus();
     };
     f('Save').onclick = async () => {
       if (ed) return toast('اول ویرایش ردیف را ذخیره یا لغو کنید.');
-      if (readItem(f).w > 0 && !items.length && !coins.length) return toast('قطعه را با دکمه‌ی «افزودن» به ' + what + ' اضافه کنید.');
-      if (!items.length && !coins.length) return toast('اول دست‌کم یک قطعه اضافه کنید.');
+      if (readItem(f).w > 0 && !items.length) return toast('قطعه را با دکمه‌ی «افزودن» به ' + what + ' اضافه کنید.');
+      if (!items.length) return toast('اول دست‌کم یک قطعه اضافه کنید.');
       const pr = price('n');
       if (items.some(it => !it.p) && !pr) return toast('قیمت طلای نو در دسترس نیست. روی قیمت در تابلوی بالا کلیک کنید و دستی بنویسید.');
       const s0 = inst && !editC ? sched() : null;
       if (s0 && s0.bad) { toast('تاریخ سررسید اولین قسط را مثل ۱۴۰۵/۱۱/۱۵ بنویسید.'); f('Next').focus(); return; }
       if (s0 && s0.next && new Date(s0.next) <= new Date()) { toast('سررسید اولین قسط باید بعد از امروز باشد.'); f('Next').focus(); return; }
-      const payNow = inst ? (editC ? 0 : downInfo(contractOf(pr), pr).down) : sum(priced(pr), it => it.amount) + sum(coins, coinAmt);
+      const payNow = inst ? (editC ? 0 : downInfo(contractOf(pr), pr).down) : sum(priced(pr), it => it.amount);
       const pe = payNow ? pm.err(payNow) : '';
       if (pe) return toast(pe);
       if (items.some(it => !it.p) && !(await priceCheck(['n']))) return;
@@ -973,11 +927,8 @@
         const cu = upsertCust(c), set = setOf(), vp = valueP();
         if (!editC) pct.saveTo(cu);
         if (!inst) {
-          const book = C.coinBook(db, S.coinOpen);
-          const its = priced(pr), cs = coins.map(x => ({ ...x, amount: coinAmt(x), cost: book[x.name] && book[x.name].avg != null ? Math.round(book[x.name].avg) : null }));
-          const goldA = sum(its, it => it.amount), amount = goldA + sum(cs, x => x.amount);
-          const x = { id: uid(), type: 'new', cid: cu.id, cust: c, items: its, p: pr, vp, w: sum(its, it => it.w), amount, pf: C.addZ(C.saleProfit(its, pr, vp, set, goldA), C.coinProfit(cs)), set, pm: pm.get(amount) };
-          if (cs.length) x.coins = cs;
+          const its = priced(pr), amount = sum(its, it => it.amount);
+          const x = { id: uid(), type: 'new', cid: cu.id, cust: c, items: its, p: pr, vp, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr, vp, set, amount), set, pm: pm.get(amount) };
           await stamp(x, c.nid, x.amount);
           db.tx.push(x);
           if (!(await persist())) return;
@@ -1122,7 +1073,7 @@
     };
     f('Save').onclick = async () => {
       if (ed) return toast('اول ویرایش ردیف را ذخیره یا لغو کنید.');
-      if (!olds.length) return toast('طلای کهنه‌ی مشتری را اضافه کنید. اگر فقط فروش است، از زبانه‌ی «فروش طلای نو» استفاده کنید.');
+      if (!olds.length) return toast('طلای کهنه‌ی مشتری را اضافه کنید. اگر فقط فروش است، از زبانه‌ی «طلای نو» استفاده کنید.');
       if (!news.length) return toast('طلای نو را اضافه کنید. اگر فقط خرید است، از زبانه‌ی «دست دوم» استفاده کنید.');
       const pr = price('n');
       if (!pr) return toast('قیمت طلای نو در دسترس نیست. روی قیمت در تابلوی بالا کلیک کنید و دستی بنویسید.');
@@ -1269,50 +1220,79 @@
     return self;
   }
 
-  /* ---------------- coins: bought from customers, sold in the sale form, kept in stock ---------------- */
+  /* ---------------- coins: bought from and sold to customers, kept in stock ---------------- */
   let coinF = null;
   function CoinForm() {
     const p = 'cb', host = $('v-coins');
     host.innerHTML = `<div class="sale"><div>
-      ${custHtml(p, 'فروشنده‌ی سکه')}
-      <div class="card"><h3 id="${p}CnT">خرید سکه از مشتری</h3>
+      <div class="card"><h3>سکه</h3>
+        <div class="seg" id="${p}Dir"><button data-d="buy" aria-pressed="true">خرید از مشتری</button><button data-d="sell" aria-pressed="false">فروش به مشتری</button></div></div>
+      ${custHtml(p, 'طرف معامله')}
+      <div class="card"><h3 id="${p}CnT"></h3>
         <div class="three"><label>نوع سکه<input id="${p}CName" list="coinNames" autocomplete="off" placeholder="مثلاً تمام بهار آزادی"></label>
         <label>تعداد<input id="${p}CN" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="1"></label>
-        <label>قیمت خرید هر عدد (تومان)<input id="${p}CP" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="دستی"></label></div>
+        <label><span id="${p}CPL"></span><input id="${p}CP" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="دستی"></label></div>
         <p class="hint" id="${p}CHint"></p>
-        <div class="row"><button class="pri" id="${p}CAdd">افزودن به رسید</button><button class="ghost" id="${p}CCancel" hidden>انصراف از ویرایش</button></div></div>
-      <div class="card"><h3>پرداخت به فروشنده</h3>
-        <label>پرداخت امروز (تومان)<input id="${p}Paid" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="خالی یعنی کل مبلغ"></label>
+        <div class="row"><button class="pri" id="${p}CAdd"></button><button class="ghost" id="${p}CCancel" hidden>انصراف از ویرایش</button></div></div>
+      <div class="card"><h3 id="${p}PayT"></h3>
+        <label id="${p}PaidL">پرداخت امروز به فروشنده (تومان)<input id="${p}Paid" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="خالی یعنی کل مبلغ"></label>
         ${pmHtml(p, 'روش پرداخت')}
         <p class="hint" id="${p}Hint"></p></div>
-      <div class="row"><button class="pri big" id="${p}Save">ثبت خرید و چاپ رسید</button><button class="ghost" id="${p}Clear">رسید خالی</button></div>
+      <div class="row"><button class="pri big" id="${p}Save"></button><button class="ghost" id="${p}Clear"></button></div>
     </div><div class="sticky"><div class="pv" id="${p}Pv"></div></div></div>
     <div class="card mt" id="${p}Stock"></div>
     ${dueHtml(p, 'پرداخت به فروشندگان سکه', 'فروشنده')}`;
     const f = id => $(p + id);
     f('PctBox').hidden = true;
-    let coins = [], ed = null;
+    let coins = [], ed = null, dir = 'buy';
+    const sell = () => dir === 'sell';
+    const what = () => (sell() ? 'فاکتور' : 'رسید');
     const cust = Cust(p, () => render());
     const pm = PayM(p, () => render());
-    const due = DueList(p, x => x.type === 'coin', x => x.coins.map(c => fa(c.n) + ' ' + c.name).join('، '));
+    const due = DueList(p, x => x.type === 'coin' && x.dir === 'buy', x => x.coins.map(c => fa(c.n) + ' ' + c.name).join('، '));
     const amt = c => Math.round(c.n * c.price);
     const total = () => sum(coins, amt);
-    const paidToday = () => { const v = f('Paid').value.trim(), a = total(); return v === '' ? a : Math.min(a, Math.max(0, Math.round(num(v)))); };
+    const paidToday = () => { const v = f('Paid').value.trim(), a = total(); return sell() || v === '' ? a : Math.min(a, Math.max(0, Math.round(num(v)))); };
+    // Stock of one kind of coin, less what is already on this sheet (except the row being edited).
+    function stockOf(name) {
+      const b = name && C.coinBook(db, S.coinOpen)[name];
+      if (!b) return null;
+      const onSheet = sell() ? sum(coins.filter((c, i) => c.name === name && !(ed && ed.i === i)), c => c.n) : 0;
+      return { n: b.n - onSheet, avg: b.avg };
+    }
     function doc() {
       const a = total(), pd = paidToday();
-      const d = { title: TITLES['coin-buy'], no: db.meta.seq + 1, t: new Date(), cust: cust.get(), whoLbl: 'فروشنده', rows: coins.map((c, i) => ({ ...coinRow({ ...c, amount: amt(c) }), key: 'c' + i })), total: a, totalLabel: 'جمع کل' };
-      return coins.length ? Object.assign(d, laterPays({ t: d.t, dir: 'buy', amount: a, paid0: pd < a ? pd : undefined, pays: [], pm: pm.get(pd) })) : d;
+      const d = { title: TITLES['coin-' + dir], no: db.meta.seq + 1, t: new Date(), cust: cust.get(), whoLbl: sell() ? 'خریدار' : 'فروشنده', rows: coins.map((c, i) => ({ ...coinRow({ ...c, amount: amt(c) }), key: 'c' + i })), total: a, totalLabel: 'جمع کل' };
+      if (!coins.length) return d;
+      return sell() ? Object.assign(d, { extra: [['روش پرداخت', pm.text(a)]] }) : Object.assign(d, laterPays({ t: d.t, dir: 'buy', amount: a, paid0: pd < a ? pd : undefined, pays: [], pm: pm.get(pd) }));
     }
     function hint() {
-      const n = Math.round(num(f('CN').value) || 1), pc = Math.round(num(f('CP').value)), name = normFa(f('CName').value);
-      const b = name && C.coinBook(db, S.coinOpen)[name];
-      f('CHint').innerHTML = (pc > 0 ? `${fa(n)} عدد × ${fa(pc)} = <b>${fa(n * pc)} تومان</b>` : 'قیمت خرید را دستی بنویسید.') + (b ? `<br>موجودی فعلی ${esc(name)}: ${fa(b.n)} عدد${b.avg ? '، میانگین خرید ' + fa(Math.round(b.avg)) + ' تومان' : ''}` : '');
+      const n = Math.round(num(f('CN').value) || 1), pc = Math.round(num(f('CP').value)), name = normFa(f('CName').value), st = stockOf(name);
+      let h = pc > 0 ? `${fa(n)} عدد × ${fa(pc)} = <b>${fa(n * pc)} تومان</b>` : sell() ? 'قیمت فروش دستی نوشته می‌شود؛ قیمت آخرین فروش هر سکه یادآوری می‌شود.' : 'قیمت خرید را دستی بنویسید.';
+      if (st) {
+        h += `<br>موجودی ${esc(name)}: ${fa(st.n)} عدد${st.avg ? '، میانگین خرید ' + fa(Math.round(st.avg)) + ' تومان' : ''}`;
+        if (sell() && st.n < n) h += ' <span class="err">(کمتر از تعداد فروش)</span>';
+        if (sell() && pc > 0 && st.avg) h += `<br>سود این ردیف حدود <b class="${pc >= st.avg ? 'pos' : 'neg'}">${sgf(n * (pc - st.avg))}</b> تومان؛ چاپ نمی‌شود.`;
+      } else if (sell() && name) h += '<br><span class="err">از این سکه موجودی ثبت نشده؛ سودش حساب نمی‌شود.</span>';
+      f('CHint').innerHTML = h;
+    }
+    // Labels that follow the mode: buying from a customer, or selling to one.
+    function labels() {
+      for (const b of f('Dir').children) b.setAttribute('aria-pressed', b.dataset.d === dir);
+      f('CPL').textContent = sell() ? 'قیمت فروش هر عدد (تومان)' : 'قیمت خرید هر عدد (تومان)';
+      f('PayT').textContent = sell() ? 'پرداخت مشتری' : 'پرداخت به فروشنده';
+      f('PaidL').hidden = sell();
+      f('Save').textContent = sell() ? 'ثبت فروش و چاپ فاکتور' : 'ثبت خرید و چاپ رسید';
+      f('Clear').textContent = what() + ' خالی';
+      if (!ed) { f('CnT').textContent = sell() ? 'فروش سکه به مشتری' : 'خرید سکه از مشتری'; f('CAdd').textContent = 'افزودن به ' + what(); }
     }
     function render() {
+      labels();
       hint();
       const a = total(), pd = paidToday();
-      f('Hint').innerHTML = !coins.length ? 'سکه‌ها را به رسید اضافه کنید. سکه به موجودی اضافه می‌شود و سودش موقع فروش حساب می‌شود.'
-        : `جمع خرید <b>${fa(a)}</b> تومان.` + (pd < a ? ` پرداخت امروز ${fa(pd)} تومان؛ <b>${fa(a - pd)}</b> تومان بعداً از فهرست پایین صفحه ثبت می‌شود.` : '');
+      f('Hint').innerHTML = !coins.length ? (sell() ? 'سکه‌ها را به فاکتور اضافه کنید. از موجودی کم می‌شود و سودش با میانگین قیمت خرید حساب می‌شود.' : 'سکه‌ها را به رسید اضافه کنید. سکه به موجودی اضافه می‌شود و سودش موقع فروش حساب می‌شود.')
+        : sell() ? `جمع فروش <b>${fa(a)}</b> تومان؛ ${esc(pm.text(a))}.`
+          : `جمع خرید <b>${fa(a)}</b> تومان.` + (pd < a ? ` پرداخت امروز ${fa(pd)} تومان؛ <b>${fa(a - pd)}</b> تومان بعداً از فهرست پایین صفحه ثبت می‌شود.` : '');
       paint(f('Pv'), doc(), { edit: true, empty: 'سکه‌ای اضافه نشده. نوع، تعداد و قیمت را در فرم بنویسید.' });
       renderStock();
       due.render();
@@ -1326,21 +1306,34 @@
     }
     function clearEd() {
       ed = null;
-      f('CnT').textContent = 'خرید سکه از مشتری'; f('CAdd').textContent = 'افزودن به رسید'; f('CCancel').hidden = true;
+      f('CCancel').hidden = true;
       f('CName').value = ''; f('CN').value = ''; f('CP').value = '';
+      labels();
     }
     function add() {
       const name = normFa(f('CName').value) || 'سکه', n = Math.round(num(f('CN').value) || 1), pc = Math.round(num(f('CP').value));
       if (!(n > 0)) { f('CHint').innerHTML = '<span class="err">تعداد را بنویسید.</span>'; f('CN').focus(); return; }
-      if (!(pc > 0)) { f('CHint').innerHTML = '<span class="err">قیمت خرید هر عدد را بنویسید.</span>'; f('CP').focus(); return; }
+      if (!(pc > 0)) { f('CHint').innerHTML = `<span class="err">قیمت ${sell() ? 'فروش' : 'خرید'} هر عدد را بنویسید.</span>`; f('CP').focus(); return; }
       const c = { name, n, price: pc };
       if (ed) coins[ed.i] = c; else coins.push(c);
       clearEd(); render(); f('CName').focus();
     }
     function reset() { coins = []; clearEd(); f('Paid').value = ''; pm.reset(); cust.set(null); }
+    f('Dir').onclick = async e => {
+      const b = e.target.closest('button');
+      if (!b || b.dataset.d === dir) return;
+      if (coins.length && !(await ask({ title: b.dataset.d === 'sell' ? 'رفتن به فروش سکه؟' : 'رفتن به خرید سکه؟', body: `<p>سکه‌های این ${what()} پاک می‌شود.</p>`, ok: 'برو' }))) return;
+      dir = b.dataset.d;
+      coins = []; clearEd(); f('Paid').value = '';
+      render();
+    };
     f('CAdd').onclick = add;
     f('CCancel').onclick = () => { clearEd(); render(); };
-    f('CName').addEventListener('input', hint);
+    f('CName').addEventListener('input', () => {
+      const last = sell() && (S.coinLast || {})[normFa(f('CName').value)];
+      if (last && !f('CP').value) f('CP').value = last;
+      hint();
+    });
     for (const id of ['CN', 'CP']) {
       f(id).addEventListener('input', hint);
       f(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
@@ -1359,12 +1352,12 @@
     });
     f('Stock').addEventListener('click', e => { if (e.target.closest('#' + p + 'Open')) coinOpen(); });
     f('Clear').onclick = async () => {
-      if (coins.length && !(await ask({ title: 'رسید خالی؟', body: '<p>سکه‌ها و مشخصات فروشنده پاک می‌شود.</p>', ok: 'پاک کن' }))) return;
+      if (coins.length && !(await ask({ title: what() + ' خالی؟', body: `<p>سکه‌ها و مشخصات ${sell() ? 'خریدار' : 'فروشنده'} پاک می‌شود.</p>`, ok: 'پاک کن' }))) return;
       reset(); f('Nid').focus();
     };
     f('Save').onclick = async () => {
       if (ed) return toast('اول ویرایش ردیف را ذخیره یا لغو کنید.');
-      if (!coins.length) return toast('اول سکه را با «افزودن به رسید» اضافه کنید.');
+      if (!coins.length) return toast('اول سکه را با «افزودن به ' + what() + '» اضافه کنید.');
       const pe0 = pm.err(paidToday());
       if (pe0) return toast(pe0);
       const c = await cust.check();
@@ -1373,8 +1366,17 @@
       btn.disabled = true;
       try {
         const cu = upsertCust(c), a = total(), pd = paidToday();
-        const x = { id: uid(), type: 'coin', dir: 'buy', cid: cu.id, cust: c, coins: coins.map(k => ({ ...k, amount: amt(k) })), w: 0, amount: a, pm: pm.get(pd) };
-        if (pd < a) { x.paid0 = pd; x.pays = []; }
+        let x;
+        if (sell()) {
+          // Each coin keeps the average purchase price of its kind at the moment of sale; profit is the difference.
+          const book = C.coinBook(db, S.coinOpen);
+          const cs = coins.map(k => ({ ...k, amount: amt(k), cost: book[k.name] && book[k.name].avg != null ? Math.round(book[k.name].avg) : null }));
+          x = { id: uid(), type: 'coin', dir: 'sell', cid: cu.id, cust: c, coins: cs, w: 0, amount: a, pm: pm.get(a), pf: C.coinProfit(cs) };
+          S.coinLast = { ...(S.coinLast || {}), ...Object.fromEntries(cs.map(k => [k.name, k.price])) };
+        } else {
+          x = { id: uid(), type: 'coin', dir: 'buy', cid: cu.id, cust: c, coins: coins.map(k => ({ ...k, amount: amt(k) })), w: 0, amount: a, pm: pm.get(pd) };
+          if (pd < a) { x.paid0 = pd; x.pays = []; }
+        }
         await stamp(x, c.nid, x.amount);
         db.tx.push(x);
         if (!(await persist())) return;
@@ -1734,7 +1736,7 @@
   $('cQ').addEventListener('input', renderCustList);
   $('cBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) openProfile(tr.dataset.id); });
 
-  const TAGC = { new: 's', exch: 's', inst: 's', pay: 'p', deliver: 'p', conv: 'p', upay: 'b', peer: 'p', 'used-buy': 'b', 'used-sell': 's', 'melt-buy': 'b', 'melt-sell': 's', 'coin-buy': 'b' };
+  const TAGC = { new: 's', exch: 's', inst: 's', pay: 'p', deliver: 'p', conv: 'p', upay: 'b', peer: 'p', 'used-buy': 'b', 'used-sell': 's', 'melt-buy': 'b', 'melt-sell': 's', 'coin-buy': 'b', 'coin-sell': 's' };
   const tag = (k, v) => `<span class="tg ${v ? 'v' : TAGC[k]}">${C.KIND[k]}</span>`;
   function recordsOf(cid) {
     const R = [];
@@ -1766,9 +1768,9 @@
     const c = custById(profId);
     if (!c) { profId = null; return renderCustList(); }
     const R = recordsOf(c.id), ok = R.filter(r => !r.void), pr = price('n');
-    const bought = ok.filter(r => ['new', 'inst', 'used-sell', 'melt-sell'].includes(r.kind)), sold = ok.filter(r => r.kind.endsWith('-buy')), pays = ok.filter(r => r.kind === 'pay');
+    const bought = ok.filter(r => ['new', 'inst', 'used-sell', 'melt-sell', 'coin-sell'].includes(r.kind)), sold = ok.filter(r => r.kind.endsWith('-buy')), pays = ok.filter(r => r.kind === 'pay');
     const ex = ok.filter(r => r.kind === 'exch').map(r => r.x), dues = sum(ok.filter(r => r.x), r => C.txDue(r.x));
-    const bW = sum(bought, r => r.w) + sum(ex, x => x.w), bA = sum(bought, r => r.amount) + sum(ex, x => x.amountOut);
+    const bW = sum(bought, r => r.w || 0) + sum(ex, x => x.w), bA = sum(bought, r => r.amount) + sum(ex, x => x.amountOut);
     const sW = sum(sold, r => r.w || 0) + sum(ex, x => x.wIn), sA = sum(sold, r => r.amount) + sum(ex, x => x.amountIn);
     const pc = Object.keys(c.pct || {}).filter(k => PCTL[k]);
     const open = db.inst.filter(k => k.cid === c.id && instState(k) === 'open'), debt = sum(open, k => C.instRemain(k));
@@ -1784,7 +1786,7 @@
         <div class="kpi ${debt ? 'hero' : ''}"><span>بدهی قسطی</span><b>${debt ? fa(debt, 3) + ' گرم' : 'ندارد'}</b><small>${debt ? (pr ? 'به قیمت امروز ' + C.fm(sum(open, k => C.payoff(k, pr, S))) + ' تومان' : '') + '، ' + fa(open.length) + ' قرارداد' : ready.length ? fa(ready.length) + ' قرارداد تسویه‌شده، طلا آماده تحویل' : ''}</small></div>
         <div class="kpi"><span>اقساط پرداخت‌شده</span><b>${C.fm(sum(pays, r => r.amount))}</b><small>تومان، ${fa(pays.length)} رسید</small></div>
       </div>
-      <div class="card"><h3>معامله‌ی جدید برای این مشتری</h3><div class="row"><button class="pri" data-new="sale">فروش طلای نو</button><button class="ghost" data-new="used">دست دوم</button><button class="ghost" data-new="exch">معاوضه</button><button class="ghost" data-new="melt">آبشده</button><button class="ghost" data-new="coins">خرید سکه</button><button class="ghost" data-new="inst">قرارداد قسطی</button></div></div>
+      <div class="card"><h3>معامله‌ی جدید برای این مشتری</h3><div class="row"><button class="pri" data-new="sale">طلای نو</button><button class="ghost" data-new="used">دست دوم</button><button class="ghost" data-new="exch">معاوضه</button><button class="ghost" data-new="melt">آبشده</button><button class="ghost" data-new="coins">سکه</button><button class="ghost" data-new="inst">قرارداد قسطی</button></div></div>
       <div class="card"><h3>همه‌ی برگه‌ها <span class="muted">${fa(R.length)}</span></h3><div class="scroll"><table class="lt"><thead><tr><th>تاریخ</th><th>شماره</th><th>نوع</th><th>شرح</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }
   $('custProf').addEventListener('click', async e => {
@@ -2073,7 +2075,7 @@
     if (e.kind === 'upay') return 'بابت رسید خرید شماره ' + fy(e.tx.no) + (x.note ? '، ' + x.note : '');
     if (e.kind === 'peer') return (C.LEDGER[x.type] || {}).label + (x.note ? '، ' + x.note : '');
     if (e.kind === 'exch') return x.olds.map(o => o.name).join('، ') + ' ← ' + x.items.map(i => i.name).join('، ');
-    if (e.kind === 'new' || e.kind === 'coin-buy') return [...(x.items || []).map(i => i.name), ...(x.coins || []).map(c => fa(c.n) + ' ' + c.name)].join('، ');
+    if (e.kind === 'new' || e.kind === 'coin-buy' || e.kind === 'coin-sell') return [...(x.items || []).map(i => i.name), ...(x.coins || []).map(c => fa(c.n) + ' ' + c.name)].join('، ');
     if (e.kind === 'inst') return x.items.map(i => i.name).join('، ');
     return (x.desc || '') + (x.type === 'melt' ? ' عیار ' + fa(x.ayar) : '');
   };
@@ -2103,7 +2105,7 @@
       ['hero', 'سود اجرت', sgm(wp) + ' <small>تومان</small>', 'اجرت ' + C.fm(z.wage) + ' منهای اجرت بنکدار ' + C.fm(z.bw)]
     ];
     const K = [
-      ['', 'فروش طلای نو', fa(z.nW, 2) + ' گرم', C.fm(z.nA - z.cA) + ' تومان، ' + fa(z.nN) + ' فاکتور'],
+      ['', 'فروش طلای نو', fa(z.nW, 2) + ' گرم', C.fm(z.nA - z.cnA) + ' تومان، ' + fa(z.nN) + ' فاکتور'],
       ['', 'سکه: فروش / خرید', fa(z.cN) + ' / ' + fa(z.cbN) + ' عدد', (z.cN || z.cbN ? C.fm(z.cA) + ' / ' + C.fm(z.cbA) + ' تومان، ' : '') + 'موجودی ' + fa(coinN) + ' عدد'],
       ['', 'معاوضه: نو داده / کهنه گرفته', fa(z.xW, 2) + ' / ' + fa(z.xI, 2) + ' گرم', fa(z.xN) + ' فاکتور، مابه‌التفاوت ' + sgm(z.xA) + ' تومان'],
       ['', 'قرارداد قسطی', fa(z.iW, 2) + ' گرم', fa(z.iN) + ' قرارداد، ' + C.fm(z.iA) + ' تومان به قیمت روز'],
@@ -2144,7 +2146,7 @@
     if (Math.abs(z.other) >= 1) B.push(['گرد کردن مبلغ‌ها', z.other]);
     $('howF').innerHTML = B.map(([a, v, c]) => `<div class="${c || ''}"><span>${esc(a)}</span><b>${sgf(v)}</b></div>`).join('') +
       `<div class="tot"><span>سود کل (تومان)</span><b>${sgf(z.total)}</b></div>` +
-      `<div class="in"><span>از فروش نقدی</span><b>${sgf(z.pNew)}</b></div>${z.xN ? `<div class="in"><span>از معاوضه</span><b>${sgf(z.pExch)}</b></div>` : ''}<div class="in"><span>از اقساط</span><b>${sgf(z.pInst)}</b></div>`;
+      `<div class="in"><span>از فروش نقدی</span><b>${sgf(z.pNew)}</b></div>${z.xN ? `<div class="in"><span>از معاوضه</span><b>${sgf(z.pExch)}</b></div>` : ''}<div class="in"><span>از اقساط</span><b>${sgf(z.pInst)}</b></div>${Math.abs(z.pCoin) >= 1 ? `<div class="in"><span>از سکه</span><b>${sgf(z.pCoin)}</b></div>` : ''}`;
     const ls = E.slice().reverse().find(e => e.kind === 'new' && e.ref.vp);
     $('howEx').innerHTML = 'سود هر فروش = مبلغ دریافتی منهای ارزش وزن طلا به قیمت آبشده‌ی همان لحظه، منهای اجرت بنکدار. ' + (ls && ls.ref.items.length ? (() => {
       const x = ls.ref, ga = sum(x.items, i => i.amount), eq = ga / x.vp, bw = x.pf.bw || 0;
@@ -2612,9 +2614,24 @@
     for (const x of VIEWS) $('v-' + x).hidden = x !== v;
     for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', b.dataset.v === v);
     document.body.dataset.view = v;
+    const sec = $('v-' + v);
+    sec.classList.remove('enter');
+    void sec.offsetWidth;
+    sec.classList.add('enter');
+    clearTimeout(sec.enterT);
+    sec.enterT = setTimeout(() => sec.classList.remove('enter'), 900);
     renderView();
+    moveInk();
     window.scrollTo(0, 0);
   }
+  // The light marker under the selected tab, which slides from tab to tab.
+  function moveInk() {
+    const b = document.querySelector('.tabs button[aria-selected=true]'), ink = $('tabInk');
+    if (!b || !ink) return;
+    ink.style.width = b.offsetWidth + 'px';
+    ink.style.transform = `translateX(${b.offsetLeft}px)`;
+  }
+  window.addEventListener('resize', moveInk);
   function renderView() {
     if (view === 'inst') instSeg(instMode);
     else if (view === 'cust') { $('custList').hidden = !!profId; $('custProf').hidden = !profId; if (profId) renderProfile(); else renderCustList(); }
@@ -2648,6 +2665,12 @@
     S = merge(DEF, db.settings);
     if (!String(S.foot || '').trim()) S.foot = FOOT;
     for (const k of ['tplSheet', 'tplDue']) if (!String(S.sms[k] || '').trim()) S.sms[k] = DEF.sms[k];
+    // Version 1.3: the shop's name and address, once, unless they were already changed by hand.
+    if (!S.named) {
+      if (!String(S.shop || '').trim() || S.shop === 'طلا و جواهر محمد علی‌زاده') S.shop = DEF.shop;
+      if (!String(S.addr || '').trim()) S.addr = DEF.addr;
+      S.named = 1;
+    }
     db.settings = S;
     lock = null;
     syncLock();
@@ -2672,12 +2695,14 @@
     meltF = TradeForm('melt');
     coinF = CoinForm();
     instF = SaleForm('ni', true);
+    $('hMark').innerHTML = Logo.mark({ cls: 'hlogo' });
     apiHtml();
     addScaleBtns();
     useDb(db);
     clock();
     setInterval(clock, 10000);
     show('sale');
+    document.fonts.ready.then(() => { moveInk(); requestAnimationFrame(() => document.body.classList.add('ready')); });
     api.onPrices(v => { live = v || {}; pricesChanged(); });
     if (r.warn) await tell('توجه', `<p>${esc(r.warn)}</p>`);
     await expireManual(true);

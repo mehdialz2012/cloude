@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const C = window.Core;
-  const KEY = 'zar-demo-3';
+  const KEY = 'zar-demo-4';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -80,13 +80,17 @@
     const pmv = (pm, amount) => (!pm ? undefined : typeof pm === 'string' ? { [pm]: Math.abs(amount) } : pm);
     const priced = (items, p) => items.map(([name, w, wage, bw]) => { const it = { name, w, wage, bw }; return { ...it, amount: C.newAmount(it, p, S) }; });
 
-    async function sale(t, i, items, coins, pm) {
-      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), goldA = sum(its, it => it.amount);
-      const book = C.coinBook(db, coinOpen);
-      const cs = (coins || []).map(([name, k, price]) => ({ name, n: k, price, amount: k * price, cost: book[name] && book[name].avg != null ? Math.round(book[name].avg) : null }));
-      const amount = goldA + sum(cs, x => x.amount);
-      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.addZ(C.saleProfit(its, pr.n, pr.m, set, goldA), C.coinProfit(cs)), set, pm: pmv(pm, amount) };
-      if (cs.length) r.coins = cs;
+    async function sale(t, i, items, pm) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), amount = sum(its, it => it.amount);
+      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr.n, pr.m, set, amount), set, pm: pmv(pm, amount) };
+      await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
+    }
+    // Coins sold in the coin tab: each keeps the average purchase price of its kind, for the profit.
+    async function coinSell(t, i, coins, pm) {
+      const { x, c } = who(i), book = C.coinBook(db, coinOpen);
+      const cs = coins.map(([name, k, price]) => ({ name, n: k, price, amount: k * price, cost: book[name] && book[name].avg != null ? Math.round(book[name].avg) : null }));
+      const amount = sum(cs, k => k.amount);
+      const r = { id: id(), type: 'coin', dir: 'sell', cid: x.id, cust: c, coins: cs, w: 0, amount, pm: pmv(pm, amount), pf: C.coinProfit(cs) };
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
     }
     async function coinBuy(t, i, coins, pm, paid0) {
@@ -159,35 +163,38 @@
     await used(at(17, 12, 15), 1, 'buy', 'النگوی شکسته', 7.85);
     // This one's first installment was due two days ago and is not paid: it shows as late.
     const c1 = await contract(at(15, 11, 5), 2, [['نیم‌ست', 12.4, 14, 8]], 60000000, 'اقساط ماهانه', { next: at(2, 12, 0), pm: 'card' });
-    await sale(at(14, 17, 30), 3, [['زنجیر', 6.3, 9, 5], ['پلاک', 1.45, 20, 12]], null, 'pos');
+    await sale(at(14, 17, 30), 3, [['زنجیر', 6.3, 9, 5], ['پلاک', 1.45, 20, 12]], 'pos');
     await coinBuy(at(13, 11, 0), 5, [['ربع سکه', 2, 27600000]]);
     const c2 = await contract(at(13, 16, 20), 0, [['حلقه', 2.9, 12, 7]], 10000000, '');
     await melt(at(12, 13, 20), 4, 'buy', 25.6, 740, 'card');
     const c3 = await contract(at(11, 10, 10), 5, [['گوشواره', 4.2, 16, 9]], 15000000, 'دو قسط');
-    await sale(at(10, 16, 45), 1, [['دستبند', 5.18, 15, 9]], null, { pos: 30000000 });
+    await sale(at(10, 16, 45), 1, [['دستبند', 5.18, 15, 9]], { pos: 30000000 });
     const c4 = await contract(at(10, 12, 30), 1, [['گردنبند', 7.6, 13, 7]], 40000000, '', { pm: 'pos' });
     convert(at(9, 12, 0), 4, 'از بنکدار');
     await pay(at(8, 11, 30), c3, 20000000);
     await used(at(7, 18, 10), 0, 'sell', 'انگشتر دست دوم', 2.35);
     await pay(at(6, 10, 25), c1, 40000000, 'card');
-    await sale(at(6, 12, 40), 3, [['آویز', 1.8, 15, 8]], [['ربع سکه', 2, 28500000]]);
+    await sale(at(6, 12, 40), 3, [['آویز', 1.8, 15, 8]]);
+    await coinSell(at(6, 12, 45), 3, [['ربع سکه', 2, 28500000]]);
     const k1 = await coinBuy(at(5, 11, 20), 4, [['نیم سکه', 1, 54500000], ['ربع سکه', 1, 27900000]], 'card', 50000000);
     await pay(at(5, 15, 40), c3, 'all', 'pos');
     await deliver(at(4, 12, 50), c3);
     await exch(at(4, 16, 30), 1, [['النگو', 9.6, 12, 7]], [['النگوی کهنه', 8.2], ['انگشتر کهنه', 1.9]]);
-    await sale(at(3, 14, 0), 4, [['گردنبند', 8.75, 13, 7]], [['نیم سکه', 1, 56000000]], 'card');
+    await sale(at(3, 14, 0), 4, [['گردنبند', 8.75, 13, 7]], 'card');
+    await coinSell(at(3, 14, 3), 4, [['نیم سکه', 1, 56000000]], 'card');
     payLater(at(3, 14, 5), k1, 32400000, 'از مبلغ فاکتور', '');
     await pay(at(3, 17, 15), c2, 'all');
     const u1 = await used(at(3, 17, 50), 4, 'buy', 'سرویس کهنه', 14.3, 80000000);
     await melt(at(2, 11, 15), 3, 'sell', 12, 750, 'card');
     payLater(at(1, 10, 15), u1, 50000000, '', 'card');
-    await sale(at(1, 17, 5), 2, [['انگشتر نگین‌دار', 3.42, 18, 10]], [['ربع سکه', 1, 28800000]]);
+    await sale(at(1, 17, 5), 2, [['انگشتر نگین‌دار', 3.42, 18, 10]]);
+    await coinSell(at(1, 17, 8), 2, [['ربع سکه', 1, 28800000]]);
     await sale(ago(150, 0), 5, [['النگو', 2, 12, 6]]);
     await used(ago(95, 1), 3, 'buy', 'گوشواره‌ی شکسته', 3.1);
     await used(ago(60, 2), 5, 'buy', 'زنجیر پاره', 4.05, 20000000);
     await exch(ago(45, 3), 0, [['انگشتر', 2.6, 18, 10]], [['حلقه کهنه', 2.1]]);
     await pay(ago(30, 4), c4, 25000000, 'pos');
-    await sale(ago(20, 5), 0, [['پلاک', 1.2, 20, 12]], null, 'card');
+    await sale(ago(20, 5), 0, [['پلاک', 1.2, 20, 12]], 'card');
     // A customer with her own percentage, and two colleagues with their accounts.
     db.customers.find(x => x.nid === nid(PEOPLE[3][1])).pct = { profit: 5 };
     const b1 = peer('بنکداری طلوع', 'بنکدار', '02155667788', 'بازار بزرگ، سرای طلا', at(20, 9, 0));
@@ -201,7 +208,7 @@
     ledger(at(2, 17, 30), b2, 'getForGold', { w: 2.7, price: pricesAgo(2).m }, 'تسویه‌ی بخشی از جنس امانی');
     // The coin form remembers the last sale price of each kind of coin.
     db.settings.coinLast = {};
-    for (const x of db.tx) if (x.type === 'new' && x.coins) for (const k of x.coins) db.settings.coinLast[k.name] = k.price;
+    for (const x of db.tx) if (x.type === 'coin' && x.dir === 'sell') for (const k of x.coins) db.settings.coinLast[k.name] = k.price;
     // Yesterday's cash count, 50,000 short, like the drawer in the reports tab would record it.
     const cashOf = e => (e.cash ? C.pmOf(e.pm, e.cash).cash : 0), y0 = at(1, 0, 0), y1 = at(0, 0, 0), E = C.events(db);
     const open = 120000000 + sum(E.filter(e => new Date(e.t) < y0), cashOf), T = E.filter(e => new Date(e.t) >= y0 && new Date(e.t) < y1).map(cashOf);
@@ -232,7 +239,7 @@
       let db = null;
       try { db = JSON.parse(store.get(KEY)); } catch {}
       if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
-      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.2.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.3.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
     },
     async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
     sign,

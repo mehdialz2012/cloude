@@ -6,6 +6,9 @@
 .sheet .ib{position:relative;min-height:210mm;display:flex;flex-direction:column;padding:14.5mm 15mm 13mm;font-size:9.5pt;line-height:1.55}
 .ih{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:.5mm solid #1d1418;padding-bottom:2.5mm}
 .ih h1{font:400 19pt/1.15 Lalezar,Vazirmatn,serif;color:#5c1428;margin:0}
+.ibrand{display:flex;align-items:center;gap:3mm;min-width:0}
+.ilogo{flex:none;width:13mm;height:auto;color:#1d1418}
+.ib:has(>.dz) .ilogo,.sheet.st .ilogo{width:11mm}
 .ih p{margin:.6mm 0 0;font-size:8.2pt;color:#3a2a30}
 .ih p.miss{color:#a34}
 .ih .dt{text-align:left;display:grid;gap:.4mm;font-size:8.5pt;color:#3a2a30;white-space:nowrap}

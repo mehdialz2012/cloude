@@ -1,10 +1,10 @@
 {
   "name": "zar-alizadeh",
-  "productName": "طلافروشی علی‌زاده",
-  "version": "1.2.0",
-  "description": "نرم‌افزار فروش و حسابداری طلافروشی محمد علی‌زاده",
+  "productName": "طلافروشی فرانسه",
+  "version": "1.3.0",
+  "description": "نرم‌افزار فروش و حسابداری طلافروشی فرانسه",
   "main": "main.js",
-  "author": "Mohammad Alizadeh Gold Shop",
+  "author": "Faranse Gold Shop",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
@@ -24,9 +24,9 @@
   },
   "build": {
     "appId": "ir.alizadeh.gold",
-    "productName": "طلافروشی علی‌زاده",
+    "productName": "طلافروشی فرانسه",
     "executableName": "ZarAlizadeh",
-    "artifactName": "ZarAlizadeh-Setup-${version}.${ext}",
+    "artifactName": "Faranse-Setup-${version}.${ext}",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -55,13 +55,13 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "طلافروشی علی‌زاده",
+      "shortcutName": "طلافروشی فرانسه",
       "deleteAppDataOnUninstall": false,
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "language": "1065",
       "runAfterFinish": true,
-      "uninstallDisplayName": "طلافروشی علی‌زاده"
+      "uninstallDisplayName": "طلافروشی فرانسه"
     },
     "afterPack": "scripts/after-pack.js",
     "publish": null

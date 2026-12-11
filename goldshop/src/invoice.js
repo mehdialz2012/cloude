@@ -4,11 +4,13 @@
    A row's w or amount may be null (shown as a dash); neg rows are subtracted (old gold in an exchange).
    opt = { edit, empty, copy (a label such as «نسخه‌ی خریدار») } */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'), require('./guilloche.js'));
-  else root.Invoice = factory(root.Core, root.Guilloche);
-})(typeof self !== 'undefined' ? self : this, function (C, G) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'), require('./guilloche.js'), require('./logo.js'));
+  else root.Invoice = factory(root.Core, root.Guilloche, root.Logo);
+})(typeof self !== 'undefined' ? self : this, function (C, G, L) {
   'use strict';
   const esc = C.esc, fa = C.fa;
+  // The shop's mark beside its name, at the head of every sheet.
+  const brand = (S, contact) => `<div class="ibrand">${L.mark({ cls: 'ilogo' })}<div><h1>${esc(S.shop)}</h1>${contact}</div></div>`;
   const cache = new Map();
 
   // The security layer is costly to build, so it is cached per seed and shop name.
@@ -31,7 +33,7 @@
     const who = doc.whoLbl || 'خریدار';
     // Long sheets (a contract with its payments) get tighter spacing so they stay on one A5 page.
     const load = doc.rows.length + (doc.extra || []).length + (doc.sums || []).length + (doc.table && doc.table.rows.length ? doc.table.rows.length + 2 : 0) + (doc.note ? 2 : 0);
-    return (load > 9 ? '<i class="dz" hidden></i>' : '') + `<header class="ih"><div><h1>${esc(S.shop)}</h1>${contact}</div><div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>شماره ${doc.no ? C.fy(doc.no) : '—'}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
+    return (load > 9 ? '<i class="dz" hidden></i>' : '') + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>شماره ${doc.no ? C.fy(doc.no) : '—'}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid)) || '—'}</b></div><div><span>تلفن همراه</span><b class="ltr">${esc(C.faD(doc.cust.phone)) || '—'}</b></div></div>` +
       `<table class="it"><thead><tr><th class="c">ردیف</th><th>شرح</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th>${ed ? '<th class="noprint"></th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` +
       (doc.sums && doc.sums.length ? `<div class="isum">${doc.sums.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : '') +
@@ -77,7 +79,7 @@
     const td = (c, i) => wide.has(i) ? `<td title="${esc(c)}">${esc(c)}</td>` : `<td${isNum(c) ? ' class="n"' : ''}>${esc(c)}</td>`;
     const table = rows => `<table class="stt" style="font-size:${pt.toFixed(2)}pt"><colgroup>${cols}</colgroup><thead><tr>${doc.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(td).join('')}</tr>`).join('') || `<tr><td colspan="${doc.head.length}" class="er">چیزی ثبت نشده.</td></tr>`}</tbody></table>`;
     return chunks.map((rows, pi) => `<div class="sheet st"><div class="ib">` +
-      `<header class="ih"><div><h1>${esc(S.shop)}</h1>${contact}</div><div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>تهیه ${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span><span>صفحه ${fa(pi + 1)} از ${fa(n)}</span></div></header>` +
+      `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>تهیه ${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span><span>صفحه ${fa(pi + 1)} از ${fa(n)}</span></div></header>` +
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid || '')) || '—'}</b></div><div><span>تلفن</span><b class="ltr">${esc(C.faD(doc.cust.phone || '')) || '—'}</b></div></div>` +
       (rows.length || pi === 0 ? table(rows) : '') +
       (pi === n - 1

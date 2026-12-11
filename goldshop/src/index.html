@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>طلافروشی علی‌زاده</title>
+<title>طلافروشی فرانسه</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="invoice.css">
 <link rel="stylesheet" href="app.css">
@@ -11,7 +11,7 @@
 <body data-view="sale">
 <header class="hd">
   <div class="top">
-    <div class="sign"><h1 id="shopName">طلا و جواهر محمد علی‌زاده</h1><p class="clock"><span id="today"></span>، <span id="clock"></span></p></div>
+    <div class="brand"><span class="hmark" id="hMark" aria-hidden="true"></span><div class="sign"><h1 id="shopName">طلا و جواهر فرانسه</h1><p class="clock"><span id="today"></span>، <span id="clock"></span></p></div></div>
     <div class="board" id="board" aria-live="polite"></div>
     <div class="hbtns">
       <button class="lock" id="lockBtn" aria-pressed="false" title="قیمت‌ها تا ثبت برگه‌ی بعدی ثابت می‌مانند">قفل قیمت‌ها</button>
@@ -19,8 +19,8 @@
       <button class="lock scale" id="scaleBtn" aria-pressed="false" hidden title="کلیک: وصل کردن ترازو، یا نوشتن وزن در خانه‌ی وزن (F8)">ترازو</button>
     </div>
   </div>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-v="sale">فروش طلای نو</button>
+  <nav class="tabs" role="tablist"><span class="ink" id="tabInk" aria-hidden="true"></span>
+    <button role="tab" data-v="sale">طلای نو</button>
     <button role="tab" data-v="exch">معاوضه</button>
     <button role="tab" data-v="used">دست دوم</button>
     <button role="tab" data-v="melt">آبشده</button>
@@ -147,7 +147,7 @@
         <h4>پشتیبان خودکار بیرون از لپ‌تاپ</h4>
         <p class="muted" id="b2St"></p>
         <div class="row"><button class="ghost" id="b2Pick">انتخاب پوشه</button><button class="ghost" id="b2Run">همین حالا پشتیبان بگیر</button><button class="ghost" id="b2Off">خاموش کن</button></div>
-        <p class="muted">اگر Google Drive یا OneDrive روی لپ‌تاپ نصب است، پوشه‌ای از آن را انتخاب کنید تا پشتیبان‌ها به اینترنت هم برود. هر نیم ساعت کار و موقع بستن برنامه، نسخه‌ی همان روز به‌روز می‌شود؛ ۹۰ روز آخر نگه داشته می‌شود.</p>
+        <p class="muted">اگر Google Drive یا OneDrive روی لپ‌تاپ نصب است، پوشه‌ای از آن را انتخاب کنید تا پشتیبان‌ها به اینترنت هم برود. هر نیم ساعت کار و موقع بستن برنامه، نسخه‌ی همان روز به‌روز می‌شود. نسخه‌ی هر روزِ ۴ ماه اخیر، و از قبل از آن نسخه‌ی آخر هر ماه، برای همیشه می‌ماند. هر نسخه همه‌ی اطلاعات از روز اول را دارد.</p>
       </div>
       <div class="card"><h3>ترازو</h3>
         <label class="chk"><input type="checkbox" id="scOn"> ترازو به کامپیوتر وصل است (درگاه سریال یا USB)</label>
@@ -200,6 +200,7 @@
 
 <script src="core.js"></script>
 <script src="guilloche.js"></script>
+<script src="logo.js"></script>
 <script src="invoice.js"></script>
 <script src="app.js"></script>
 </body>

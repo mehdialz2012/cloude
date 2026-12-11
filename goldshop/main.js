@@ -61,18 +61,28 @@ function loadDb() {
 
 function saveDb() { writeAtomic(DATA(), JSON.stringify(db)); }
 
-// One automatic copy per day, the last 120 kept.
+// Old copies: every day of the last `days` days stays, and before that the last copy of each month
+// is kept for good. Every copy holds all the data from the first day, so nothing is ever lost;
+// thinning only stops the folder growing without end (a year of daily full copies is gigabytes).
+function thin(dir, re, days) {
+  const all = fs.readdirSync(dir).filter(n => re.test(n)).sort();
+  const monthly = new Map();
+  for (const n of all) monthly.set(n.match(/(\d{4}-\d{2})-\d{2}/)[1], n);
+  const keep = new Set([...monthly.values(), ...all.slice(-days)]);
+  for (const n of all) if (!keep.has(n)) fs.unlinkSync(path.join(dir, n));
+}
+
+// One automatic copy per day.
 function dailyBackup() {
   try {
     const f = path.join(BACKUPS(), 'data-' + Core.dKey(new Date()) + '.json');
     if (!fs.existsSync(f)) fs.copyFileSync(DATA(), f);
-    const all = fs.readdirSync(BACKUPS()).filter(n => /^data-\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort();
-    for (const n of all.slice(0, Math.max(0, all.length - 120))) fs.unlinkSync(path.join(BACKUPS(), n));
+    thin(BACKUPS(), /^data-\d{4}-\d{2}-\d{2}\.json$/, 120);
   } catch (e) { console.error('backup', e); }
 }
 
 // A second copy in a folder the shop chooses (a Google Drive folder or a flash drive), at most every
-// 30 minutes while working and when the app closes; the last 90 days are kept there.
+// 30 minutes while working and when the app closes; thinned like the local copies.
 let b2 = { t: null, ok: null, err: '', file: '' }, b2Last = 0;
 function extraBackup(force) {
   const dir = db && db.settings && db.settings.backup2;
@@ -83,8 +93,7 @@ function extraBackup(force) {
     if (!fs.existsSync(dir)) throw new Error('پوشه در دسترس نیست؛ فلش وصل است؟');
     const name = 'ZarAlizadeh-auto-' + Core.dKey(new Date()) + '.json';
     writeAtomic(path.join(dir, name), JSON.stringify(db));
-    const all = fs.readdirSync(dir).filter(n => /^ZarAlizadeh-auto-\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort();
-    for (const n of all.slice(0, Math.max(0, all.length - 90))) fs.unlinkSync(path.join(dir, n));
+    thin(dir, /^ZarAlizadeh-auto-\d{4}-\d{2}-\d{2}\.json$/, 120);
     b2 = { t: new Date().toISOString(), ok: true, err: '', file: path.join(dir, name) };
   } catch (e) { b2 = { t: new Date().toISOString(), ok: false, err: e.message, file: '' }; }
   return b2;
@@ -257,7 +266,7 @@ async function pdfBuffer(html) {
 function createWindow() {
   win = new BrowserWindow({
     width: 1360, height: 900, minWidth: 1024, minHeight: 680, show: false,
-    backgroundColor: '#5c1428', title: 'طلافروشی علی‌زاده',
+    backgroundColor: '#5c1428', title: 'طلافروشی فرانسه',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
   });
   Menu.setApplicationMenu(null);

@@ -238,6 +238,28 @@ test('coin stock, average price and coin profit', () => {
   assert.equal(z.coin, 6e6);
 });
 
+test('coins sold in the coin tab: stock, cash, totals and profit', () => {
+  const sell = { type: 'coin', dir: 'sell', t: '2026-12-04T10:00:00Z', amount: 66e6, pm: { pos: 66e6 },
+    coins: [{ name: 'ربع', n: 2, price: 33e6, amount: 66e6, cost: 30e6 }] };
+  sell.pf = C.coinProfit(sell.coins);
+  const db = { tx: [
+    { type: 'coin', dir: 'buy', t: '2026-12-01T10:00:00Z', amount: 90e6, coins: [{ name: 'ربع', n: 3, price: 30e6, amount: 90e6 }] },
+    sell,
+    { type: 'new', t: '2026-12-05T10:00:00Z', w: 2, amount: 50e6, items: [], coins: [{ name: 'ربع', n: 1, price: 34e6, amount: 34e6, cost: 30e6 }],
+      pf: C.addZ({ ...C.ZP(), total: 3e6, wage: 3e6 }, C.coinProfit([{ n: 1, amount: 34e6, cost: 30e6 }])) }
+  ] };
+  assert.equal(C.coinBook(db, {})['ربع'].n, 0);
+  assert.equal(C.owed(sell), 0);
+  const E = C.events(db), z = C.aggregate(E);
+  assert.equal(E[1].kind, 'coin-sell');
+  assert.equal(E[1].cash, 66e6);
+  assert.deepEqual([z.cN, z.cA, z.cbN, z.cbA, z.cnA], [3, 100e6, 3, 90e6, 34e6]);
+  // coin profit is counted once, whether the coin was sold in the coin tab or in an old sale
+  assert.deepEqual([z.pCoin, z.pNew, z.coin, z.total], [10e6, 3e6, 10e6, 13e6]);
+  assert.equal(z.pm.pos.in, 66e6);
+  assert.equal(C.KIND['coin-sell'], 'فروش سکه');
+});
+
 test('payment methods split the cash of each movement', () => {
   assert.deepEqual(C.pmOf({ pos: 70, card: 20 }, 100), { cash: 10, pos: 70, card: 20, chq: 0 });
   assert.deepEqual(C.pmOf(undefined, -50), { cash: -50, pos: 0, card: 0, chq: 0 });

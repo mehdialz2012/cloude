@@ -266,7 +266,8 @@
       if (x.type === 'exch') {
         ev({ kind: 'exch', t: x.t, no: x.no, ref: x, cid: x.cid, out: x.w, in: x.wIn, cash: x.amount >= 0 ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z, pm: x.pm });
       } else if (x.type === 'coin') {
-        ev({ kind: 'coin-buy', t: x.t, no: x.no, ref: x, cid: x.cid, cash: -paidNow(x), amount: x.amount, w: 0, pf: x.pf || Z, pm: x.pm });
+        const sell = x.dir === 'sell';
+        ev({ kind: sell ? 'coin-sell' : 'coin-buy', t: x.t, no: x.no, ref: x, cid: x.cid, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: 0, pf: x.pf || Z, pm: x.pm });
       } else {
         const sell = x.type === 'new' || x.dir === 'sell';
         const g = x.type === 'melt' ? x.w750 : x.w;
@@ -302,7 +303,7 @@
     const z = {
       out: 0, in: 0, cash: 0, n: E.length, nW: 0, nA: 0, nN: 0, cN: 0, cA: 0, iW: 0, iA: 0, iN: 0, payA: 0, payG: 0, dW: 0, dN: 0,
       uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, upA: 0, upN: 0, xN: 0, xW: 0, xI: 0, xA: 0, prIn: 0, prOut: 0, prN: 0,
-      cbN: 0, cbA: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, ...ZP(),
+      cbN: 0, cbA: 0, cnA: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, pCoin: 0, ...ZP(),
       pm: { cash: { in: 0, out: 0 }, pos: { in: 0, out: 0 }, card: { in: 0, out: 0 }, chq: { in: 0, out: 0 } }
     };
     for (const e of E) {
@@ -310,10 +311,14 @@
       if (e.cash) { const m = pmOf(e.pm, e.cash); for (const k of Object.keys(m)) { if (m[k] > 0) z.pm[k].in += m[k]; else z.pm[k].out -= m[k]; } }
       for (const k of Object.keys(e.pf)) z[k] += e.pf[k];
       switch (e.kind) {
-        case 'new':
-          z.nW += e.w; z.nA += e.amount; z.nN++; z.pNew += e.pf.total;
-          for (const c of e.ref.coins || []) { z.cN += c.n; z.cA += c.amount; }
+        case 'new': {
+          // Sales from before coins had their own tab may carry coins too.
+          const cp = e.pf.coin || 0;
+          z.nW += e.w; z.nA += e.amount; z.nN++; z.pNew += e.pf.total - cp; z.pCoin += cp;
+          for (const c of e.ref.coins || []) { z.cN += c.n; z.cA += c.amount; z.cnA += c.amount; }
           break;
+        }
+        case 'coin-sell': for (const c of e.ref.coins || []) { z.cN += c.n; z.cA += c.amount; } z.pCoin += e.pf.total; break;
         case 'exch': z.xN++; z.xW += e.out; z.xI += e.in; z.xA += e.amount; z.pExch += e.pf.total; break;
         case 'inst': z.iW += e.w; z.iA += e.amount; z.iN++; break;
         case 'pay': z.payA += e.amount; z.payG += e.grams; z.pInst += e.pf.total; break;
@@ -337,7 +342,7 @@
   const KIND = {
     new: 'فروش طلای نو', exch: 'معاوضه', inst: 'فروش قسطی', pay: 'دریافت قسط',
     'used-buy': 'خرید دست دوم', 'used-sell': 'فروش دست دوم',
-    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده', upay: 'پرداخت بعدی', 'coin-buy': 'خرید سکه',
+    'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده', upay: 'پرداخت بعدی', 'coin-buy': 'خرید سکه', 'coin-sell': 'فروش سکه',
     deliver: 'تحویل طلای قسطی', peer: 'حساب همکار', conv: 'تبدیل سود به آبشده'
   };
 
