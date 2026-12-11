@@ -4,13 +4,12 @@
    A row's w or amount may be null (shown as a dash); neg rows are subtracted (old gold in an exchange).
    opt = { edit, empty, copy (a label such as «نسخه‌ی خریدار») } */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'), require('./guilloche.js'), require('./logo.js'));
-  else root.Invoice = factory(root.Core, root.Guilloche, root.Logo);
-})(typeof self !== 'undefined' ? self : this, function (C, G, L) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'), require('./guilloche.js'));
+  else root.Invoice = factory(root.Core, root.Guilloche);
+})(typeof self !== 'undefined' ? self : this, function (C, G) {
   'use strict';
   const esc = C.esc, fa = C.fa;
-  // The shop's mark beside its name, at the head of every sheet.
-  const brand = (S, contact) => `<div class="ibrand">${L.mark({ cls: 'ilogo' })}<div><h1>${esc(S.shop)}</h1>${contact}</div></div>`;
+  const brand = (S, contact) => `<div><h1>${esc(S.shop)}</h1>${contact}</div>`;
   const cache = new Map();
 
   // The security layer is costly to build, so it is cached per seed and shop name.

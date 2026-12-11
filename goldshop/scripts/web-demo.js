@@ -8,7 +8,7 @@ const out = path.join(root, 'web');
 fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
 fs.mkdirSync(path.join(root, 'web-single'), { recursive: true });
 
-for (const f of ['app.css', 'invoice.css', 'fonts.css', 'core.js', 'guilloche.js', 'logo.js', 'invoice.js', 'app.js']) fs.copyFileSync(path.join(src, f), path.join(out, f));
+for (const f of ['app.css', 'invoice.css', 'fonts.css', 'core.js', 'guilloche.js', 'invoice.js', 'app.js']) fs.copyFileSync(path.join(src, f), path.join(out, f));
 for (const f of fs.readdirSync(path.join(src, 'fonts'))) fs.copyFileSync(path.join(src, 'fonts', f), path.join(out, 'fonts', f));
 fs.copyFileSync(path.join(root, 'demo', 'demo-api.js'), path.join(out, 'demo-api.js'));
 

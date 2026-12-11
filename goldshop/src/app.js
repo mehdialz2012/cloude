@@ -2695,7 +2695,6 @@
     meltF = TradeForm('melt');
     coinF = CoinForm();
     instF = SaleForm('ni', true);
-    $('hMark').innerHTML = Logo.mark({ cls: 'hlogo' });
     apiHtml();
     addScaleBtns();
     useDb(db);

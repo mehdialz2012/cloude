@@ -62,7 +62,6 @@ Electron app, no runtime dependencies. Data is one JSON file written atomically 
 | `src/core.js` | Formulas, Jalali dates, validation, report totals (pure, tested) |
 | `src/prices.js` | Reads a price out of any JSON API response (`data.list[symbol=X].price`) |
 | `src/guilloche.js` | Security background: guilloche border, rosette, pantograph lines, microtext |
-| `src/logo.js` | The shop's mark (the letter ف as a ring with a diamond), used on sheets, in the header and for the icon |
 | `src/invoice.js`, `invoice.css`, `print.html` | The A5 sheet, on screen and in print |
 | `src/index.html`, `app.css`, `app.js` | The app window |
 
