@@ -1,0 +1,191 @@
+/* Web demo only: a browser stand-in for the Electron bridge (preload.js), so the same app runs in a page.
+   Data stays in this browser (localStorage when the page may use it, otherwise until the page is closed).
+   It starts with sample customers, sheets and prices. Printing, files and live APIs need the Windows app. */
+(() => {
+  'use strict';
+  const C = window.Core;
+  const KEY = 'zar-demo-1';
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
+    del(k) { try { localStorage.removeItem(k); } catch {} }
+  };
+  const hex = a => [...a].map(b => b.toString(16).padStart(2, '0')).join('');
+  let secret = store.get(KEY + '-secret');
+  if (!secret) { secret = hex(crypto.getRandomValues(new Uint8Array(32))); store.set(KEY + '-secret', secret); }
+
+  // The verification code: HMAC-SHA256 like the Windows app, with a simple fallback if Web Crypto is missing.
+  async function mac(text) {
+    try {
+      const enc = new TextEncoder();
+      const k = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      return hex(new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(text))));
+    } catch {
+      const s = secret + '|' + text;
+      let h = 0x811c9dc5, out = '';
+      for (let r = 0; r < 4; r++) { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i) + r; h = Math.imul(h, 16777619) >>> 0; } out += h.toString(16).padStart(8, '0'); }
+      return out;
+    }
+  }
+  const sign = async d => C.codeFromHex(await mac(C.signText(d)));
+
+  /* ---------- sample prices: today's board, and a gentle drift back in time ---------- */
+  const BASE = { n: 11041000, u: 10650000, m: 10931000 };
+  const pricesAgo = d => {
+    const f = 1 - 0.0035 * d + 0.002 * Math.sin(d * 1.7) * (d > 0 ? 1 : 0);
+    const r = v => Math.round(v * f / 1000) * 1000;
+    return { n: r(BASE.n), u: r(BASE.u), m: r(BASE.m) };
+  };
+  const now = () => new Date().toISOString();
+  const cur = { ...BASE };
+  const live = () => Object.fromEntries(Object.keys(cur).map(k => [k, { v: cur[k], t: now(), ok: true }]));
+  const subs = [];
+  setInterval(() => {
+    const f = 1 + (Math.random() - 0.5) * 0.002;
+    for (const k of Object.keys(cur)) cur[k] = Math.round(cur[k] * f / 1000) * 1000;
+    const v = live();
+    for (const cb of subs) cb(v);
+  }, 30000);
+
+  /* ---------- sample data, built with the app's own formulas ---------- */
+  const nid = b => { let s = 0; for (let i = 0; i < 9; i++) s += +b[i] * (10 - i); const r = s % 11; return b + (r < 2 ? r : 11 - r); };
+  const PEOPLE = [
+    ['مریم احمدی', '127894563', '09121458832'], ['رضا کریمی', '045632178', '09353217764'], ['زهرا موسوی', '159753468', '09147720915'],
+    ['علی حسینی', '273648195', '09381196420'], ['فاطمه رضایی', '361528947', '09126604187'], ['حمید نوری', '498216735', '09179932051']
+  ];
+  async function seed() {
+    const S = { profit: 7, tax: 2, melt: 1, usedBuy: 2, round: 1000 }, set = { profit: 7, tax: 2, round: 1000 };
+    const db = { meta: { version: 1, seq: 0, created: now() }, settings: { open: 850 }, customers: [], tx: [], inst: [], conv: [] };
+    let n = 0;
+    const id = () => Date.now().toString(36) + (++n).toString(36) + Math.random().toString(36).slice(2, 6);
+    const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+    const at = (d, h, m) => { const t = new Date(); t.setDate(t.getDate() - d); t.setHours(h, m, 0, 0); return t; };
+    // Today's sheets are a little before now, so they never sit in the future.
+    const ago = (min, k) => { const t = new Date(Date.now() - min * 60000), s = new Date(); s.setHours(0, 5 + k, 0, 0); return t < s ? s : t; };
+    const dayOf = t => Math.round((new Date().setHours(12, 0, 0, 0) - new Date(t).setHours(12, 0, 0, 0)) / 864e5);
+    const who = i => {
+      const [name, b, phone] = PEOPLE[i], c = { nid: nid(b), phone, name };
+      let x = db.customers.find(y => y.nid === c.nid);
+      if (!x) { x = { id: id(), ...c, t: null }; db.customers.push(x); }
+      return { x, c };
+    };
+    const stamp = async (rec, t, nidv, amount) => {
+      rec.no = ++db.meta.seq;
+      rec.t = t.toISOString();
+      rec.code = await sign({ no: rec.no, t: rec.t, nid: nidv, amount });
+    };
+    const seen = (x, t) => { if (!x.t || x.t > t.toISOString()) x.t = t.toISOString(); };
+    const priced = (items, p) => items.map(([name, w, wage, bw]) => { const it = { name, w, wage, bw }; return { ...it, amount: C.newAmount(it, p, S) }; });
+
+    async function sale(t, i, items) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), amount = sum(its, it => it.amount);
+      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr.n, pr.m, set, amount), set };
+      await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
+    }
+    async function used(t, i, dir, desc, w) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy';
+      const p = buy ? Math.round(pr.n * (1 - S.usedBuy / 100)) : pr.u, amount = C.usedAmount(w, p, S);
+      const r = { id: id(), type: 'used', dir, cid: x.id, cust: c, desc, w, p, vp: pr.m, amount, pf: C.tradeProfit(buy ? w : 0, buy ? 0 : w, buy ? -amount : amount, pr.m) };
+      await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
+    }
+    async function melt(t, i, dir, w, ayar) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy', g = C.w750(w, ayar);
+      const amount = C.meltAmount(w, ayar, S.melt, dir, pr.m, S);
+      const r = { id: id(), type: 'melt', dir, cid: x.id, cust: c, desc: 'طلای آبشده', w, ayar, pct: S.melt, w750: g, p: pr.m, vp: pr.m, amount, pf: C.tradeProfit(buy ? g : 0, buy ? 0 : g, buy ? -amount : amount, pr.m) };
+      await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
+    }
+    async function contract(t, i, items, down, note) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), w = sum(its, it => it.w);
+      const ct = { id: id(), cid: x.id, cust: c, items: its, p0: pr.n, grams0: w, f: C.instGrams0(its, S) / w, amount0: sum(its, it => it.amount), payments: [], note, set };
+      await stamp(ct, t, c.nid, ct.amount0); seen(x, t);
+      const g = C.payGrams(ct, down, pr.n, S);
+      ct.payments.push({ id: id(), no: ct.no, t: ct.t, code: ct.code, amount: down, p: pr.n, vp: pr.m, grams: g, before: ct.grams0, rem: Math.max(0, ct.grams0 - g), down: true, pf: C.payProfit(ct, g, down, pr.n, pr.m) });
+      db.inst.push(ct);
+      return ct;
+    }
+    async function pay(t, ct, amt) {
+      const pr = pricesAgo(dayOf(t));
+      if (amt === 'all') amt = C.payoff(ct, pr.n, S);
+      const g = C.payGrams(ct, amt, pr.n, S);
+      const p = { id: id(), amount: amt, p: pr.n, vp: pr.m, grams: g, before: C.instRemain(ct), pf: C.payProfit(ct, g, amt, pr.n, pr.m) };
+      await stamp(p, t, ct.cust.nid, amt);
+      ct.payments.push(p);
+      p.rem = C.instRemain(ct);
+      if (!p.rem) ct.closed = p.t;
+    }
+    async function deliver(t, ct) {
+      const d = { id: id(), amount: sum(ct.payments.filter(p => !p.void), p => p.amount) };
+      await stamp(d, t, ct.cust.nid, d.amount);
+      ct.dlv = [d];
+    }
+    function convert(t, grams, note) {
+      const pr = pricesAgo(dayOf(t));
+      db.conv.push({ id: id(), t: t.toISOString(), amount: Math.round(grams * pr.m / 1000) * 1000, grams, stock: true, note });
+    }
+
+    await sale(at(19, 10, 40), 0, [['انگشتر', 3.12, 18, 10]]);
+    await used(at(17, 12, 15), 1, 'buy', 'النگوی شکسته', 7.85);
+    const c1 = await contract(at(15, 11, 5), 2, [['نیم‌ست', 12.4, 14, 8]], 60000000, 'اقساط ماهانه');
+    await sale(at(14, 17, 30), 3, [['زنجیر', 6.3, 9, 5], ['پلاک', 1.45, 20, 12]]);
+    const c2 = await contract(at(13, 16, 20), 0, [['حلقه', 2.9, 12, 7]], 10000000, '');
+    await melt(at(12, 13, 20), 4, 'buy', 25.6, 740);
+    const c3 = await contract(at(11, 10, 10), 5, [['گوشواره', 4.2, 16, 9]], 15000000, 'دو قسط');
+    await sale(at(10, 16, 45), 1, [['دستبند', 5.18, 15, 9]]);
+    convert(at(9, 12, 0), 4, 'از بنکدار');
+    await pay(at(8, 11, 30), c3, 20000000);
+    await used(at(7, 18, 10), 0, 'sell', 'انگشتر دست دوم', 2.35);
+    await pay(at(6, 10, 25), c1, 40000000);
+    await pay(at(5, 15, 40), c3, 'all');
+    await deliver(at(4, 12, 50), c3);
+    await sale(at(3, 14, 0), 4, [['گردنبند', 8.75, 13, 7]]);
+    await pay(at(3, 17, 15), c2, 'all');
+    await melt(at(2, 11, 15), 3, 'sell', 12, 750);
+    await sale(at(1, 17, 5), 2, [['انگشتر نگین‌دار', 3.42, 18, 10]]);
+    await sale(ago(150, 0), 5, [['النگو', 2, 12, 6]]);
+    await used(ago(95, 1), 3, 'buy', 'گوشواره‌ی شکسته', 3.1);
+    await pay(ago(30, 2), c1, 25000000);
+    return db;
+  }
+  const isDb = d => d && d.meta && Array.isArray(d.tx) && Array.isArray(d.customers) && Array.isArray(d.inst);
+
+  const NOPRINT = 'این نسخه‌ی نمایشی در مرورگر است و چاپ نمی‌کند؛ برنامه‌ی ویندوز همین برگه را روی کاغذ A5 چاپ می‌کند.';
+  const NOFILE = 'در نسخه‌ی نمایشی مرورگر فایل ذخیره یا باز نمی‌شود؛ در برنامه‌ی ویندوز کار می‌کند.';
+  const no = err => async () => ({ ok: false, err });
+  window.api = {
+    async load() {
+      let db = null;
+      try { db = JSON.parse(store.get(KEY)); } catch {}
+      if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.0.0', warn: '', live: live() };
+    },
+    async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
+    sign,
+    print: no(NOPRINT), pdf: no(NOFILE), backup: no(NOFILE), restore: no(NOFILE), csv: no(NOFILE),
+    printers: async () => [],
+    openData() {},
+    pricesRestart: async () => {},
+    pricesTest: no('نسخه‌ی نمایشی به اینترنت وصل نمی‌شود؛ در برنامه‌ی ویندوز همین دکمه API را آزمایش می‌کند.'),
+    onPrices(cb) { subs.push(cb); }
+  };
+
+  /* ---------- a small note on the page, with a reset ---------- */
+  const st = document.createElement('style');
+  st.textContent = `.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;background:#f3dfa6;color:#3a2a12;padding:4px 12px;font-size:13.5px;line-height:1.5;text-align:center}
+.demo button{flex:none;min-height:32px;padding:2px 12px;border-radius:8px;border:1px solid #b8892d;background:#fff8e6;color:#3a2a12;font:inherit;font-weight:700;cursor:pointer}
+.demo button:focus-visible{outline:3px solid #b8892d;outline-offset:2px}
+@media(max-width:900px){.sale{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}.three label:last-child{grid-column:auto}}
+@media(max-width:600px){.kpis,.kpis.k3{grid-template-columns:minmax(0,1fr)}}`;
+  document.head.appendChild(st);
+  const bar = document.createElement('div');
+  bar.className = 'demo';
+  bar.setAttribute('role', 'note');
+  bar.innerHTML = '<span>نسخه‌ی نمایشی: مشتری‌ها، برگه‌ها و قیمت‌ها نمونه‌اند و فقط در همین مرورگر می‌مانند. چاپ فقط در برنامه‌ی ویندوز.</span><button type="button">شروع دوباره</button>';
+  const btn = bar.querySelector('button');
+  btn.onclick = () => {
+    if (btn.dataset.sure) { store.del(KEY); location.reload(); return; }
+    btn.dataset.sure = '1';
+    btn.textContent = 'همه پاک شود؟ دوباره بزنید';
+    setTimeout(() => { delete btn.dataset.sure; btn.textContent = 'شروع دوباره'; }, 4000);
+  };
+  document.body.prepend(bar);
+})();

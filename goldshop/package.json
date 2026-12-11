@@ -12,7 +12,8 @@
     "test": "node --test test/*.test.js",
     "fonts": "node scripts/copy-fonts.js",
     "dist": "node scripts/dist.js",
-    "icon": "node scripts/make-icon.js"
+    "icon": "node scripts/make-icon.js",
+    "demo": "node scripts/web-demo.js"
   },
   "devDependencies": {
     "@fontsource/lalezar": "5.3.0",
