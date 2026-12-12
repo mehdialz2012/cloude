@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const C = window.Core;
-  const KEY = 'zar-demo-7';
+  const KEY = 'zar-demo-8';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -80,11 +80,15 @@
     const pmv = (pm, amount) => (!pm ? undefined : typeof pm === 'string' ? { [pm]: Math.abs(amount) } : pm);
     const priced = (items, p) => items.map(([name, w, wage, bw]) => { const it = { name, w, wage, bw }; return { ...it, amount: C.newAmount(it, p, S) }; });
 
-    async function sale(t, i, items, pm) {
+    // got0: on credit (نسیه), only this much received on the day; the rest comes in later receipts.
+    async function sale(t, i, items, pm, got0) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), amount = sum(its, it => it.amount);
-      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr.n, pr.m, set, amount), set, pm: pmv(pm, amount) };
+      const r = { id: id(), type: 'new', cid: x.id, cust: c, items: its, p: pr.n, vp: pr.m, w: sum(its, it => it.w), amount, pf: C.saleProfit(its, pr.n, pr.m, set, amount), set, pm: pmv(pm, got0 == null ? amount : got0) };
+      if (got0 != null) { r.got0 = got0; r.rcv = []; }
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
+      return r;
     }
+    function receive(t, r, amount, note, pm) { r.rcv.push({ id: id(), t: t.toISOString(), amount, note, pm: pmv(pm, amount) }); }
     // Coins sold in the coin tab: each keeps the average purchase price of its kind, for the profit.
     async function coinSell(t, i, coins, pm) {
       const { x, c } = who(i), book = C.coinBook(db, coinOpen);
@@ -102,8 +106,10 @@
     }
     async function used(t, i, dir, desc, w, paid0, pm, keep) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy';
-      const p = buy ? Math.round(pr.n * (1 - S.usedBuy / 100)) : pr.u, amount = C.usedAmount(w, p, S);
-      const r = { id: id(), type: 'used', dir, cid: x.id, cust: c, desc, w, p, vp: pr.m, amount, pf: C.tradeProfit(buy ? w : 0, buy ? 0 : w, buy ? -amount : amount, pr.m), pm: pmv(pm, paid0 == null ? amount : paid0) };
+      const p = buy ? Math.round(pr.n * (1 - S.usedBuy / 100)) : pr.u, amount = buy ? C.usedAmount(w, p, S) : C.usedSellAmount(w, p, S);
+      const pf = buy ? C.tradeProfit(w, 0, -amount, pr.m) : C.usedSellProfit(w, p, pr.m, S, amount);
+      const r = { id: id(), type: 'used', dir, cid: x.id, cust: c, desc, w, p, vp: pr.m, amount, pf, pm: pmv(pm, paid0 == null ? amount : paid0) };
+      if (!buy) r.set = { profit: S.profit, tax: S.tax };
       if (paid0 != null) { r.paid0 = paid0; r.pays = []; }
       if (keep && !buy) r.keep = true;
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
@@ -127,7 +133,7 @@
       const r = { id: id(), pid: p.id, t: t.toISOString(), type, v, ...e, note: note || '' };
       if (!o.by && e.cash) r.pm = pmv(pm, e.cash);
       if (o.dof) r.dof = o.dof.id;
-      if (C.MELT_TR.includes(type)) { r.vp = pricesAgo(dayOf(t)).m; r.pf = C.peerProfit(type, v, r.vp); }
+      if (C.MELT_TR.includes(type) || type === 'giveUsed') { r.vp = pricesAgo(dayOf(t)).m; r.pf = C.peerProfit(type, v, r.vp); }
       db.ledger.push(r);
       // Another colleague paid (or received) for the shop: the same amount in that colleague's account.
       if (o.by) {
@@ -163,11 +169,6 @@
       if (keep && !buy) r.keep = true;
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
       return r;
-    }
-    async function keepOut(t, r) {
-      const d = { id: id() };
-      await stamp(d, t, r.cust.nid, 0);
-      (r.dlv = r.dlv || []).push(d);
     }
     async function contract(t, i, items, down, note, o = {}) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), w = sum(its, it => it.w);
@@ -228,8 +229,8 @@
     await coinSell(at(6, 12, 45), 3, [['ربع سکه', 2, 28500000]]);
     const k1 = await coinBuy(at(5, 11, 20), 4, [['نیم سکه', 1, 54500000], ['ربع سکه', 1, 27900000]], 'card', 50000000);
     await pay(at(5, 15, 40), c3, 'all', 'pos');
-    // Bought and left in the shop: handed over two days later (below).
-    const kp1 = await melt(at(4, 10, 40), 2, 'sell', 3, 750, 'card', true);
+    // Melted gold bought and left in the shop: it goes into her gold account; 2 g handed over two days later (below).
+    await melt(at(4, 10, 40), 2, 'sell', 3, 750, 'card', true);
     await deliver(at(4, 12, 50), c3);
     await exch(at(4, 16, 30), 1, [['النگو', 9.6, 12, 7]], [['النگوی کهنه', 8.2], ['انگشتر کهنه', 1.9]]);
     await sale(at(3, 14, 0), 4, [['گردنبند', 8.75, 13, 7]], 'card');
@@ -238,11 +239,14 @@
     await pay(at(3, 17, 15), c2, 'all');
     const u1 = await used(at(3, 17, 50), 4, 'buy', 'سرویس کهنه', 14.3, 80000000);
     await melt(at(2, 11, 15), 3, 'sell', 12, 750, 'card');
-    await keepOut(at(2, 16, 20), kp1);
+    await goldOut(at(2, 16, 20), 2, 2, 'بخشی از آبشده‌ی خریده');
     payLater(at(1, 10, 15), u1, 50000000, '', 'card');
     // Bought and still kept in the shop.
     await used(at(1, 11, 30), 5, 'sell', 'دستبند دست دوم', 4.6, null, 'pos', true);
     await sale(at(1, 17, 5), 2, [['انگشتر نگین‌دار', 3.42, 18, 10]]);
+    // On credit: part paid on the day, a receipt later, the rest still owed.
+    const cr1 = await sale(at(6, 13, 20), 1, [['دستبند', 6.1, 16, 9]], 'card', 40000000);
+    receive(at(2, 12, 40), cr1, 15000000, '', 'cash');
     await coinSell(at(1, 17, 8), 2, [['ربع سکه', 1, 28800000]]);
     await sale(ago(150, 0), 5, [['النگو', 2, 12, 6]]);
     await used(ago(95, 1), 3, 'buy', 'گوشواره‌ی شکسته', 3.1);
@@ -272,6 +276,8 @@
     ledger(at(1, 12, 30), b2, 'getGold', { w: 4 }, 'تحویل آبشده‌ی خرید ' + C.dS(m2.t), '', { dof: m2 });
     const pm3 = Math.round(pricesAgo(1).m * 1.008);
     ledger(at(1, 16, 0), b3, 'meltSellDebt', { w: 2.5, price: pm3, mz: C.gramMz(pm3), nd: true }, 'تحویل در مراجعه‌ی بعد');
+    // Used gold given to the کیفی: counted at 745, at the board price of new gold, owed as money.
+    ledger(at(2, 15, 0), b3, 'giveUsed', { w: 6.4, ayar: 745, bp: pricesAgo(2).n }, 'النگوی شکسته');
     // Profit turned into melted gold twice: bought from the wholesaler on account, and once paid from the drawer.
     convert(at(7, 11, 0), 3, '', { peer: b1, later: true, mz: C.gramMz(pricesAgo(7).m) });
     convert(at(3, 18, 30), 1, 'از بازار', { pm: 'cash' });
@@ -289,6 +295,9 @@
     const cashOf = e => (e.cash ? C.pmOf(e.pm, e.cash).cash : 0), y0 = at(1, 0, 0), y1 = at(0, 0, 0), E = C.events(db);
     const open = 120000000 + sum(E.filter(e => new Date(e.t) < y0), cashOf), T = E.filter(e => new Date(e.t) >= y0 && new Date(e.t) < y1).map(cashOf);
     const exp = Math.round(open + sum(T, v => v));
+    // Last week's stock count: 0.12 g short, written down without correcting the stock.
+    const k0 = at(7, 20, 0), kc = Math.round((850 + sum(E.filter(e => new Date(e.t) < k0), e => e.in - e.out)) * 1000) / 1000;
+    db.counts = [{ id: id(), t: k0.toISOString(), w: Math.round((kc - 0.12) * 1000) / 1000, calc: kc, adj: false, note: 'شمارش هفتگی' }];
     db.closes.push({ id: id(), day: C.dKey(y0), t: at(1, 20, 30).toISOString(), open: Math.round(open), expected: exp, counted: exp - 50000, diff: -50000, note: 'شمارش آخر شب' });
     return db;
   }
@@ -315,7 +324,7 @@
       let db = null;
       try { db = JSON.parse(store.get(KEY)); } catch {}
       if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
-      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.6.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.7.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
     },
     async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
     sign,

@@ -134,6 +134,8 @@
   const newAmount = (it, p, s) => rnd(effW(it.w, it.wage, s) * p, s.round);
   // Second-hand: weight x second-hand gram price.
   const usedAmount = (w, p, s) => rnd(w * p, s.round);
+  // Second-hand sold to a customer: no wage, but the shop's profit% and second% like new gold.
+  const usedSellAmount = (w, p, s) => rnd(effW(w, 0, s) * p, s.round);
   // Melted gold: weight converted to 750, plus pct% when selling, minus pct% when buying.
   const w750 = (w, ayar) => w * ayar / 750;
   const meltEff = (w, ayar, pct, dir) => w750(w, ayar) * (1 + (dir === 'sell' ? 1 : -1) * pct / 100);
@@ -192,6 +194,13 @@
   }
   // Buying or selling gold by weight: cash is + received / − paid.
   const tradeProfit = (gIn, gOut, cash, vp) => { const z = ZP(); z.total = z.trade = cash + (gIn - gOut) * vp; return z; };
+  // Second-hand sold to a customer at gram price p with the two percentages: those show as p7 and p2,
+  // the rest of the money against the gold's value at vp as trade.
+  function usedSellProfit(w, p, vp, s, amount) {
+    const z = tradeProfit(0, w, amount, vp);
+    z.p7 = w * s.profit / 100 * p; z.p2 = w * s.tax / 100 * p; z.trade = z.total - z.p7 - z.p2;
+    return z;
+  }
   // Exchange: new pieces sold as in a sale, old gold taken in at the exchange price, on one invoice.
   const exchProfit = (items, p, vp, s, amountOut, wIn, amountIn) => addZ(saleProfit(items, p, vp, s, amountOut), tradeProfit(wIn, 0, -amountIn, vp));
   // Gold account: the customer pays `amount` for g grams of melted gold that the shop keeps for them.
@@ -267,9 +276,13 @@
   // Each entry changes the balance with the colleague (g grams, m toman; + = they owe the shop)
   // and moves gold or cash in or out of the shop. wage is a percentage of the weight, in gold.
   // viaPay / viaGet are made by the app only: another colleague paid (or received) for the shop.
+  const usedAt = v => (v.w || 0) * (v.ayar || 745) / 750;
   const LEDGER = {
     getGoods: { label: 'دریافت جنس از همکار', f: ['w', 'wage', 'wm'], calc: v => ({ g: -v.w * (1 + v.wage / 100), m: -v.wm, gin: v.w }) },
     giveGoods: { label: 'دادن جنس به همکار', f: ['w', 'wage', 'wm'], calc: v => ({ g: v.w * (1 + v.wage / 100), m: v.wm, gout: v.w }) },
+    // Used gold given to a colleague, who counts it at a lower fineness (745) and takes it at the board price
+    // of new gold: owed to the shop as money (the default) or, when v.asGold, as grams of 750.
+    giveUsed: { label: 'دادن طلای کارکرده به همکار', f: ['w', 'ayar', 'bp'], calc: v => (v.asGold ? { g: Math.round(usedAt(v) * 1000) / 1000, gout: v.w } : { m: Math.round(usedAt(v) * v.bp), gout: v.w }) },
     getGold: { label: 'دریافت طلا یا آبشده', f: ['w'], calc: v => ({ g: -v.w, gin: v.w }) },
     giveGold: { label: 'دادن طلا یا آبشده', f: ['w'], calc: v => ({ g: v.w, gout: v.w }) },
     meltDebt: { label: 'خرید آبشده، پول بعداً', f: ['w', 'price'], calc: v => ({ m: -Math.round(v.w * v.price), gin: v.w }) },
@@ -309,6 +322,7 @@
   // Melted gold traded with a colleague, valued like any trade: money against the gold's value at vp
   // (the board's melted price). Whether it was handed over yet does not change the profit.
   function peerProfit(type, v, vp) {
+    if (type === 'giveUsed' && vp > 0) return tradeProfit(0, v.w, Math.round(usedAt(v) * v.bp), vp);
     if (!MELT_TR.includes(type) || !(vp > 0)) return ZP();
     const amount = Math.round(v.w * v.price), buy = MELT_IN.includes(type);
     return buy ? tradeProfit(v.w, 0, -amount, vp) : tradeProfit(0, v.w, amount, vp);
@@ -362,7 +376,7 @@
     for (const e of db.ledger || []) {
       if (e.void) continue;
       // The sum shown: a melted gold trade's price, otherwise the money that moved (the shop's, or the colleague's who paid for it).
-      const ev0 = e.v || {}, amount = MELT_TR.includes(e.type) ? Math.round((ev0.w || 0) * (ev0.price || 0)) : Math.abs(e.cash) || (e.by || e.type === 'viaPay' || e.type === 'viaGet' ? Math.abs(e.m) : 0);
+      const ev0 = e.v || {}, amount = MELT_TR.includes(e.type) ? Math.round((ev0.w || 0) * (ev0.price || 0)) : e.type === 'giveUsed' ? Math.round(usedAt(ev0) * (ev0.bp || 0)) : Math.abs(e.cash) || (e.by || e.type === 'viaPay' || e.type === 'viaGet' ? Math.abs(e.m) : 0);
       ev({ kind: 'peer', t: e.t, no: 0, ref: e, peer: peers.get(e.pid) || {}, cid: null, in: e.gin, out: e.gout, cash: e.cash, amount, w: e.gin || e.gout || Math.abs(e.g) || ev0.w || 0, pf: e.pf || Z, pm: e.pm });
     }
     // A stock count that corrected the stock: the difference enters (surplus) or leaves (shortage).
@@ -484,10 +498,10 @@
   return {
     toEn, num, fa, fy, f2, faD, fm, esc, words, MN, WD, jp, dS, tS, dL, dKey, fromJ, addMonthsJ, parseJ, monthLen, daysBetween,
     normNid, normPhone, validNid, validMobile,
-    rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount, MZ, mzGram, gramMz,
+    rnd, effW, newAmount, usedAmount, usedSellAmount, usedSellProfit, w750, meltEff, meltAmount, MZ, mzGram, gramMz,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
     ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, goldGrams, goldDep, goldBal, goldLines, isKept, inGold, keptW, coinBook, owed, paidNow, txPaid, txDue, gotNow, custPaid, custDue, PM, pmOf,
-    LEDGER, ledgerEntry, peerBalance, MELT_IN, MELT_OUT, MELT_TR, VIA, VIA_GIVE, VIA_GET, viaEntries, peerProfit, ndLeft, nextDue, fillTpl, parseScale,
+    LEDGER, usedAt, ledgerEntry, peerBalance, MELT_IN, MELT_OUT, MELT_TR, VIA, VIA_GIVE, VIA_GET, viaEntries, peerProfit, ndLeft, nextDue, fillTpl, parseScale,
     events, aggregate, unconverted, KIND, signText, codeFromHex
   };
 });

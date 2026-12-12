@@ -51,6 +51,13 @@ test('new gold: (weight + wage% + 7% + 2%) x gram price', () => {
 
 test('second-hand and melted gold', () => {
   assert.equal(C.usedAmount(6.4, 10655000, S), 68192000);
+  // Second-hand sold to a customer: no wage, 7% and 2% on the second-hand price: 3 x 1.09 x 10,650,000.
+  assert.equal(C.usedSellAmount(3, 10650000, S), 34826000);
+  const up = C.usedSellProfit(3, 10650000, 10000000, S, 34826000);
+  assert.equal(Math.round(up.total), 4826000);
+  assert.equal(Math.round(up.p7), 2236500);
+  assert.equal(Math.round(up.p2), 639000);
+  assert.equal(Math.round(up.trade), 4826000 - 2236500 - 639000);
   // 20.5 g at 740 -> 20.2267 g of 750; sell adds 1% -> 20.4289 g
   assert.ok(Math.abs(C.meltEff(20.5, 740, 1, 'sell') - 20.5 * 740 / 750 * 1.01) < 1e-9);
   assert.ok(Math.abs(C.meltEff(20.5, 740, 1, 'buy') - 20.5 * 740 / 750 * 0.99) < 1e-9);
@@ -482,4 +489,18 @@ test('stock count: the difference changes the stock only when it was applied', (
   db.counts[0].void = true;
   assert.equal(C.aggregate(C.events(db)).out, 0);
   assert.equal(C.KIND.count, 'شمارش موجودی');
+});
+
+test('used gold given to a colleague: counted at 745, priced at the board price of new gold', () => {
+  // 10 g x 745 / 750 = 9.933 g of 750; at 11,000,000 a gram -> 109,266,667 owed to the shop.
+  const r = C.ledgerEntry('giveUsed', { w: 10, ayar: 745, bp: 11000000 });
+  assert.deepEqual([r.m, r.g, r.gout, r.cash], [109266667, 0, 10, 0]);
+  const g = C.ledgerEntry('giveUsed', { w: 10, ayar: 745, bp: 11000000, asGold: true });
+  assert.deepEqual([g.m, g.g, g.gout], [0, 9.933, 10]);
+  // Profit against the melted value of the 10 g given.
+  assert.equal(Math.round(C.peerProfit('giveUsed', { w: 10, ayar: 745, bp: 11000000 }, 10000000).total), 9266667);
+  // Shown in reports at its value.
+  const db = { tx: [], inst: [], conv: [], ledger: [{ id: 'e', pid: 'p', t: '2026-01-01T10:00:00Z', type: 'giveUsed', v: { w: 10, ayar: 745, bp: 11000000 }, ...r }] };
+  const ev = C.events(db).find(e => e.kind === 'peer');
+  assert.deepEqual([ev.amount, ev.out], [109266667, 10]);
 });
