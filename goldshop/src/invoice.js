@@ -1,5 +1,5 @@
 /* Builds the A5 invoice/receipt sheet used both for the on-screen preview and for printing.
-   doc = { title, no, t, code, whoLbl, cust:{name,nid,phone}, rows:[{name,sub,w,amount,neg,key}],
+   doc = { title, sub (what the sheet is for, under the title), no, t, code, whoLbl, cust:{name,nid,phone}, rows:[{name,sub,w,amount,neg,key}],
            sums:[[label,value]], total (null: no total, as on a handover receipt), totalLabel, extra:[[label,value]], table:{title,head,rows,more}, note, void }
    A row's w or amount may be null (shown as a dash); neg rows are subtracted (old gold in an exchange).
    opt = { edit, empty, copy (a label such as «نسخه‌ی خریدار»), k, tight (from fit) } */
@@ -31,7 +31,7 @@
     const contact = [S.addr ? `<p>${esc(S.addr)}</p>` : '', S.tel ? `<p>تلفن: <span class="ltr">${esc(C.faD(S.tel))}</span></p>` : ''].join('') || '<p class="miss">نشانی و تلفن را در تنظیمات بنویسید.</p>';
     const who = doc.whoLbl || 'خریدار';
     const k = opt.k > 0 && opt.k < 1 ? +opt.k : 0;
-    return `<div class="iz${opt.tight ? ' tight' : ''}"${k ? ` style="--k:${k}"` : ''}>` + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>شماره ${doc.no ? C.fy(doc.no) : '—'}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
+    return `<div class="iz${opt.tight ? ' tight' : ''}"${k ? ` style="--k:${k}"` : ''}>` + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b>${doc.sub ? `<span class="isub">${esc(doc.sub)}</span>` : ''}<span>شماره ${doc.no ? C.fy(doc.no) : '—'}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid)) || '—'}</b></div><div><span>تلفن همراه</span><b class="ltr">${esc(C.faD(doc.cust.phone)) || '—'}</b></div></div>` +
       `<table class="it"><thead><tr><th class="c">ردیف</th><th>شرح</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th>${ed ? '<th class="noprint"></th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` +
       (doc.sums && doc.sums.length ? `<div class="isum">${doc.sums.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : '') +
@@ -103,7 +103,7 @@
     const td = (c, i) => wide.has(i) ? `<td title="${esc(c)}">${esc(c)}</td>` : `<td${isNum(c) ? ' class="n"' : ''}>${esc(c)}</td>`;
     const table = rows => `<table class="stt" style="font-size:${pt.toFixed(2)}pt"><colgroup>${cols}</colgroup><thead><tr>${doc.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(td).join('')}</tr>`).join('') || `<tr><td colspan="${doc.head.length}" class="er">چیزی ثبت نشده.</td></tr>`}</tbody></table>`;
     return chunks.map((rows, pi) => `<div class="sheet st"><div class="ib">` +
-      `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b><span>تهیه ${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span><span>صفحه ${fa(pi + 1)} از ${fa(n)}</span></div></header>` +
+      `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b>${doc.sub ? `<span class="isub">${esc(doc.sub)}</span>` : ''}<span>تهیه ${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span><span>صفحه ${fa(pi + 1)} از ${fa(n)}</span></div></header>` +
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid || '')) || '—'}</b></div><div><span>تلفن</span><b class="ltr">${esc(C.faD(doc.cust.phone || '')) || '—'}</b></div></div>` +
       (rows.length || pi === 0 ? table(rows) : '') +
       (pi === n - 1

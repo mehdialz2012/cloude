@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="invoice.css">
 <link rel="stylesheet" href="app.css">
 </head>
-<body data-view="sale">
+<body data-view="cust">
 <header class="hd">
   <div class="top">
     <div class="sign"><h1 id="shopName">طلا و جواهر فرانسه</h1><p class="clock"><span id="today"></span>، <span id="clock"></span></p></div>
@@ -20,13 +20,6 @@
     </div>
   </div>
   <nav class="tabs" role="tablist"><span class="ink" id="tabInk" aria-hidden="true"></span>
-    <button role="tab" data-v="sale">طلای نو</button>
-    <button role="tab" data-v="exch">معاوضه</button>
-    <button role="tab" data-v="used">دست دوم</button>
-    <button role="tab" data-v="melt">آبشده</button>
-    <button role="tab" data-v="coins">سکه</button>
-    <button role="tab" data-v="inst">قسطی</button>
-    <button role="tab" data-v="gold">حساب طلایی</button>
     <button role="tab" data-v="cust">مشتریان</button>
     <button role="tab" data-v="peers">همکاران</button>
     <button role="tab" data-v="reports">گزارش</button>
@@ -35,28 +28,13 @@
 </header>
 
 <main>
-<section id="v-sale"></section>
-<section id="v-exch" hidden></section>
-<section id="v-used" hidden></section>
-<section id="v-melt" hidden></section>
-<section id="v-coins" hidden></section>
-
-<section id="v-inst" hidden>
-  <div class="per">
-    <div class="seg" id="iSeg"><button data-s="list" aria-pressed="true">قراردادها</button><button data-s="new" aria-pressed="false">قرارداد قسطی جدید</button></div>
-    <div class="row" id="iFilt"><input id="iQ" class="search" placeholder="جستجو: نام، کد ملی، شماره قرارداد" autocomplete="off"><select id="iSt" aria-label="وضعیت"><option value="open">باز</option><option value="ready">آماده تحویل</option><option value="late">قسط عقب‌افتاده</option><option value="dlv">تحویل‌شده</option><option value="all">همه</option></select></div>
-  </div>
-  <div id="instList"></div>
-  <div id="instNew" hidden></div>
-</section>
-
-<section id="v-gold" hidden></section>
-<section id="v-cust" hidden>
+<section id="v-cust">
   <div id="custList">
     <div class="split">
       <div>
-        <div class="per"><input id="cQ" class="search big" placeholder="🔍 جستجوی مشتری: نام، کد ملی یا شماره همراه" autocomplete="off" aria-label="جستجوی مشتری"><span class="muted" id="cCount"></span></div>
-        <div class="card"><div class="scroll"><table class="lt"><thead><tr><th>نام</th><th>کد ملی</th><th>تلفن همراه</th><th>معامله</th><th>آخرین</th><th>حساب‌های باز</th></tr></thead><tbody id="cBody"></tbody></table></div></div>
+        <div class="per"><input id="cQ" class="search big" placeholder="🔍 جستجوی مشتری: نام، کد ملی یا شماره همراه" autocomplete="off" aria-label="جستجوی مشتری"><button class="pri" id="cNew">+ مشتری جدید</button></div>
+        <p class="muted" id="cCount"></p>
+        <div class="card"><div class="scroll ctable"><table class="lt"><thead><tr><th>نام</th><th>کد ملی</th><th>تلفن همراه</th><th>معامله</th><th>آخرین</th><th>حساب‌های باز</th></tr></thead><tbody id="cBody"></tbody></table></div></div>
       </div>
       <div>
         <div class="card"><h3>استعلام اصالت برگه</h3>
@@ -65,14 +43,41 @@
           <div class="row"><button class="pri" id="vBtn">استعلام</button></div>
           <div id="vRes" aria-live="polite"></div>
         </div>
-        <div class="card" id="keepCard" hidden><h3>امانت مشتریان نزد مغازه <span class="muted" id="keepCount"></span></h3>
-          <p class="muted">طلایی که مشتری خرید و در مغازه گذاشت. روی ردیف بزنید تا پرونده باز شود.</p>
-          <div class="scroll"><table class="lt"><thead><tr><th>مشتری</th><th>شماره</th><th>شرح</th><th>وزن (گرم)</th><th></th></tr></thead><tbody id="keepBody"></tbody></table></div>
-        </div>
       </div>
     </div>
+    <div class="card mt" id="openCard"><div class="cardhd"><h3>کارهای باز</h3>
+      <div class="seg" id="oSeg"><button data-o="inst">قسطی<i id="oN-inst"></i></button><button data-o="keep">امانت<i id="oN-keep"></i></button><button data-o="due">طلب مشتری‌ها از مغازه<i id="oN-due"></i></button><button data-o="credit">نسیه<i id="oN-credit"></i></button><button data-o="gold">حساب‌های طلایی<i id="oN-gold"></i></button></div></div>
+      <div id="o-inst">
+        <div class="row" id="iFilt"><input id="iQ" class="search sm" placeholder="جستجو: نام، کد ملی، شماره قرارداد" autocomplete="off" aria-label="جستجوی قرارداد"><select id="iSt" aria-label="وضعیت"><option value="open">باز</option><option value="ready">آماده تحویل</option><option value="late">قسط عقب‌افتاده</option><option value="dlv">تحویل‌شده</option><option value="all">همه</option></select></div>
+        <div id="instList"></div>
+      </div>
+      <div id="o-keep" hidden><p class="muted">طلای دست دومی که مشتری خرید و در مغازه گذاشت. آبشده‌ای که مشتری در مغازه می‌گذارد در حساب طلایی‌اش می‌آید.</p>
+        <div class="scroll"><table class="lt"><thead><tr><th>مشتری</th><th>شماره</th><th>شرح</th><th>وزن (گرم)</th><th></th></tr></thead><tbody id="keepBody"></tbody></table></div></div>
+      <div id="o-due" hidden></div>
+      <div id="o-credit" hidden></div>
+      <div id="o-gold" hidden></div>
+    </div>
   </div>
-  <div id="custProf" hidden></div>
+  <div id="custProf" hidden>
+    <div id="profHead"></div>
+    <nav class="dtabs" id="dealTabs" role="tablist" aria-label="معامله با این مشتری"><span class="dink" id="dealInk" aria-hidden="true"></span>
+      <button role="tab" data-d="sale">طلای نو</button>
+      <button role="tab" data-d="exch">معاوضه</button>
+      <button role="tab" data-d="used">دست دوم</button>
+      <button role="tab" data-d="melt">آبشده</button>
+      <button role="tab" data-d="coins">سکه</button>
+      <button role="tab" data-d="inst">قسطی</button>
+      <button role="tab" data-d="gold">حساب طلایی</button>
+    </nav>
+    <section id="v-sale" class="deal"></section>
+    <section id="v-exch" class="deal" hidden></section>
+    <section id="v-used" class="deal" hidden></section>
+    <section id="v-melt" class="deal" hidden></section>
+    <section id="v-coins" class="deal" hidden></section>
+    <section id="v-inst" class="deal" hidden><div id="instMine"></div><div id="instNew"></div></section>
+    <section id="v-gold" class="deal" hidden></section>
+    <div id="profRecs"></div>
+  </div>
 </section>
 
 <section id="v-peers" hidden></section>
@@ -86,6 +91,7 @@
   <div id="kpis"></div>
   <div class="card conv" id="convBox"></div>
   <div class="card cash" id="cashBox"></div>
+  <div class="card cash" id="countBox"></div>
   <div class="rep">
     <div class="chart"><h3>طلای فروخته‌شده و خریداری‌شده (گرم)</h3>
       <div class="lg"><span><i style="background:var(--wine)"></i>فروش، بالای خط</span><span><i style="background:var(--bar2)"></i>خرید، پایین خط</span></div>
@@ -96,6 +102,7 @@
       <p id="howEx"></p>
     </div>
   </div>
+  <div class="card mt" id="coinBox"></div>
   <div class="card mt"><div class="cardhd"><h3>معامله‌ها <span class="muted" id="rCount"></span></h3><div class="row"><input id="rQ" class="search sm" placeholder="جستجو: نام، شرح، شماره" autocomplete="off" aria-label="جستجو در معامله‌ها"><button class="ghost" id="rCsv">خروجی اکسل (CSV)</button></div></div>
     <div class="scroll"><table class="lt"><thead><tr><th>زمان</th><th>شماره</th><th>نوع</th><th>طرف معامله</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th><th>سود (تومان)</th></tr></thead><tbody id="rBody"></tbody></table></div>
   </div>

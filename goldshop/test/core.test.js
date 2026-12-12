@@ -417,22 +417,69 @@ test('melted gold traded with a colleague: sold too, not handed over yet, profit
   assert.deepEqual([z.in, z.qB, z.qBA, z.pMelt], [3, 5, 50e6, 0]);
 });
 
-test('melted or used gold the buyer leaves in the shop: stock moves at the handover, profit at the sale', () => {
+test('gold the buyer leaves in the shop: used gold as custody, melted gold into the gold account', () => {
   const pf = C.tradeProfit(0, 1.5, 16.5e6, 10.9e6);
   const x = { id: 'm1', type: 'melt', dir: 'sell', cid: 'c', no: 5, t: '2026-12-01T10:00:00Z', w: 1.5, ayar: 750, w750: 1.5, amount: 16.5e6, pf, keep: true };
   const u = { id: 'u1', type: 'used', dir: 'sell', cid: 'c', no: 6, t: '2026-12-01T11:00:00Z', w: 2, amount: 21e6, pf: C.ZP(), keep: true };
   const db = { tx: [x, u], inst: [], ledger: [], conv: [], peers: [] };
-  assert.ok(C.isKept(x) && C.isKept(u));
-  assert.equal(C.keptW(db), 3.5);
-  assert.equal(C.keptW(db, 'c'), 3.5);
-  let z = C.aggregate(C.events(db));
-  assert.deepEqual([z.out, z.mS, z.uS, z.kpN, z.kpW, z.cash, z.total], [0, 1.5, 2, 2, 3.5, 37.5e6, pf.total]);
-  x.dlv = [{ id: 'k', no: 7, t: '2026-12-04T10:00:00Z' }];
-  assert.ok(!C.isKept(x));
+  assert.ok(!C.isKept(x) && C.inGold(x) && C.isKept(u) && !C.inGold(u));
   assert.equal(C.keptW(db), 2);
+  assert.equal(C.keptW(db, 'c'), 2);
+  assert.equal(C.goldBal(db, 'c'), 1.5);
+  let z = C.aggregate(C.events(db));
+  assert.deepEqual([z.out, z.mS, z.uS, z.kpN, z.kpW, z.mkN, z.mkG, z.cash, z.total], [0, 1.5, 2, 1, 2, 1, 1.5, 37.5e6, pf.total]);
+  // Part of the melted gold handed over from the gold account: it leaves stock then.
+  db.tx.push({ id: 'g1', type: 'gold', dir: 'out', cid: 'c', no: 7, t: '2026-12-03T10:00:00Z', w: 0.5 });
+  assert.equal(C.goldBal(db, 'c'), 1);
+  assert.equal(C.goldLines(db, 'c').length, 2);
   z = C.aggregate(C.events(db));
-  assert.deepEqual([z.out, z.kN, z.kW], [1.5, 1, 1.5]);
+  assert.deepEqual([z.out, z.goN, z.goG], [0.5, 1, 0.5]);
+  // The used gold handed over with its handover receipt.
+  u.dlv = [{ id: 'k', no: 8, t: '2026-12-04T10:00:00Z' }];
+  assert.ok(!C.isKept(u));
+  assert.equal(C.keptW(db), 0);
+  z = C.aggregate(C.events(db));
+  assert.deepEqual([z.out, z.kN, z.kW], [2.5, 1, 2]);
   assert.equal(C.KIND['keep-out'], 'تحویل امانت');
-  x.dlv[0].void = true;
-  assert.equal(C.keptW(db), 3.5);
+  u.dlv[0].void = true;
+  assert.equal(C.keptW(db), 2);
+  // A melted gold sale handed over in one piece before 1.7 stays out of the gold account.
+  const old = { id: 'm0', type: 'melt', dir: 'sell', cid: 'c', no: 2, t: '2026-11-01T10:00:00Z', w: 1, ayar: 750, w750: 1, amount: 1e7, pf: C.ZP(), keep: true, dlv: [{ id: 'k0', no: 3, t: '2026-11-02T10:00:00Z' }] };
+  db.tx.push(old);
+  assert.ok(!C.inGold(old));
+  assert.equal(C.goldBal(db, 'c'), 1);
+});
+
+test('credit on a new gold sale: cash on the day, receipts later, what is still owed', () => {
+  const x = { id: 'n1', type: 'new', cid: 'c', no: 9, t: '2026-12-05T10:00:00Z', w: 3, amount: 60e6, got0: 20e6, rcv: [], pf: C.ZP() };
+  const db = { tx: [x], inst: [], ledger: [], conv: [], peers: [] };
+  assert.equal(C.custDue(x), 40e6);
+  let z = C.aggregate(C.events(db));
+  assert.deepEqual([z.cash, z.nA, z.crG, z.crGN, z.out], [20e6, 60e6, 40e6, 1, 3]);
+  x.rcv.push({ id: 'r1', t: '2026-12-08T10:00:00Z', amount: 15e6, pm: { card: 15e6 } });
+  assert.equal(C.custPaid(x), 35e6);
+  assert.equal(C.custDue(x), 25e6);
+  z = C.aggregate(C.events(db));
+  assert.deepEqual([z.cash, z.crA, z.crN, z.pm.card.in], [35e6, 15e6, 1, 15e6]);
+  assert.equal(C.KIND.crcv, 'دریافت نسیه');
+  x.rcv[0].void = true;
+  assert.equal(C.custDue(x), 40e6);
+  // A sale paid in full has nothing owed.
+  assert.equal(C.custDue({ type: 'new', amount: 5e6 }), 0);
+  x.void = true;
+  assert.equal(C.custDue(x), 0);
+});
+
+test('stock count: the difference changes the stock only when it was applied', () => {
+  const db = { tx: [], inst: [], ledger: [], conv: [], peers: [], counts: [
+    { id: 'k1', t: '2026-12-06T10:00:00Z', w: 98.5, calc: 100, adj: true },
+    { id: 'k2', t: '2026-12-07T10:00:00Z', w: 101, calc: 100, adj: false },
+    { id: 'k3', t: '2026-12-08T10:00:00Z', w: 99, calc: 98.5, adj: true }
+  ] };
+  const E = C.events(db), z = C.aggregate(E);
+  assert.equal(E.length, 2);
+  assert.deepEqual([z.out, z.in, z.ctN, z.ctOut, z.ctIn], [1.5, 0.5, 2, 1.5, 0.5]);
+  db.counts[0].void = true;
+  assert.equal(C.aggregate(C.events(db)).out, 0);
+  assert.equal(C.KIND.count, 'شمارش موجودی');
 });

@@ -15,6 +15,7 @@
 .ih p.miss{color:#a34}
 .ih .dt{text-align:left;display:grid;gap:.4mm;font-size:.9em;color:#3a2a30;white-space:nowrap}
 .ih .dt b{font-size:1.3em;color:#1d1418}
+.ih .dt .isub{font-size:.95em;color:#3a2a30}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .ic{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2mm;margin:3mm 0;background:rgba(255,255,255,.6);border:.25mm solid #cdb9bf;border-radius:1.5mm;padding:2mm 3mm}
 .ic span{display:block;font-size:.8em;color:#6e5b62}
