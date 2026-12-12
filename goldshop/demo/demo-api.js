@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const C = window.Core;
-  const KEY = 'zar-demo-4';
+  const KEY = 'zar-demo-5';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -122,6 +122,23 @@
       return p;
     }
     function ledger(t, p, type, v, note, pm) { const e = C.ledgerEntry(type, v); db.ledger.push({ id: id(), pid: p.id, t: t.toISOString(), type, v, ...e, note: note || '', pm: pmv(pm, e.cash || e.m) }); }
+    // Gold account: money in, melted gold bought from a colleague at the day's asked price, kept for the customer.
+    async function goldDep(t, i, amount, p, pr0, later, pm) {
+      const { x, c } = who(i), vp = pricesAgo(dayOf(t)).m, g = C.goldGrams(amount, p), d = C.goldDep(amount, g, p, !!pr0, vp);
+      const r = { id: id(), type: 'gold', dir: 'dep', cid: x.id, cust: c, w: g, amount, p, pct: 0, pc: p, src: pr0 ? pr0.id : '', cost: d.cost, vp, pf: d.pf, pm: pmv(pm, amount) };
+      await stamp(r, t, c.nid, amount); seen(x, t);
+      if (pr0) {
+        const type = later ? 'meltDebt' : 'meltCash', v = { w: g, price: p }, e = C.ledgerEntry(type, v);
+        const le = { id: id(), pid: pr0.id, t: r.t, type, v, ...e, note: 'حساب طلایی ' + c.name + '، رسید شماره ' + C.fy(r.no), gid: r.id };
+        if (!later) le.pm = pmv('card', e.cash);
+        db.ledger.push(le); r.lid = le.id; r.later = later;
+      }
+      db.tx.push(r);
+    }
+    async function goldOut(t, i, w, note) {
+      const { x, c } = who(i), r = { id: id(), type: 'gold', dir: 'out', cid: x.id, cust: c, w, note };
+      await stamp(r, t, c.nid, 0); seen(x, t); db.tx.push(r);
+    }
     async function melt(t, i, dir, w, ayar, pm) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), buy = dir === 'buy', g = C.w750(w, ayar);
       const amount = C.meltAmount(w, ayar, S.melt, dir, pr.m, S);
@@ -206,6 +223,13 @@
     ledger(at(5, 13, 5), b1, 'giveMoney', { amt: 4500000 }, 'اجرت فاکتور ۲۱۴');
     ledger(at(8, 16, 0), b2, 'giveGoods', { w: 6.2, wage: 0, wm: 0 }, 'امانی');
     ledger(at(2, 17, 30), b2, 'getForGold', { w: 2.7, price: pricesAgo(2).m }, 'تسویه‌ی بخشی از جنس امانی');
+    // Three gold account deposits today and one handover.
+    const pg = Math.round(pricesAgo(0).m * 1.004 / 1000) * 1000;
+    await goldDep(ago(16, 6), 1, 20000000, pg, b1, true, 'card');
+    await goldDep(ago(12, 7), 4, 8000000, pg, b2, false);
+    await goldDep(ago(8, 8), 1, 5000000, pg, b1, true, 'pos');
+    await goldOut(ago(4, 9), 4, 0.3, 'آبشده');
+    db.settings.goldLast = { d: C.dKey(new Date()), p: pg, pid: b1.id };
     // The coin form remembers the last sale price of each kind of coin.
     db.settings.coinLast = {};
     for (const x of db.tx) if (x.type === 'coin' && x.dir === 'sell') for (const k of x.coins) db.settings.coinLast[k.name] = k.price;
@@ -239,7 +263,7 @@
       let db = null;
       try { db = JSON.parse(store.get(KEY)); } catch {}
       if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
-      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.3.2', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.4.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
     },
     async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
     sign,

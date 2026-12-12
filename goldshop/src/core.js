@@ -189,6 +189,16 @@
   const tradeProfit = (gIn, gOut, cash, vp) => { const z = ZP(); z.total = z.trade = cash + (gIn - gOut) * vp; return z; };
   // Exchange: new pieces sold as in a sale, old gold taken in at the exchange price, on one invoice.
   const exchProfit = (items, p, vp, s, amountOut, wIn, amountIn) => addZ(saleProfit(items, p, vp, s, amountOut), tradeProfit(wIn, 0, -amountIn, vp));
+  // Gold account: the customer pays `amount` for g grams of melted gold that the shop keeps for them.
+  // Bought from a colleague at p a gram (cost), the profit is the money less that cost; taken from the
+  // shop's own melted gold, it is the money less the gold's value at vp.
+  const goldGrams = (amount, pc) => (pc > 0 && amount > 0 ? Math.floor(amount / pc * 1000 + 1e-6) / 1000 : 0);
+  function goldDep(amount, g, p, fromPeer, vp) {
+    const cost = fromPeer ? Math.round(g * p) : 0;
+    return { cost, pf: fromPeer ? tradeProfit(0, 0, amount - cost, vp) : tradeProfit(0, g, amount, vp) };
+  }
+  // A customer's gold account balance in grams (all customers when cid is null).
+  const goldBal = (db, cid) => Math.round((db.tx || []).filter(x => x.type === 'gold' && !x.void && (cid == null || x.cid === cid)).reduce((a, x) => a + (x.dir === 'dep' ? x.w : -x.w), 0) * 1000) / 1000;
   // Coins sold: price minus the average price they were bought at (no profit counted when that is unknown).
   const coinProfit = coins => { const z = ZP(); for (const c of coins || []) if (c.cost != null) z.coin += c.amount - c.cost * c.n; z.total = z.coin; return z; };
 
@@ -241,6 +251,8 @@
     giveGoods: { label: 'دادن جنس به همکار', f: ['w', 'wage', 'wm'], calc: v => ({ g: v.w * (1 + v.wage / 100), m: v.wm, gout: v.w }) },
     getGold: { label: 'دریافت طلا یا آبشده', f: ['w'], calc: v => ({ g: -v.w, gin: v.w }) },
     giveGold: { label: 'دادن طلا یا آبشده', f: ['w'], calc: v => ({ g: v.w, gout: v.w }) },
+    meltDebt: { label: 'خرید آبشده، پول بعداً', f: ['w', 'price'], calc: v => ({ m: -Math.round(v.w * v.price), gin: v.w }) },
+    meltCash: { label: 'خرید آبشده، پول همان روز', f: ['w', 'price'], calc: v => ({ cash: -Math.round(v.w * v.price), gin: v.w }) },
     getMoney: { label: 'دریافت پول', f: ['amt'], calc: v => ({ m: -v.amt, cash: v.amt }) },
     giveMoney: { label: 'پرداخت پول', f: ['amt'], calc: v => ({ m: v.amt, cash: -v.amt }) },
     payForGold: { label: 'پرداخت پول بابت طلا (تسویه‌ی ریالی)', f: ['w', 'price'], calc: v => ({ g: v.w, cash: -Math.round(v.w * v.price) }) },
@@ -265,6 +277,10 @@
       if (x.void) continue;
       if (x.type === 'exch') {
         ev({ kind: 'exch', t: x.t, no: x.no, ref: x, cid: x.cid, out: x.w, in: x.wIn, cash: x.amount >= 0 ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z, pm: x.pm });
+      } else if (x.type === 'gold') {
+        // The gold stays in the shop for the customer: it leaves stock only when it is handed over.
+        if (x.dir === 'dep') ev({ kind: 'gold-dep', t: x.t, no: x.no, ref: x, cid: x.cid, cash: x.amount, amount: x.amount, w: x.w, pf: x.pf || Z, pm: x.pm });
+        else ev({ kind: 'gold-out', t: x.t, no: x.no, ref: x, cid: x.cid, out: x.w, w: x.w });
       } else if (x.type === 'coin') {
         const sell = x.dir === 'sell';
         ev({ kind: sell ? 'coin-sell' : 'coin-buy', t: x.t, no: x.no, ref: x, cid: x.cid, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: 0, pf: x.pf || Z, pm: x.pm });
@@ -303,7 +319,7 @@
     const z = {
       out: 0, in: 0, cash: 0, n: E.length, nW: 0, nA: 0, nN: 0, cN: 0, cA: 0, iW: 0, iA: 0, iN: 0, payA: 0, payG: 0, dW: 0, dN: 0,
       uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, upA: 0, upN: 0, xN: 0, xW: 0, xI: 0, xA: 0, prIn: 0, prOut: 0, prN: 0,
-      cbN: 0, cbA: 0, cnA: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, pCoin: 0, ...ZP(),
+      cbN: 0, cbA: 0, cnA: 0, gdN: 0, gdA: 0, gdG: 0, goN: 0, goG: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, pCoin: 0, ...ZP(),
       pm: { cash: { in: 0, out: 0 }, pos: { in: 0, out: 0 }, card: { in: 0, out: 0 }, chq: { in: 0, out: 0 } }
     };
     for (const e of E) {
@@ -327,6 +343,9 @@
         case 'used-sell': z.uS += e.w; z.uSA += e.amount; z.pUsed += e.pf.total; break;
         case 'melt-buy': z.mB += e.in; z.mBA += e.amount; z.pMelt += e.pf.total; break;
         case 'melt-sell': z.mS += e.out; z.mSA += e.amount; z.pMelt += e.pf.total; break;
+        // A gold account deposit is also a sale of melted gold to the customer.
+        case 'gold-dep': z.gdN++; z.gdA += e.amount; z.gdG += e.w; z.mS += e.w; z.mSA += e.amount; z.pMelt += e.pf.total; break;
+        case 'gold-out': z.goN++; z.goG += e.w; break;
         case 'upay': z.upA += e.amount; z.upN++; break;
         case 'coin-buy': for (const c of e.ref.coins || []) { z.cbN += c.n; z.cbA += c.amount; } break;
         case 'peer': z.prIn += e.in; z.prOut += e.out; z.prN++; break;
@@ -343,7 +362,7 @@
     new: 'فروش طلای نو', exch: 'معاوضه', inst: 'فروش قسطی', pay: 'دریافت قسط',
     'used-buy': 'خرید دست دوم', 'used-sell': 'فروش دست دوم',
     'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده', upay: 'پرداخت بعدی', 'coin-buy': 'خرید سکه', 'coin-sell': 'فروش سکه',
-    deliver: 'تحویل طلای قسطی', peer: 'حساب همکار', conv: 'تبدیل سود به آبشده'
+    deliver: 'تحویل طلای قسطی', 'gold-dep': 'واریز حساب طلایی', 'gold-out': 'تحویل از حساب طلایی', peer: 'حساب همکار', conv: 'تبدیل سود به آبشده'
   };
 
   /* ---------- installment due date ---------- */
@@ -390,7 +409,7 @@
     normNid, normPhone, validNid, validMobile,
     rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
-    ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, coinBook, owed, paidNow, txPaid, txDue, PM, pmOf,
+    ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, goldGrams, goldDep, goldBal, coinBook, owed, paidNow, txPaid, txDue, PM, pmOf,
     LEDGER, ledgerEntry, peerBalance, nextDue, fillTpl, parseScale,
     events, aggregate, unconverted, KIND, signText, codeFromHex
   };

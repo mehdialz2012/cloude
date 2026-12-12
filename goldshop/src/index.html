@@ -26,6 +26,7 @@
     <button role="tab" data-v="melt">آبشده</button>
     <button role="tab" data-v="coins">سکه</button>
     <button role="tab" data-v="inst">قسطی</button>
+    <button role="tab" data-v="gold">حساب طلایی</button>
     <button role="tab" data-v="cust">مشتریان</button>
     <button role="tab" data-v="peers">همکاران</button>
     <button role="tab" data-v="reports">گزارش</button>
@@ -49,6 +50,7 @@
   <div id="instNew" hidden></div>
 </section>
 
+<section id="v-gold" hidden></section>
 <section id="v-cust" hidden>
   <div id="custList">
     <div class="split">
@@ -109,8 +111,9 @@
       <div class="card"><h3>درصدهای ثابت</h3>
         <div class="two"><label>درصد ثابت اول (سود) ٪<input id="sProfit" inputmode="decimal" dir="ltr"></label><label>درصد ثابت دوم (مالیات) ٪<input id="sTax" inputmode="decimal" dir="ltr"></label></div>
         <div class="two"><label>سود آبشده، ٪ وزن<input id="sMelt" inputmode="decimal" dir="ltr"></label><label>خرید دست دوم، ٪ کمتر از طلای نو<input id="sUsedBuy" inputmode="decimal" dir="ltr"></label></div>
-        <div class="two"><label>معاوضه، ٪ کمتر از طلای نو<input id="sExch" inputmode="decimal" dir="ltr"></label><label>گرد کردن مبلغ<select id="sRound"><option value="0">گرد نشود</option><option value="1000">به هزار تومان</option><option value="10000">به ده هزار تومان</option><option value="100000">به صد هزار تومان</option></select></label></div>
-        <p class="muted">فروش نو: (وزن + اجرت٪ + درصد اول + درصد دوم) × قیمت گرم. خرید دست دوم: قیمت طلای نو منهای درصد بالا؛ فروش دست دوم از API یا دستی. معاوضه: طلای کهنه به قیمت طلای نو منهای درصد معاوضه. هیچ‌کدام از این درصدها روی فاکتور چاپ نمی‌شود. این‌ها پیش‌فرض‌اند: برای هر مشتری در فرم یا پرونده‌اش می‌توانید درصد ویژه بگذارید.</p>
+        <div class="two"><label>معاوضه، ٪ کمتر از طلای نو<input id="sExch" inputmode="decimal" dir="ltr"></label><label>کارمزد حساب طلایی ٪<input id="sGacc" inputmode="decimal" dir="ltr"></label></div>
+        <div class="two"><label>گرد کردن مبلغ<select id="sRound"><option value="0">گرد نشود</option><option value="1000">به هزار تومان</option><option value="10000">به ده هزار تومان</option><option value="100000">به صد هزار تومان</option></select></label></div>
+        <p class="muted">فروش نو: (وزن + اجرت٪ + درصد اول + درصد دوم) × قیمت گرم. خرید دست دوم: قیمت طلای نو منهای درصد بالا؛ فروش دست دوم از API یا دستی. معاوضه: طلای کهنه به قیمت طلای نو منهای درصد معاوضه. حساب طلایی: قیمت هر گرم دستی (استعلام از همکار) به اضافه‌ی این کارمزد. هیچ‌کدام از این درصدها روی فاکتور چاپ نمی‌شود. این‌ها پیش‌فرض‌اند: برای هر مشتری در فرم یا پرونده‌اش می‌توانید درصد ویژه بگذارید.</p>
       </div>
       <div class="card"><h3>چاپ</h3>
         <label>چاپگر<select id="sPrinter"><option value="">چاپگر پیش‌فرض ویندوز</option></select></label>

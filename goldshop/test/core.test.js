@@ -287,3 +287,38 @@ test('next installment date, message text, scale lines', () => {
   assert.deepEqual(C.parseScale('  10.00 ct'), { w: 2, stable: true });
   assert.equal(C.parseScale('OK'), null);
 });
+
+test('gold account: grams for money, colleague purchase, melt sale, balance and stock', () => {
+  // 10,000,000 toman at 11,000,000 a gram plus a 1% fee: 0.900 g (rounded down to the milligram).
+  const pc = 11e6 * 1.01, g = C.goldGrams(10e6, pc);
+  assert.equal(g, 0.9);
+  assert.equal(C.goldGrams(0, pc), 0);
+  const d = C.goldDep(10e6, g, 11e6, true, 10.9e6);
+  assert.equal(d.cost, 9.9e6);
+  assert.equal(d.pf.total, 0.1e6);
+  // From the shop's own melted gold the gold given is valued at the melted price.
+  assert.equal(Math.round(C.goldDep(10e6, g, 11e6, false, 10e6).pf.total), 1e6);
+  const r = C.ledgerEntry('meltDebt', { w: g, price: 11e6 });
+  assert.deepEqual([r.m, r.gin, r.cash], [-9.9e6, 0.9, 0]);
+  assert.deepEqual([C.ledgerEntry('meltCash', { w: 2, price: 5 }).cash, C.ledgerEntry('meltCash', { w: 2, price: 5 }).m], [-10, 0]);
+  const db = {
+    tx: [
+      { type: 'gold', dir: 'dep', cid: 'a', t: '2026-12-01T10:00:00Z', w: g, amount: 10e6, pf: d.pf, pm: { card: 10e6 } },
+      { type: 'gold', dir: 'dep', cid: 'a', t: '2026-12-02T10:00:00Z', w: 0.5, amount: 5.5e6, pf: C.ZP() },
+      { type: 'gold', dir: 'dep', cid: 'b', t: '2026-12-02T11:00:00Z', w: 1, amount: 11e6, pf: C.ZP(), void: true },
+      { type: 'gold', dir: 'out', cid: 'a', t: '2026-12-03T10:00:00Z', w: 1 }
+    ],
+    peers: [{ id: 'p', name: 'بنکدار' }],
+    ledger: [{ pid: 'p', t: '2026-12-01T10:00:00Z', type: 'meltDebt', ...r }]
+  };
+  assert.equal(C.goldBal(db, 'a'), 0.4);
+  assert.equal(C.goldBal(db, 'b'), 0);
+  assert.equal(C.goldBal(db), 0.4);
+  const E = C.events(db), z = C.aggregate(E);
+  assert.deepEqual([z.gdN, z.gdA, z.gdG, z.goN, z.goG], [2, 15.5e6, 1.4, 1, 1]);
+  // Counted as a melt sale, with its profit; gold enters from the colleague and leaves at the handover.
+  assert.deepEqual([z.mS, z.mSA, z.pMelt, z.total], [1.4, 15.5e6, 0.1e6, 0.1e6]);
+  assert.deepEqual([+z.in.toFixed(3), z.out, z.cash, z.pm.card.in], [0.9, 1, 15.5e6, 10e6]);
+  assert.equal(C.KIND['gold-dep'], 'واریز حساب طلایی');
+  assert.equal(C.peerBalance(db, 'p').m, -9.9e6);
+});

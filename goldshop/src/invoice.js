@@ -1,6 +1,6 @@
 /* Builds the A5 invoice/receipt sheet used both for the on-screen preview and for printing.
    doc = { title, no, t, code, whoLbl, cust:{name,nid,phone}, rows:[{name,sub,w,amount,neg,key}],
-           sums:[[label,value]], total, totalLabel, extra:[[label,value]], table:{title,head,rows,more}, note, void }
+           sums:[[label,value]], total (null: no total, as on a handover receipt), totalLabel, extra:[[label,value]], table:{title,head,rows,more}, note, void }
    A row's w or amount may be null (shown as a dash); neg rows are subtracted (old gold in an exchange).
    opt = { edit, empty, copy (a label such as «نسخه‌ی خریدار»), k, tight (from fit) } */
 (function (root, factory) {
@@ -35,8 +35,8 @@
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid)) || '—'}</b></div><div><span>تلفن همراه</span><b class="ltr">${esc(C.faD(doc.cust.phone)) || '—'}</b></div></div>` +
       `<table class="it"><thead><tr><th class="c">ردیف</th><th>شرح</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th>${ed ? '<th class="noprint"></th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` +
       (doc.sums && doc.sums.length ? `<div class="isum">${doc.sums.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : '') +
-      `<div class="itot"><span>${esc(doc.totalLabel || 'جمع کل')}</span><b>${fa(doc.total)} <small>تومان</small></b></div>` +
-      `<p class="iw">به حروف: ${C.words(doc.total)} تومان</p>` +
+      (doc.total == null ? '' : `<div class="itot"><span>${esc(doc.totalLabel || 'جمع کل')}</span><b>${fa(doc.total)} <small>تومان</small></b></div>` +
+        `<p class="iw">به حروف: ${C.words(doc.total)} تومان</p>`) +
       (doc.extra && doc.extra.length ? `<dl class="ix">${doc.extra.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') +
       (doc.table && doc.table.rows.length ? `<div class="ipt"><h4>${esc(doc.table.title)}</h4><table><thead><tr>${doc.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${doc.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>${doc.table.more ? `<p>${esc(doc.table.more)}</p>` : ''}</div>` : '') +
       (doc.note ? `<p class="inote2">${esc(doc.note)}</p>` : '') +
