@@ -24,16 +24,17 @@
 
   function body(doc, S, opt) {
     opt = opt || {};
-    const ed = !!opt.edit;
+    const ed = !!opt.edit, noW = !!doc.noW;
     const rows = doc.rows.length
-      ? doc.rows.map((r, i) => `<tr${r.neg ? ' class="neg"' : ''}><td class="c">${fa(i + 1)}</td><td>${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</td><td class="n">${r.w == null ? '—' : fa(r.w, 3)}</td><td class="n">${r.amount == null ? '—' : r.neg ? `<bdi dir="ltr">−&#8239;${fa(r.amount)}</bdi>` : fa(r.amount)}</td>${ed ? `<td class="noprint n"><button class="rb" data-ed="${r.key ?? i}">ویرایش</button><button class="rb" data-rm="${r.key ?? i}">حذف</button></td>` : ''}</tr>`).join('')
-      : `<tr class="er"><td colspan="${ed ? 5 : 4}">${esc(opt.empty || 'هنوز ردیفی اضافه نشده.')}</td></tr>`;
+      ? doc.rows.map((r, i) => `<tr${r.neg ? ' class="neg"' : ''}><td class="c">${fa(i + 1)}</td><td>${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</td>${noW ? '' : `<td class="n">${r.w == null ? '—' : fa(r.w, 3)}</td>`}<td class="n">${r.amount == null ? '—' : r.neg ? `<bdi dir="ltr">−&#8239;${fa(r.amount)}</bdi>` : fa(r.amount)}</td>${ed ? `<td class="noprint n"><button class="rb" data-ed="${r.key ?? i}">ویرایش</button><button class="rb" data-rm="${r.key ?? i}">حذف</button></td>` : ''}</tr>`).join('')
+      : `<tr class="er"><td colspan="${(ed ? 5 : 4) - (noW ? 1 : 0)}">${esc(opt.empty || 'هنوز ردیفی اضافه نشده.')}</td></tr>`;
     const contact = [S.addr ? `<p>${esc(S.addr)}</p>` : '', S.tel ? `<p>تلفن: <span class="ltr">${esc(C.faD(S.tel))}</span></p>` : ''].join('') || '<p class="miss">نشانی و تلفن را در تنظیمات بنویسید.</p>';
     const who = doc.whoLbl || 'خریدار';
     const k = opt.k > 0 && opt.k < 1 ? +opt.k : 0;
     return `<div class="iz${opt.tight ? ' tight' : ''}"${k ? ` style="--k:${k}"` : ''}>` + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b>${doc.sub ? `<span class="isub">${esc(doc.sub)}</span>` : ''}<span>${doc.noText ? esc(doc.noText) : 'شماره ' + (doc.no ? C.fy(doc.no) : '—')}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid)) || '—'}</b></div><div><span>تلفن همراه</span><b class="ltr">${esc(C.faD(doc.cust.phone)) || '—'}</b></div></div>` +
-      `<table class="it"><thead><tr><th class="c">ردیف</th><th>شرح</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th>${ed ? '<th class="noprint"></th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` +
+      (doc.prices && doc.prices.length ? `<div class="ipr">${doc.prices.map(([a, b]) => `<span>${esc(a)}: <b>${esc(b)}</b></span>`).join('')}</div>` : '') +
+      `<table class="it"><thead><tr><th class="c">ردیف</th><th>شرح</th>${noW ? '' : '<th>وزن (گرم)</th>'}<th>مبلغ (تومان)</th>${ed ? '<th class="noprint"></th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` +
       (doc.sums && doc.sums.length ? `<div class="isum">${doc.sums.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : '') +
       (doc.total == null ? '' : `<div class="itot"><span>${esc(doc.totalLabel || 'جمع کل')}</span><b>${fa(doc.total)} <small>تومان</small></b></div>` +
         `<p class="iw">به حروف: ${C.words(doc.total)} تومان</p>`) +

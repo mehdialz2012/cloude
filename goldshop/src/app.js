@@ -377,7 +377,7 @@
       if (x.cid !== cid || x.void) continue;
       if (on(x.t)) {
         const k = kindOf(x), title = TITLES[k], base = { no: x.no, t: x.t, code: x.code, title, x };
-        if (x.type === 'exch') part({ ...base, val: x.amountOut - x.amountIn }, [...x.items.map(it => ({ name: it.name, w: it.w, amount: it.amount })), ...x.olds.map(o => ({ name: o.name, sub: 'طلای دریافتی', w: o.w, amount: o.amount, neg: true }))]);
+        if (x.type === 'exch') part({ ...base, val: x.amountOut - x.amountIn }, [...x.items.map(it => ({ name: it.name, sub: AY, w: null, amount: it.amount })), ...x.olds.map(o => ({ name: o.name, sub: withAy('طلای دریافتی'), w: null, amount: o.amount, neg: true }))]);
         else if (x.type === 'gold') part({ ...base, val: x.dir === 'dep' ? x.amount : 0 }, x.dir === 'dep' ? [{ name: 'طلای آبشده برای حساب طلایی', w: x.w, amount: x.amount }] : [{ name: x.note || 'طلای آبشده', sub: 'تحویل از حساب طلایی', w: x.w, amount: null }]);
         else {
           const buy = x.dir === 'buy', rows = docTx(x).rows.map(r => ({ ...r, neg: buy }));
@@ -388,17 +388,17 @@
         for (const p of x.pays || []) if (!p.void && on(p.t)) part({ no: x.no, t: p.t, code: x.code, title: 'پرداخت بقیه‌ی پول', short: 'برگه', val: -p.amount, x }, [{ name: 'پرداخت بقیه‌ی پول به مشتری', w: null, amount: p.amount, neg: true }]);
         for (const p of x.rcv || []) if (!p.void && on(p.t)) part({ no: x.no, t: p.t, code: x.code, title: 'دریافت نسیه', short: 'فاکتور', val: p.amount, x }, [{ name: 'دریافت از بدهی نسیه', w: null, amount: p.amount }]);
       }
-      for (const dv of x.keep ? x.dlv || [] : []) if (!dv.void && on(dv.t)) part({ no: dv.no, t: dv.t, code: dv.code, title: 'رسید تحویل طلا', val: 0 }, [{ name: x.desc || 'طلای امانت', sub: 'تحویل امانت', w: x.w, amount: null }]);
+      for (const dv of x.keep ? x.dlv || [] : []) if (!dv.void && on(dv.t)) part({ no: dv.no, t: dv.t, code: dv.code, title: 'رسید تحویل طلا', val: 0 }, [{ name: x.desc || 'طلای امانت', sub: (x.type === 'melt' ? 'عیار ' + fa(x.ayar) + '، ' : AY + '، ') + 'تحویل امانت', w: x.w, amount: null }]);
     }
     for (const c of db.inst) {
       if (c.cid !== cid || c.void) continue;
       if (on(c.t)) {
         const down = c.payments.find(p => p.down && !p.void);
-        part({ no: c.no, t: c.t, code: c.code, title: 'قرارداد اقساطی', val: down ? down.amount : 0 },
-          [...c.items.map(it => ({ name: it.name, sub: 'فروش قسطی', w: it.w, amount: null })), ...(down ? [{ name: 'پیش‌پرداخت قرارداد', w: down.grams || null, amount: down.amount }] : [])]);
+        part({ no: c.no, t: c.t, code: c.code, title: 'قرارداد اقساطی', val: down ? down.amount : 0, inst: c.p0 || (c.items[0] && c.items[0].p) },
+          [...c.items.map(it => ({ name: it.name, sub: withAy('فروش قسطی'), w: it.w, amount: null })), ...(down ? [{ name: 'پیش‌پرداخت قرارداد', w: down.grams || null, amount: down.amount }] : [])]);
       }
-      for (const p of c.payments) if (!p.down && !p.void && on(p.t)) part({ no: p.no, t: p.t, code: p.code, title: 'رسید قسط', val: p.amount }, [{ name: 'قسط قرارداد ' + fy(c.no), w: p.grams, amount: p.amount }]);
-      for (const dv of c.dlv || []) if (!dv.void && on(dv.t)) part({ no: dv.no, t: dv.t, code: dv.code, title: 'رسید تحویل طلا', val: 0 }, c.items.map(it => ({ name: it.name, sub: 'تحویل طلای قسطی', w: it.w, amount: null })));
+      for (const p of c.payments) if (!p.down && !p.void && on(p.t)) part({ no: p.no, t: p.t, code: p.code, title: 'رسید قسط', val: p.amount, inst: p.p }, [{ name: 'قسط قرارداد ' + fy(c.no), w: p.grams, amount: p.amount }]);
+      for (const dv of c.dlv || []) if (!dv.void && on(dv.t)) part({ no: dv.no, t: dv.t, code: dv.code, title: 'رسید تحویل طلا', val: 0 }, c.items.map(it => ({ name: it.name, sub: withAy('تحویل طلای قسطی'), w: it.w, amount: null })));
     }
     return P.sort((a, b) => String(a.t).localeCompare(String(b.t)));
   }
@@ -407,15 +407,21 @@
     const P = dayParts(c.id, d), rows = P.flatMap(p => p.rows);
     const plus = sum(P.filter(p => p.val > 0), p => p.val), minus = sum(P.filter(p => p.val < 0), p => -p.val), net = plus - minus;
     const X = P.map(p => p.x).filter((x, i, a) => x && a.indexOf(x) === i && sameDay(x.t, d));
-    const cd = sum(X, C.custDue), due = sum(X, C.txDue), by = X.filter(x => x.by);
+    const cd = sum(X, C.custDue), due = sum(X, C.txDue);
     const extra = [];
     if (cd) extra.push(['مانده‌ی بدهی مشتری (نسیه)', fa(cd) + ' تومان']);
     if (due) extra.push(['مانده‌ی طلب مشتری از فروشگاه', fa(due) + ' تومان']);
-    for (const x of by) extra.push(['پرداخت توسط', peerName(x.by) + '، همکار فروشگاه (' + fa(x.amount) + ' تومان، برگه ' + fy(x.no) + ')']);
     const kept = X.filter(x => x.keep && !x.void && !keepDlv(x));
+    // The gold prices of the day's sheets; a price that changed during the day names its sheet.
+    const pl = [];
+    for (const p of P) {
+      const lines = p.x && sameDay(p.x.t, d) ? pricesOf(p.x) : p.inst ? [['قیمت هر گرم طلای ۱۸ عیار', toman(p.inst)]] : [];
+      for (const [a, b] of lines) if (!pl.some(q => q[0] === a && q[1] === b)) pl.push([a, b, p.no]);
+    }
+    const prices = pl.map(([a, b, no]) => [pl.filter(q => q[0] === a).length > 1 ? a + ' (برگه ' + fy(no) + ')' : a, b]);
     if (kept.length) extra.push(['نزد فروشگاه', kept.map(x => (x.type === 'melt' ? 'حساب طلایی ' : 'امانت ') + fa(x.type === 'melt' ? x.w750 : x.w, 3) + ' گرم').join('، ')]);
     return {
-      title: 'فاکتور حساب روز', sub: C.dL(d), noText: P.length ? 'برگه‌ها ' + P.map(p => fy(p.no)).join('، ') : 'بدون برگه', t: d, cust: c, whoLbl: 'مشتری', rows,
+      title: 'فاکتور حساب روز', sub: C.dL(d), noText: P.length ? 'برگه‌ها ' + P.map(p => fy(p.no)).join('، ') : 'بدون برگه', t: d, cust: c, whoLbl: 'مشتری', rows, prices,
       sums: plus && minus ? [['جمع خرید مشتری', fa(plus) + ' تومان'], ['منهای جمع فروش مشتری به فروشگاه', fa(minus) + ' تومان']] : [],
       total: Math.abs(net), totalLabel: net >= 0 ? 'جمع کل، پرداختی مشتری' : 'جمع کل، پرداختی به مشتری', extra,
       table: { title: 'برگه‌های این فاکتور، هر کدام با کد اعتبار خودش', head: ['شماره', 'برگه', 'مبلغ (تومان)', 'کد اعتبار'], rows: P.map(p => [fy(p.no), p.title, p.val ? fa(Math.abs(p.val)) : '—', p.code || '—']) },
@@ -618,6 +624,18 @@
   /* ---------------- sheets for records ---------------- */
   const TITLES = { new: 'فاکتور فروش', exch: 'فاکتور معاوضه', 'used-buy': 'رسید خرید طلای دست دوم', 'used-sell': 'فاکتور فروش طلای دست دوم', 'melt-buy': 'رسید خرید طلای آبشده', 'melt-sell': 'فاکتور فروش طلای آبشده', 'coin-buy': 'رسید خرید سکه', 'coin-sell': 'فاکتور فروش سکه', 'gold-dep': 'رسید واریز حساب طلایی', 'gold-out': 'رسید تحویل طلا' };
   const kindOf = x => (x.type === 'new' || x.type === 'exch' ? x.type : x.type + '-' + x.dir);
+  // New and second-hand gold rows say they are 18 carat; melted gold rows give their own fineness.
+  const AY = 'عیار ' + fa(750), withAy = s => [AY, s].filter(Boolean).join('، ');
+  const toman = v => fa(v) + ' تومان';
+  // The gold price a sheet was made at, printed under the customer's details.
+  function pricesOf(x) {
+    if (!x || !x.p) return [];
+    if (x.type === 'new' || x.type === 'exch') return [['قیمت هر گرم طلای ۱۸ عیار', toman(x.p)]];
+    if (x.type === 'used') return [[x.dir === 'buy' ? 'قیمت خرید هر گرم طلای ۱۸ عیار' : 'قیمت هر گرم طلای دست دوم', toman(x.p)]];
+    // Melted gold: what the customer pays or gets for each gram of 750, so the shop's margin and costs stay off the sheet.
+    if (x.type === 'melt') { const g = x.w750 || C.w750(x.w, x.ayar); return g > 0 && x.amount ? [['قیمت هر گرم آبشده‌ی ۷۵۰', toman(Math.round(x.amount / g))]] : []; }
+    return [];
+  }
   const coinRow = c => ({ name: c.name, sub: fa(c.n) + ' عدد' + (c.n > 1 && c.price ? '، هر عدد ' + fa(c.price) : ''), w: null, amount: c.amount });
   // How a sum was paid, e.g. «کارتخوان» or «کارتخوان ۵۰٬۰۰۰٬۰۰۰، نقد ۱۰٬۰۰۰٬۰۰۰».
   function pmText(pm, amount) {
@@ -630,7 +648,7 @@
   function laterPays(x) {
     const later = (x.pays || []).filter(p => !p.void);
     const exch = x.type === 'exch', who = exch ? 'مشتری' : 'فروشنده';
-    if (x.by) return { totalLabel: 'مبلغ پرداختی به فروشنده', extra: [['پرداخت توسط', peerName(x.by) + '، همکار فروشگاه']] };
+    if (x.by) return { totalLabel: 'مبلغ پرداختی به فروشنده' };
     if (x.paid0 == null && !later.length) return exch ? { extra: [['روش پرداخت به مشتری', pmText(x.pm, x.amount)]] } : { totalLabel: 'مبلغ پرداختی به فروشنده', extra: [['روش پرداخت', pmText(x.pm, x.amount)]] };
     const P = [{ t: x.t, amount: C.paidNow(x), note: exch ? 'روز معاوضه' : 'روز خرید', pm: x.pm }, ...later].filter(p => p.amount > 0);
     const due = C.txDue(x);
@@ -652,8 +670,8 @@
   function docExch(x) {
     const net = x.amount;
     const d = {
-      title: TITLES.exch, no: x.no, t: x.t, code: x.code, cust: x.cust, whoLbl: 'مشتری',
-      rows: [...x.items.map(it => ({ name: it.name, w: it.w, amount: it.amount })), ...x.olds.map(o => ({ name: o.name, sub: 'طلای دریافتی از مشتری', w: o.w, amount: o.amount, neg: true }))],
+      title: TITLES.exch, no: x.no, t: x.t, code: x.code, cust: x.cust, whoLbl: 'مشتری', noW: true, prices: pricesOf(x),
+      rows: [...x.items.map(it => ({ name: it.name, sub: AY, w: it.w, amount: it.amount })), ...x.olds.map(o => ({ name: o.name, sub: withAy('طلای دریافتی از مشتری'), w: o.w, amount: o.amount, neg: true }))],
       sums: [['جمع طلای نو', fa(x.amountOut) + ' تومان'], ['منهای ارزش طلای دریافتی از مشتری', fa(x.amountIn) + ' تومان']],
       total: Math.abs(net), totalLabel: net >= 0 ? 'مابه‌التفاوت، پرداختی مشتری' : 'مابه‌التفاوت، پرداختی به مشتری', void: x.void
     };
@@ -690,7 +708,7 @@
     const melt = x.type === 'melt';
     return {
       title: 'رسید تحویل طلا', sub: 'امانت نزد فروشگاه', no: d.no, t: d.t, code: d.code, cust: x.cust, whoLbl: 'تحویل‌گیرنده',
-      rows: [{ name: x.desc || (melt ? 'طلای آبشده' : 'طلای دست دوم'), sub: melt ? 'عیار ' + fa(x.ayar) : '', w: x.w, amount: null }],
+      rows: [{ name: x.desc || (melt ? 'طلای آبشده' : 'طلای دست دوم'), sub: melt ? 'عیار ' + fa(x.ayar) : AY, w: x.w, amount: null }],
       total: null,
       extra: [['برگه‌ی خرید', TITLES[kindOf(x)] + '، شماره ' + fy(x.no)], ['تاریخ خرید و امانت', dS(x.t)]],
       note: 'طلای بالا که خریدار با برگه‌ی شماره ' + fy(x.no) + ' خرید و به امانت نزد فروشگاه گذاشت، سالم و کامل به او تحویل داده شد.',
@@ -701,11 +719,11 @@
     if (x.type === 'exch') return docExch(x);
     if (x.type === 'gold') return docGold(x);
     const buy = x.dir === 'buy';
-    const rows = x.type === 'new' ? [...x.items.map(it => ({ name: it.name, w: it.w, amount: it.amount })), ...(x.coins || []).map(coinRow)]
+    const rows = x.type === 'new' ? [...x.items.map(it => ({ name: it.name, sub: AY, w: it.w, amount: it.amount })), ...(x.coins || []).map(coinRow)]
       : x.type === 'coin' ? x.coins.map(coinRow)
-        : x.type === 'used' ? [{ name: x.desc || 'طلای دست دوم', w: x.w, amount: x.amount }]
+        : x.type === 'used' ? [{ name: x.desc || 'طلای دست دوم', sub: AY, w: x.w, amount: x.amount }]
           : [{ name: x.desc || 'طلای آبشده', sub: 'عیار ' + fa(x.ayar), w: x.w, amount: x.amount }];
-    const d = { title: TITLES[kindOf(x)], no: x.no, t: x.t, code: x.code, cust: x.cust, whoLbl: buy ? 'فروشنده' : 'خریدار', rows, total: x.amount, totalLabel: 'جمع کل', void: x.void };
+    const d = { title: TITLES[kindOf(x)], no: x.no, t: x.t, code: x.code, cust: x.cust, whoLbl: buy ? 'فروشنده' : 'خریدار', rows, prices: pricesOf(x), total: x.amount, totalLabel: 'جمع کل', void: x.void };
     if (buy) return Object.assign(d, laterPays(x));
     if (x.got0 != null) return Object.assign(d, creditPays(x));
     d.extra = [['روش پرداخت', pmText(x.pm, x.amount)]];
@@ -749,14 +767,15 @@
     } : null;
     return {
       title: 'قرارداد فروش اقساطی', no: c.no, t: c.t, code: c.code, cust: c.cust,
-      rows: c.items.map(it => ({ name: it.name, sub: it.t && dS(it.t) !== dS(c.t) ? 'افزوده‌شده ' + dS(it.t) : '', w: it.w, amount: it.amount })),
+      rows: c.items.map(it => ({ name: it.name, sub: withAy(it.t && dS(it.t) !== dS(c.t) ? 'افزوده‌شده ' + dS(it.t) : ''), w: it.w, amount: it.amount })),
+      prices: (c.p0 || (c.items[0] && c.items[0].p)) ? [['قیمت هر گرم طلای ۱۸ عیار، روز قرارداد', toman(c.p0 || c.items[0].p)]] : [],
       total: c.amount0, totalLabel: c.tv ? 'مبلغ قطعه‌ها به قیمت روز ثبت هر قطعه' : 'مبلغ کل به قیمت روز قرارداد',
       extra, table, note: INST_NOTE + (c.note ? ' ' + c.note : ''), void: c.void
     };
   }
   function docPay(c, p) {
     return {
-      title: 'رسید دریافت قسط', no: p.no, t: p.t, code: p.code, cust: c.cust, whoLbl: 'پرداخت‌کننده',
+      title: 'رسید دریافت قسط', no: p.no, t: p.t, code: p.code, cust: c.cust, whoLbl: 'پرداخت‌کننده', prices: p.p ? [['قیمت هر گرم طلای ۱۸ عیار، روز پرداخت', toman(p.p)]] : [],
       rows: [{ name: 'قسط قرارداد اقساطی شماره ' + fy(c.no), sub: 'کسر از بدهی طلا', w: p.grams, amount: p.amount }],
       total: p.amount, totalLabel: 'مبلغ دریافتی',
       extra: [['بدهی پیش از این پرداخت', fa(p.before, 3) + ' گرم'], ['کسر شده با این پرداخت', fa(p.grams, 3) + ' گرم'], ['مانده بدهی', p.rem > 0 ? fa(p.rem, 3) + ' گرم' : 'تسویه شد'], ['روش پرداخت', pmText(p.pm, p.amount)]],
@@ -767,7 +786,7 @@
     const paid = c.payments.filter(p => !p.void);
     return {
       title: 'رسید تحویل طلا', sub: 'قرارداد اقساطی', no: d.no, t: d.t, code: d.code, cust: c.cust, whoLbl: 'تحویل‌گیرنده',
-      rows: c.items.map(it => ({ name: it.name, w: it.w, amount: null })),
+      rows: c.items.map(it => ({ name: it.name, sub: AY, w: it.w, amount: null })),
       total: d.amount, totalLabel: 'جمع پرداخت‌ها',
       extra: [['قرارداد اقساطی', 'شماره ' + fy(c.no) + '، ' + dS(c.t)], ['پرداخت‌ها', fa(paid.length) + ' پرداخت'], ['بدهی', 'تسویه شد']],
       note: 'طلای بالا پس از تسویه‌ی کامل اقساط، سالم و کامل به خریدار تحویل داده شد.',
@@ -939,13 +958,13 @@
       const g = C.payGrams(k, down, pr, S);
       return { down, g, rem: Math.max(0, k.grams0 - g) };
     }
-    const rowsOf = pr => priced(pr).map((it, i) => ({ name: it.name, sub: editC && it.t && dS(it.t) !== dS(editC.t) ? 'افزوده‌شده ' + dS(it.t) : '', w: it.w, amount: it.amount, key: 'g' + i }));
+    const rowsOf = pr => priced(pr).map((it, i) => ({ name: it.name, sub: withAy(editC && it.t && dS(it.t) !== dS(editC.t) ? 'افزوده‌شده ' + dS(it.t) : ''), w: it.w, amount: it.amount, key: 'g' + i }));
     // A cash sale paid in part today: the rest is credit (نسیه), received later on the same invoice.
     const gotToday = total => { const v = inst ? '' : f('Got').value.trim(); return v === '' ? total : Math.min(total, Math.max(0, Math.round(num(v)))); };
     function doc() {
       const pr = price('n'), c = cust.get();
       if (!inst) {
-        const rows = rowsOf(pr), total = sum(rows, r => r.amount || 0), got = gotToday(total), d = { title: TITLES.new, no: db.meta.seq + 1, t: new Date(), cust: c, rows, total };
+        const rows = rowsOf(pr), total = sum(rows, r => r.amount || 0), got = gotToday(total), d = { title: TITLES.new, no: db.meta.seq + 1, t: new Date(), cust: c, rows, total, prices: pricesOf({ type: 'new', p: pr }) };
         return total && got < total ? Object.assign(d, creditPays({ t: d.t, amount: total, got0: got, rcv: [], pm: pm.get(got) })) : d;
       }
       const k = contractOf(pr), d = downInfo(k, pr);
@@ -1189,10 +1208,10 @@
     const pricedOld = () => { const e = pe(); return olds.map(o => ({ ...o, amount: e ? C.usedAmount(o.w, e, S) : 0 })); };
     function doc() {
       const pr = price('n'), N = pricedNew(pr), O = pricedOld(), aOut = sum(N, x => x.amount), aIn = sum(O, x => x.amount), net = aOut - aIn;
-      const x = { type: 'exch', no: db.meta.seq + 1, t: new Date(), cust: cust.get(), items: N, olds: O, amountOut: aOut, amountIn: aIn, amount: net, pm: pm.get(net) };
+      const x = { type: 'exch', no: db.meta.seq + 1, t: new Date(), cust: cust.get(), items: N, olds: O, p: pr, amountOut: aOut, amountIn: aIn, amount: net, pm: pm.get(net) };
       if (net < 0 && N.length && O.length) { const pd = paidToday(-net); if (pd < -net) { x.paid0 = pd; x.pm = pm.get(pd); } }
       const d = docExch(x);
-      d.rows = [...N.map((it, i) => ({ name: it.name, w: it.w, amount: it.amount, key: 'n' + i })), ...O.map((o, i) => ({ name: o.name, sub: 'طلای دریافتی از مشتری', w: o.w, amount: o.amount, neg: true, key: 'o' + i }))];
+      d.rows = [...N.map((it, i) => ({ name: it.name, sub: AY, w: it.w, amount: it.amount, key: 'n' + i })), ...O.map((o, i) => ({ name: o.name, sub: withAy('طلای دریافتی از مشتری'), w: o.w, amount: o.amount, neg: true, key: 'o' + i }))];
       if (!N.length && !O.length) { d.sums = []; d.extra = []; d.table = null; }
       return d;
     }
@@ -1385,7 +1404,8 @@
       const desc = normFa(f('Desc').value) || (melt ? 'طلای آبشده' : 'طلای دست دوم');
       const d = {
         title: TITLES[type + '-' + dir], no: db.meta.seq + 1, t: new Date(), cust: cust.get(), whoLbl: buy ? 'فروشنده' : 'خریدار',
-        rows: k.w > 0 ? [{ name: desc, sub: melt ? 'عیار ' + fa(k.ayar) : '', w: k.w, amount: k.amount }] : [],
+        rows: k.w > 0 ? [{ name: desc, sub: melt ? 'عیار ' + fa(k.ayar) : AY, w: k.w, amount: k.amount }] : [],
+        prices: k.w > 0 ? pricesOf({ type, dir, w: k.w, ayar: k.ayar, amount: k.amount, p: !melt && k.fate === 'peer' ? Math.round(k.amount / k.w) : k.pr }) : [],
         total: k.w > 0 ? k.amount : 0, totalLabel: 'جمع کل'
       };
       const pd = paidToday(k);
@@ -1444,7 +1464,7 @@
       f('PaidL').hidden = !buy || byPeer;
       pm.show(!byPeer);
       f('ByNote').hidden = !byPeer;
-      if (byPeer) f('ByNote').textContent = 'پول فروشنده را ' + peerName(k.fp) + ' مستقیم به او می‌دهد؛ روی رسید نوشته می‌شود.';
+      if (byPeer) f('ByNote').textContent = 'پول فروشنده را ' + peerName(k.fp) + ' مستقیم به او می‌دهد. نام همکار روی رسید چاپ نمی‌شود.';
       f('KeepW').hidden = buy;
       if (melt) {
         f('SrcC').hidden = buy;

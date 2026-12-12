@@ -20,6 +20,9 @@
 .ic{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2mm;margin:3mm 0;background:rgba(255,255,255,.6);border:.25mm solid #cdb9bf;border-radius:1.5mm;padding:2mm 3mm}
 .ic span{display:block;font-size:.8em;color:#6e5b62}
 .ic b{font-size:1.05em;font-weight:700}
+.ipr{display:flex;flex-wrap:wrap;gap:.8mm 6mm;margin:-1mm 0 2.5mm;padding:0 1mm;font-size:.92em;color:#3a2a30}
+.ipr span{background:rgba(255,255,255,.85)}
+.ipr b{font-weight:700;color:#1d1418}
 .it{width:100%;border-collapse:collapse;background:rgba(255,255,255,.55)}
 .it th{background:rgba(246,242,243,.92);font-weight:700;text-align:right;padding:1.6mm 2mm;border-bottom:.3mm solid #cdb9bf;white-space:nowrap;font-size:.9em}
 .it td{padding:1.8mm 2mm;border-bottom:.2mm solid #e6dadd;vertical-align:top}
