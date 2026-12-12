@@ -138,6 +138,11 @@
   const w750 = (w, ayar) => w * ayar / 750;
   const meltEff = (w, ayar, pct, dir) => w750(w, ayar) * (1 + (dir === 'sell' ? 1 : -1) * pct / 100);
   const meltAmount = (w, ayar, pct, dir, p, s) => rnd(meltEff(w, ayar, pct, dir) * p, s.round);
+  // Melted gold is quoted as مظنه, the price of one mesghal of 705 gold: one gram of 750 costs مظنه ÷ 4.3318.
+  const MZ = 4.3318;
+  const mzGram = mz => (mz > 0 ? mz / MZ : 0);
+  // The مظنه of a gram price, to the thousand toman (as the market quotes it).
+  const gramMz = p => (p > 0 ? Math.round(p * MZ / 1000) * 1000 : 0);
 
   /* ---------- installments (debt kept in grams) ---------- */
   // Effective weight of the pieces (with wage and the fixed percentages), as in a cash sale.
@@ -407,7 +412,7 @@
   return {
     toEn, num, fa, fy, f2, faD, fm, esc, words, MN, WD, jp, dS, tS, dL, dKey, fromJ, addMonthsJ, parseJ, monthLen, daysBetween,
     normNid, normPhone, validNid, validMobile,
-    rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount,
+    rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount, MZ, mzGram, gramMz,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
     ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, goldGrams, goldDep, goldBal, coinBook, owed, paidNow, txPaid, txDue, PM, pmOf,
     LEDGER, ledgerEntry, peerBalance, nextDue, fillTpl, parseScale,

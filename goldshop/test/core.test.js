@@ -322,3 +322,36 @@ test('gold account: grams for money, colleague purchase, melt sale, balance and 
   assert.equal(C.KIND['gold-dep'], 'واریز حساب طلایی');
   assert.equal(C.peerBalance(db, 'p').m, -9.9e6);
 });
+
+test('mazaneh: one mesghal of 705 to one gram of 750, and back to the thousand', () => {
+  assert.equal(C.MZ, 4.3318);
+  assert.equal(Math.round(C.mzGram(45e6)), 10388291);
+  assert.equal(C.mzGram(0), 0);
+  assert.equal(C.gramMz(10388291), 45e6);
+  assert.equal(C.gramMz(10388000), 44999000);
+  assert.equal(C.gramMz(0), 0);
+  // A melted purchase from a colleague priced by مظنه costs weight × مظنه ÷ 4.3318.
+  const p = C.mzGram(43318000);
+  assert.equal(p, 10e6);
+  assert.equal(C.ledgerEntry('meltDebt', { w: 2.5, price: p }).m, -25e6);
+});
+
+test('profit converted to melted gold bought from a colleague: stock and money through the ledger, not twice', () => {
+  const pf = C.tradeProfit(0, 0, 30e6, 10e6);
+  const e = { id: 'e1', pid: 'p', t: '2026-12-05T10:00:00Z', type: 'meltCash', v: { w: 2, price: 10e6 }, ...C.ledgerEntry('meltCash', { w: 2, price: 10e6 }), conv: 'v1' };
+  const db = {
+    tx: [{ type: 'used', dir: 'sell', cid: 'a', t: '2026-12-04T10:00:00Z', w: 3, amount: 60e6, pf }],
+    peers: [{ id: 'p', name: 'همکار' }],
+    ledger: [e],
+    conv: [{ id: 'v1', t: '2026-12-05T10:00:00Z', amount: 20e6, grams: 2, stock: false, src: 'p', lid: 'e1' }]
+  };
+  const z = C.aggregate(C.events(db));
+  assert.deepEqual([z.cvG, z.cvA, z.cvN], [2, 20e6, 1]);
+  assert.equal(z.in, 2);
+  assert.equal(z.cash, 60e6 - 20e6);
+  assert.equal(C.unconverted(db), 10e6);
+  // Bought on credit: no money leaves, the colleague's money account owes it instead.
+  db.ledger[0] = { ...e, type: 'meltDebt', ...C.ledgerEntry('meltDebt', { w: 2, price: 10e6 }) };
+  const z2 = C.aggregate(C.events(db));
+  assert.deepEqual([z2.in, z2.cash, C.peerBalance(db, 'p').m], [2, 60e6, -20e6]);
+});

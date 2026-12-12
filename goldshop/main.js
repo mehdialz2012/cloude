@@ -199,10 +199,12 @@ async function fetchOne(c) {
     try { data = JSON.parse(text); } catch { data = text; }
     let v = Core.num(getPath(data, c.path));
     if (c.unit === 'rial') v /= 10;
-    if (c.kind === 'mesghal') v /= 4.33178; // مظنه (one mesghal of 705) to one gram of 750
     v *= Core.num(c.mul) || 1;
+    // A مظنه (one mesghal of 705) becomes the price of one gram of 750; the مظنه itself is kept to show.
+    const mz = c.kind === 'mesghal' ? Math.round(v) : 0;
+    if (mz) v = Core.mzGram(v);
     if (!(v > 1000)) return { ok: false, err: 'عدد قیمت در این مسیر پیدا نشد', raw: text.slice(0, 1500) };
-    return { ok: true, v: Math.round(v), raw: text.slice(0, 1500) };
+    return { ok: true, v: Math.round(v), mz, raw: text.slice(0, 1500) };
   } catch (e) {
     return { ok: false, err: e.name === 'AbortError' ? 'پاسخ نداد (۱۵ ثانیه)' : 'خطای شبکه: ' + e.message };
   } finally { clearTimeout(timer); }
@@ -215,7 +217,7 @@ async function poll() {
   await Promise.all(['n', 'u', 'm'].map(async k => {
     const r = await fetchOne(api[k]);
     const t = new Date().toISOString();
-    live[k] = r.ok ? { v: r.v, t, ok: true } : { ...(live[k] || {}), ok: false, err: r.err, tried: t };
+    live[k] = r.ok ? { v: r.v, mz: r.mz || 0, t, ok: true } : { ...(live[k] || {}), ok: false, err: r.err, tried: t };
   }));
   if (win && !win.isDestroyed()) win.webContents.send('prices', live);
 }

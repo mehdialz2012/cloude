@@ -16,11 +16,11 @@
   const SMS_DUE = '{name} عزیز، قسط قرارداد شماره {no} از تاریخ {due} سررسید شده است. مانده‌ی بدهی {rem} گرم طلاست.\n{shop}';
   const DEF = {
     shop: 'طلا و جواهر فرانسه', addr: 'نی‌ریز، فلکه اصلی شهر، پاساژ طلای گلدسنتر', tel: '', foot: FOOT,
-    profit: 7, tax: 2, melt: 1, usedBuy: 2, exch: 1, gacc: 0, round: 1000, open: 0, cash0: 0, pmDef: 'cash', lockMin: 15,
-    man: { n: 0, u: 0, m: 0 }, manT: {},
+    profit: 7, tax: 2, melt: 1, usedBuy: 2, exch: 1, round: 1000, open: 0, cash0: 0, pmDef: 'cash', lockMin: 15,
+    man: { n: 0, u: 0, m: 0 }, manT: {}, manMz: 0,
     api: { every: 60, n: apiDef(), u: apiDef(), m: apiDef() },
     print: { silent: false, copies: 2, device: '' },
-    coinLast: {}, coinOpen: {}, goldLast: {}, backup2: '',
+    coinLast: {}, coinOpen: {}, goldLast: {}, convLast: {}, backup2: '',
     scale: { on: false, baud: 9600, cmd: '', port: '', vid: 0, pid: 0 },
     sms: { provider: '', key: '', line: '', url: '', auto: false, tplSheet: SMS_SHEET, tplDue: SMS_DUE }
   };
@@ -71,6 +71,38 @@
     });
   }
   const tell = (title, html) => ask({ title, body: html, ok: 'باشه', cancel: '' });
+  // ask() with fields that work together: wire(body) runs once the dialog is open (to link fields, show hints).
+  function askLive(opts, wire) {
+    const r = ask(opts);
+    wire($('dlgB'));
+    return r;
+  }
+
+  /* ---------------- مظنه: the melted price by the mesghal ---------------- */
+  // A مظنه field and a gram-price field side by side; typing in one fills the other.
+  const mzHtml = (mzName, pName, mzLbl = 'مظنه (تومان)', pLbl = 'یا قیمت هر گرم ۷۵۰ (تومان)', byId) => {
+    const at = n => (byId ? `id="${n}"` : `name="${n}"`);
+    return `<div class="two"><label>${mzLbl}<input ${at(mzName)} inputmode="numeric" dir="ltr" autocomplete="off"></label><label>${pLbl}<input ${at(pName)} inputmode="numeric" dir="ltr" autocomplete="off"></label></div>`;
+  };
+  // get() is the gram price (from the مظنه when that was typed) and the مظنه if it was typed.
+  function mzLink(mzEl, pEl, onChange = () => {}) {
+    let src = 'p';
+    mzEl.addEventListener('input', () => { src = 'mz'; const mz = num(mzEl.value); pEl.value = mz > 0 ? Math.round(C.mzGram(mz)) : ''; onChange(); });
+    pEl.addEventListener('input', () => { src = 'p'; const p = num(pEl.value); mzEl.value = p > 0 ? C.gramMz(p) : ''; onChange(); });
+    return {
+      get() {
+        const mz = Math.round(num(mzEl.value)), p = Math.round(num(pEl.value));
+        return src === 'mz' && mz > 0 ? { p: C.mzGram(mz), mz } : { p: p > 0 ? p : 0, mz: 0 };
+      },
+      set(p, mz) {
+        src = mz > 0 ? 'mz' : 'p';
+        pEl.value = p > 0 ? Math.round(p) : mz > 0 ? Math.round(C.mzGram(mz)) : '';
+        mzEl.value = mz > 0 ? mz : p > 0 ? C.gramMz(p) : '';
+      }
+    };
+  }
+  // The مظنه of a record's price for the screen: as typed, else worked out.
+  const mzOf = (p, mz) => (mz > 0 ? mz : C.gramMz(p));
 
   /* ---------------- manager PIN ---------------- */
   // With a PIN set, voiding, prices, percentages, reports and settings ask for it once, then stay
@@ -121,6 +153,9 @@
   const price = k => (k === 'b' ? Math.round(raw('n') * (1 - (+S.usedBuy || 0) / 100)) : raw(k));
   // The value of a gram of gold the shop holds, used for profit: the melted (750) price, else the new-gold price.
   const valueP = () => price('m') || price('n');
+  // The مظنه of the melted price in use: as it was typed or as the API sent it, else worked out from the gram price.
+  const mzTyped = () => { const mz = lock ? lock.mz : S.man.m > 0 ? S.manMz : (live.m || {}).mz; return price('m') && mz > 0 ? mz : 0; };
+  const mzNow = () => mzTyped() || C.gramMz(price('m'));
   const shown = {};
   function board() {
     $('board').innerHTML = Object.keys(PK).map(k => {
@@ -136,7 +171,8 @@
       // A price that moved flashes green or red for a moment, with an arrow.
       const mv = v && shown[k] && v !== shown[k] ? (v > shown[k] ? 'up' : 'dn') : '';
       shown[k] = v;
-      return `<button class="cell${mv ? ' ' + mv : ''}" data-k="${k}" title="${esc(st)} (${tip})"><span>${PK[k]}، هر گرم (تومان)</span><b>${v ? fa(v) : '—'}${mv ? `<em class="arr">${mv === 'up' ? '▲' : '▼'}</em>` : ''}</b><i class="${cls}">${esc(st)}</i></button>`;
+      const lb = k === 'm' && v ? `${PK[k]}، هر گرم · مظنه ${fa(mzNow())}` : PK[k] + '، هر گرم (تومان)';
+      return `<button class="cell${mv ? ' ' + mv : ''}" data-k="${k}" title="${esc(st)} (${tip})"><span>${lb}</span><b>${v ? fa(v) : '—'}${mv ? `<em class="arr">${mv === 'up' ? '▲' : '▼'}</em>` : ''}</b><i class="${cls}">${esc(st)}</i></button>`;
     }).join('');
   }
   $('board').onclick = async e => {
@@ -157,13 +193,20 @@
       if (await persist()) { toast('درصد خرید دست دوم ذخیره شد.'); pricesChanged(); }
       return;
     }
-    const r = await ask({
+    const melt = k === 'm', note = '<p class="muted">خالی یا صفر یعنی دوباره قیمت زنده از API. قیمت دستی فقط برای امروز است و فردا صبح پاک می‌شود تا با قیمت کهنه فاکتور صادر نشود.</p>';
+    let link = null;
+    const r = await askLive({
       title: 'قیمت دستی، ' + PK[k],
-      body: `<label>قیمت هر گرم (تومان)<input name="v" inputmode="numeric" dir="ltr" autocomplete="off" value="${S.man[k] || ''}"></label><p class="muted">خالی یا صفر یعنی دوباره قیمت زنده از API. قیمت دستی فقط برای امروز است و فردا صبح پاک می‌شود تا با قیمت کهنه فاکتور صادر نشود.</p>`,
+      body: melt ? `${mzHtml('mz', 'v', 'مظنه (تومان)', 'یا قیمت هر گرم ۷۵۰ (تومان)')}<p class="muted">قیمت هر گرم = مظنه ÷ ۴٫۳۳۱۸. هر کدام را بنویسید، دیگری حساب می‌شود.</p>${note}`
+        : `<label>قیمت هر گرم (تومان)<input name="v" inputmode="numeric" dir="ltr" autocomplete="off" value="${S.man[k] || ''}"></label>${note}`,
       ok: 'ذخیره'
-    });
+    }, B => { if (melt) { link = mzLink(B.querySelector('[name=mz]'), B.querySelector('[name=v]')); link.set(S.man.m, S.manMz); } });
     if (!r) return;
-    S.man[k] = Math.max(0, Math.round(num(r.v)));
+    if (melt) {
+      const g = link.get();
+      S.man.m = Math.max(0, Math.round(g.p));
+      S.manMz = S.man.m ? g.mz : 0;
+    } else S.man[k] = Math.max(0, Math.round(num(r.v)));
     S.manT[k] = S.man[k] ? nowIso() : undefined;
     if (await persist()) { toast(S.man[k] ? 'قیمت دستی برای امروز ثبت شد.' : 'قیمت زنده برگشت.'); pricesChanged(); }
   };
@@ -173,7 +216,7 @@
     for (const k of AK) {
       if (!(S.man[k] > 0)) continue;
       if (!S.manT[k]) { S.manT[k] = nowIso(); continue; } // typed before this version: counts from now
-      if (C.dKey(S.manT[k]) !== today) { gone.push(PK[k]); S.man[k] = 0; S.manT[k] = undefined; }
+      if (C.dKey(S.manT[k]) !== today) { gone.push(PK[k]); S.man[k] = 0; S.manT[k] = undefined; if (k === 'm') S.manMz = 0; }
     }
     if (!gone.length) return;
     await persist();
@@ -199,7 +242,7 @@
     $('lockBtn').textContent = lock ? 'قیمت‌ها قفل است، باز کردن' : 'قفل قیمت‌ها';
   }
   $('lockBtn').onclick = () => {
-    lock = lock ? null : { n: price('n'), u: price('u'), m: price('m') };
+    lock = lock ? null : { n: price('n'), u: price('u'), m: price('m'), mz: mzTyped() };
     lockT = Date.now();
     syncLock();
     pricesChanged();
@@ -251,7 +294,7 @@
   function openViewer(doc, autoPrint) {
     vDoc = doc;
     $('dvT').textContent = doc.stmt ? doc.title + '، ' + doc.cust.name : doc.title + '، شماره ' + fy(doc.no) + (doc.void ? '، باطل‌شده' : '');
-    $('dvSms').hidden = !!doc.stmt || !smsOn() || !C.validMobile((doc.cust || {}).phone || '');
+    $('dvSms').hidden = !!doc.stmt || doc.total == null || !smsOn() || !C.validMobile((doc.cust || {}).phone || '');
     if (!$('dv').open) $('dv').showModal();
     $('dvPv').dataset.seed = '';
     if (doc.stmt) { if (!$('dvPv').dataset.fit) { $('dvPv').dataset.fit = '1'; fitRo.observe($('dvPv')); } $('dvPv').innerHTML = htmlOf(doc, {}); }
@@ -458,7 +501,8 @@
   }
 
   /* ---------------- percentages: the shop's, or a customer's own ---------------- */
-  const PCTL = { profit: 'سود فروش', tax: 'مالیات', usedBuy: 'کسر خرید دست دوم', melt: 'سود آبشده (از وزن)', exch: 'کسر معاوضه', gacc: 'کارمزد حساب طلایی' };
+  // melt is the shop's margin on melted gold: added when selling (and in the gold account), taken off when buying.
+  const PCTL = { profit: 'سود فروش', tax: 'مالیات', usedBuy: 'کسر خرید دست دوم', melt: 'سود آبشده', exch: 'کسر معاوضه' };
   function Pct(p, keys, onChange) {
     const box = $(p + 'PctBox');
     box.innerHTML = `<div class="pcts">${keys.map(k => `<label>${PCTL[k]} ٪<input id="${p}P_${k}" inputmode="decimal" dir="ltr" autocomplete="off" data-mgr></label>`).join('')}</div>
@@ -1149,7 +1193,7 @@
       <div class="row"><button class="pri big" id="${p}Save">ثبت و چاپ</button><button class="ghost" id="${p}Clear">پاک کردن فرم</button></div>
     </div><div class="sticky"><div class="pv" id="${p}Pv"></div></div></div>
     ${dueHtml(p, 'پرداخت به فروشندگان', 'فروشنده')}
-    ${melt ? `<div class="card mt"><div class="cardhd"><h3>آخرین معامله‌های آبشده <span class="muted">با واریزهای حساب طلایی</span></h3></div>
+    ${melt ? `<div class="card mt"><div class="cardhd"><h3>آخرین معامله‌های آبشده <span class="muted">با واریزهای حساب طلایی و خرید از همکاران</span></h3></div>
       <div class="scroll"><table class="lt"><thead><tr><th>تاریخ</th><th>شماره</th><th>نوع</th><th>طرف معامله</th><th>شرح</th><th>وزن ۷۵۰ (گرم)</th><th>مبلغ (تومان)</th></tr></thead><tbody id="mlRec"></tbody></table></div></div>` : ''}`;
 
     const f = id => $(p + id);
@@ -1160,13 +1204,19 @@
     const due = DueList(p, x => x.type === type && x.dir === 'buy', x => (x.desc || (melt ? 'طلای آبشده' : 'طلای دست دوم')) + '، ' + fa(x.w, 3) + ' گرم');
     function renderRec() {
       if (!melt) return;
-      const L = db.tx.filter(x => !x.void && (x.type === 'melt' || (x.type === 'gold' && x.dir === 'dep'))).slice(-30).reverse();
-      $('mlRec').innerHTML = L.map(x => {
+      const R = db.tx.filter(x => !x.void && (x.type === 'melt' || (x.type === 'gold' && x.dir === 'dep'))).map(x => ({ t: x.t, x }));
+      for (const e of db.ledger) if (!e.void && MELT_BUY.includes(e.type)) R.push({ t: e.t, e });
+      const L = R.sort((a, b) => b.t.localeCompare(a.t)).slice(0, 30);
+      $('mlRec').innerHTML = L.map(({ x, e }) => {
+        if (e) {
+          const v = e.v || {};
+          return `<tr class="click" data-peer="${e.pid}"><td class="n">${dS(e.t)}<small>${tS(e.t)}</small></td><td class="n">—</td><td><span class="tg b">خرید از همکار</span></td><td>${esc(peerName(e.pid))}</td><td>${esc((e.type === 'meltDebt' ? 'پول بعداً' : 'پول همان روز') + (v.mz ? '، مظنه ' + fa(v.mz) : '') + (e.note ? '، ' + e.note : ''))}</td><td class="n">${fa(e.gin, 3)}</td><td class="n">${fa(Math.abs(e.m || e.cash))}</td></tr>`;
+        }
         const gold = x.type === 'gold';
         return `<tr class="click" data-show="tx:${x.id}"><td class="n">${dS(x.t)}<small>${tS(x.t)}</small></td><td class="n">${fy(x.no)}</td><td>${tag(gold ? 'gold-dep' : kindOf(x))}</td><td>${esc(x.cust.name)}</td><td>${esc(gold ? 'حساب طلایی، ' + (x.src ? 'خرید از ' + peerName(x.src) : 'از موجودی مغازه') : (x.desc || 'طلای آبشده') + '، عیار ' + fa(x.ayar))}</td><td class="n">${fa(gold ? x.w : x.w750, 3)}</td><td class="n">${fa(x.amount)}</td></tr>`;
       }).join('') || '<tr class="er"><td colspan="7">هنوز معامله‌ی آبشده‌ای ثبت نشده.</td></tr>';
     }
-    if (melt) $('mlRec').addEventListener('click', e => { const tr = e.target.closest('[data-show]'); if (tr) showKey(tr.dataset.show); });
+    if (melt) $('mlRec').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr && tr.dataset.show) showKey(tr.dataset.show); else if (tr && tr.dataset.peer) openPeer(tr.dataset.peer); });
     const renderDue = () => { due.render(); renderRec(); };
     function calc() {
       const w = num(f('W').value), g = pct.get();
@@ -1199,7 +1249,7 @@
       let h;
       if (!(k.w > 0)) h = 'وزن را از ترازو بنویسید. این توضیح فقط روی صفحه است و چاپ نمی‌شود.';
       else if (!melt) h = `وزن <b>${fa(k.w, 3)}</b> گرم × ${buy ? `قیمت خرید دست دوم (طلای نو منهای ${fa(pct.get().usedBuy, 2)}٪)` : 'قیمت فروش دست دوم'} ${k.pr ? fa(k.pr) : '—'} = <b>${k.pr ? fa(k.amount) + ' تومان' : 'قیمت ندارد'}</b>`;
-      else h = `وزن ${fa(k.w, 3)} × (عیار ${fa(k.ayar)} ÷ ۷۵۰) ${dir === 'sell' ? '+' : '−'} ${fa(k.pct, 2)}٪ = <b>${fa(k.eff, 3)}</b> گرم ۷۵۰<br>× ${k.pr ? fa(k.pr) : '—'} = <b>${k.pr ? fa(k.amount) + ' تومان' : 'قیمت ندارد'}</b>`;
+      else h = `وزن ${fa(k.w, 3)} × (عیار ${fa(k.ayar)} ÷ ۷۵۰) ${dir === 'sell' ? '+' : '−'} ${fa(k.pct, 2)}٪ سود = <b>${fa(k.eff, 3)}</b> گرم ۷۵۰<br>× ${k.pr ? fa(k.pr) + ` (هر گرم؛ مظنه ${fa(mzNow())})` : '—'} = <b>${k.pr ? fa(k.amount) + ' تومان' : 'قیمت ندارد'}</b>`;
       if (buy && k.w > 0 && k.amount) { const pd = paidToday(k); if (pd < k.amount) h += `<br>پرداخت امروز ${fa(pd)} تومان؛ <b>${fa(k.amount - pd)}</b> تومان بعداً از فهرست «پرداخت به فروشندگان» ثبت می‌شود.`; }
       f('Hint').innerHTML = h;
       paint(f('Pv'), doc(), { empty: 'وزن را در فرم بنویسید.' });
@@ -1463,7 +1513,7 @@
       <div class="card" id="${p}DepC"><h3>واریز</h3>
         <div class="two"><label>مبلغ پرداختی مشتری (تومان)<input id="${p}Amt" inputmode="numeric" dir="ltr" autocomplete="off"></label>
         <label>یا وزن آبشده (گرم)<input id="${p}G" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.000"></label></div>
-        <label>قیمت هر گرم آبشده، استعلام امروز (تومان)<input id="${p}P" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="از همکار بپرسید"></label>
+        ${mzHtml(p + 'Mz', p + 'P', 'مظنه‌ی آبشده، استعلام امروز (تومان)', 'یا قیمت هر گرم ۷۵۰ (تومان)', true)}
         <label>آبشده از کدام همکار خریده می‌شود؟<select id="${p}Peer"></select></label>
         <div class="seg" id="${p}Later"><button data-l="1" aria-pressed="true">پول همکار بعداً، به حسابش</button><button data-l="0" aria-pressed="false">پول همکار همین حالا</button></div>
         <div id="${p}KPmW">${pmHtml('gk', 'روش پرداخت به همکار')}</div>
@@ -1482,7 +1532,8 @@
       <div class="scroll"><table class="lt"><thead><tr><th>صاحب حساب</th><th>همراه</th><th>مانده (گرم)</th><th>جمع واریز (تومان)</th><th>آخرین ثبت</th><th></th></tr></thead><tbody id="${p}Body"></tbody></table></div></div>`;
     const f = id => $(p + id);
     let dir = 'dep', later = true, typed = 'amt', peerSel = null, peerKey = null;
-    const pct = Pct(p, ['gacc'], () => render());
+    const pct = Pct(p, ['melt'], () => render());
+    const plink = mzLink(f('Mz'), f('P'), () => render());
     const cust = Cust(p, () => render(), c => pct.load(c));
     const pm = PayM(p, () => render()), kpm = PayM('gk', () => render());
     const known = () => custByNid(cust.get().nid);
@@ -1499,12 +1550,12 @@
       f('Peer').value = has(peerSel) ? peerSel : has(gl.pid) ? gl.pid : f('Peer').options[0].value;
     }
     function calc() {
-      const P = Math.round(num(f('P').value)), fee = pct.get().gacc, pc = P * (1 + fee / 100);
+      const pr = plink.get(), P = pr.p, fee = pct.get().melt, pc = P * (1 + fee / 100);
       let amount, g;
       if (typed === 'g') { g = gw(f('G').value); amount = g > 0 && pc ? C.rnd(g * pc, S.round) : 0; }
       else { amount = Math.round(num(f('Amt').value)) || 0; g = C.goldGrams(amount, pc); }
       const pid = f('Peer').value, vp = valueP() || P;
-      return { P, fee, pc, amount, g: g > 0 ? g : 0, pid, vp, ...C.goldDep(amount, g > 0 ? g : 0, P, !!pid, vp) };
+      return { P, mz: pr.mz, fee, pc, amount, g: g > 0 ? g : 0, pid, vp, ...C.goldDep(amount, g > 0 ? g : 0, P, !!pid, vp) };
     }
     function doc() {
       const c = cust.get(), b0 = bal(), base = { no: db.meta.seq + 1, t: new Date(), cust: c };
@@ -1527,10 +1578,11 @@
         const k = calc();
         f('G').placeholder = typed === 'amt' && k.g ? k.g.toFixed(3) : '0.000';
         f('Amt').placeholder = typed === 'g' && k.amount ? String(k.amount) : '';
-        if (!k.P) h.push('قیمت هر گرم آبشده را از همکار بپرسید و بنویسید.' + (pm0 ? ' قیمت آبشده‌ی تابلو: ' + fa(pm0) + ' تومان.' : ''));
-        else if (!k.g) h.push('مبلغ پرداختی مشتری یا وزن آبشده را بنویسید.');
+        if (!k.P) h.push('مظنه یا قیمت هر گرم آبشده را از همکار بپرسید و بنویسید.' + (pm0 ? ` آبشده‌ی تابلو: مظنه ${fa(mzNow())}، هر گرم ${fa(pm0)} تومان.` : ''));
+        else if (!k.g) h.push((k.mz ? `مظنه ${fa(k.mz)} ÷ ۴٫۳۳۱۸ = هر گرم ${fa(Math.round(k.P))} تومان. ` : '') + 'مبلغ پرداختی مشتری یا وزن آبشده را بنویسید.');
         else {
-          h.push(`${fa(k.amount)} تومان ÷ ${k.fee ? `(${fa(k.P)} + ${fa(k.fee, 2)}٪ کارمزد = ${fa(Math.round(k.pc))})` : fa(k.P)} = <b>${fa(k.g, 3)}</b> گرم آبشده؛ مانده‌ی حساب می‌شود <b>${fa(b0 + k.g, 3)}</b> گرم.`);
+          if (k.mz) h.push(`مظنه ${fa(k.mz)} ÷ ۴٫۳۳۱۸ = هر گرم <b>${fa(Math.round(k.P))}</b> تومان.`);
+          h.push(`${fa(k.amount)} تومان ÷ ${k.fee ? `(${fa(Math.round(k.P))} + ${fa(k.fee, 2)}٪ سود = ${fa(Math.round(k.pc))})` : fa(Math.round(k.P))} = <b>${fa(k.g, 3)}</b> گرم آبشده؛ مانده‌ی حساب می‌شود <b>${fa(b0 + k.g, 3)}</b> گرم.`);
           h.push(pid ? `در حساب ${esc(peerName(pid))}: ${fa(k.g, 3)} گرم آبشده‌ی دریافتی، ${later ? `<b>${fa(k.cost)}</b> تومان بدهی ما` : `${fa(k.cost)} تومان پرداخت همین حالا`}.`
             : 'از آبشده‌ی موجود خود مغازه برداشته می‌شود و در حساب هیچ همکاری ثبت نمی‌شود.');
           h.push(`در زبانه‌ی آبشده و گزارش، فروش آبشده حساب می‌شود؛ سود این واریز ${sgf(k.pf.total)} تومان (چاپ نمی‌شود).`);
@@ -1574,7 +1626,7 @@
       for (const id of ['Amt', 'G', 'W', 'Note']) f(id).value = '';
       typed = 'amt'; peerSel = null;
       const gl = S.goldLast || {};
-      f('P').value = gl.d === C.dKey(new Date()) && gl.p ? gl.p : '';
+      if (gl.d === C.dKey(new Date()) && gl.p) plink.set(gl.p, gl.mz); else plink.set(0, 0);
       pm.reset(); kpm.reset();
       cust.set(null);
       pct.load(null);
@@ -1584,7 +1636,7 @@
     seg('Later', b => { later = b.dataset.l === '1'; });
     f('Amt').addEventListener('input', () => { typed = 'amt'; f('G').value = ''; render(); });
     f('G').addEventListener('input', () => { typed = 'g'; f('Amt').value = ''; render(); });
-    for (const id of ['P', 'W', 'Note']) f(id).addEventListener('input', render);
+    for (const id of ['W', 'Note']) f(id).addEventListener('input', render);
     f('Peer').addEventListener('change', () => { peerSel = f('Peer').value; render(); });
     f('All').onclick = () => { f('W').value = Math.max(0, bal()).toFixed(3); render(); };
     f('Q').addEventListener('input', renderList);
@@ -1598,12 +1650,12 @@
     f('Save').onclick = async () => {
       const dep = dir === 'dep', k = dep ? calc() : null, w = gw(f('W').value);
       if (dep) {
-        if (!k.P) { toast('قیمت هر گرم آبشده را بنویسید.'); f('P').focus(); return; }
+        if (!k.P) { toast('مظنه یا قیمت هر گرم آبشده را بنویسید.'); f('Mz').focus(); return; }
         if (!k.g) { toast('مبلغ پرداختی مشتری یا وزن آبشده را بنویسید.'); f(typed === 'g' ? 'G' : 'Amt').focus(); return; }
         const pe0 = pm.err(k.amount) || (k.pid && !later ? kpm.err(k.cost) : '');
         if (pe0) return toast(pe0);
         const pm0 = price('m');
-        if (pm0 && Math.abs(k.P - pm0) / pm0 > 0.15 && !(await ask({ title: 'قیمت درست است؟', body: `<p>قیمت هر گرم ${fa(k.P)} تومان نوشته شده، ولی قیمت آبشده‌ی تابلو ${fa(pm0)} تومان است.</p>`, ok: 'بله، درست است', cancel: 'برمی‌گردم' }))) return;
+        if (pm0 && Math.abs(k.P - pm0) / pm0 > 0.15 && !(await ask({ title: 'قیمت درست است؟', body: `<p>${k.mz ? 'مظنه ' + fa(k.mz) + '، یعنی ' : ''}هر گرم ${fa(Math.round(k.P))} تومان نوشته شده، ولی آبشده‌ی تابلو هر گرم ${fa(pm0)} تومان (مظنه ${fa(mzNow())}) است.</p>`, ok: 'بله، درست است', cancel: 'برمی‌گردم' }))) return;
       } else {
         if (!known()) return toast('این مشتری حساب طلایی ندارد.');
         if (!(w > 0)) { toast('وزن تحویلی را بنویسید.'); f('W').focus(); return; }
@@ -1619,16 +1671,17 @@
         if (dep) {
           pct.saveTo(cu);
           x = { id: uid(), type: 'gold', dir: 'dep', cid: cu.id, cust: c, w: k.g, amount: k.amount, p: k.P, pct: k.fee, pc: k.pc, src: k.pid, cost: k.cost, vp: k.vp, pf: k.pf, pm: pm.get(k.amount) };
+          if (k.mz) x.mz = k.mz;
           if (k.pid) x.later = later;
           await stamp(x, c.nid, x.amount);
           if (k.pid) {
-            const type = later ? 'meltDebt' : 'meltCash', v = { w: k.g, price: k.P };
+            const type = later ? 'meltDebt' : 'meltCash', v = { w: k.g, price: k.P, ...(k.mz ? { mz: k.mz } : {}) };
             e = { id: uid(), pid: k.pid, t: x.t, type, v, ...C.ledgerEntry(type, v), note: 'حساب طلایی ' + c.name + '، رسید شماره ' + fy(x.no), gid: x.id };
             if (!later) e.pm = kpm.get(e.cash);
             x.lid = e.id;
             db.ledger.push(e);
           }
-          S.goldLast = { d: C.dKey(new Date()), p: k.P, pid: k.pid };
+          S.goldLast = { d: C.dKey(new Date()), p: k.P, mz: k.mz, pid: k.pid };
         } else {
           x = { id: uid(), type: 'gold', dir: 'out', cid: cu.id, cust: c, w, note: normFa(f('Note').value) };
           await stamp(x, c.nid, 0);
@@ -1642,7 +1695,7 @@
     const self = { render, setCust: c => { cust.set(c); }, reloadPct: () => pct.load(custByNid(cust.get().nid)) };
     forms.push(self);
     const gl = S.goldLast || {};
-    if (gl.d === C.dKey(new Date()) && gl.p) f('P').value = gl.p;
+    if (gl.d === C.dKey(new Date()) && gl.p) plink.set(gl.p, gl.mz);
     return self;
   }
   // Every deposit and handover of one gold account, with the balance after each.
@@ -1965,8 +2018,15 @@
   let profId = null;
   function custStats() {
     const m = new Map();
-    const g = id => { if (!m.has(id)) m.set(id, { n: 0, last: '', debt: 0 }); return m.get(id); };
-    for (const x of db.tx) if (!x.void) { const s = g(x.cid); s.n++; if (x.t > s.last) s.last = x.t; }
+    const g = id => { if (!m.has(id)) m.set(id, { n: 0, last: '', debt: 0, gold: 0, due: 0 }); return m.get(id); };
+    for (const x of db.tx) {
+      if (x.void) continue;
+      const s = g(x.cid);
+      s.n++;
+      if (x.t > s.last) s.last = x.t;
+      if (x.type === 'gold') s.gold += x.dir === 'dep' ? x.w : -x.w;
+      s.due += C.txDue(x);
+    }
     for (const c of db.inst) {
       if (c.void) continue;
       const s = g(c.cid);
@@ -1985,8 +2045,9 @@
     L.sort((a, b) => last(b).localeCompare(last(a)));
     $('cCount').textContent = fa(L.length) + ' مشتری' + (L.length > 300 ? '، ۳۰۰ مورد اول نشان داده شده' : '');
     $('cBody').innerHTML = L.slice(0, 300).map(c => {
-      const s = st.get(c.id) || { n: 0, debt: 0, last: '' };
-      return `<tr class="click" data-id="${c.id}"><td><b>${esc(c.name)}</b></td><td class="n">${faD(c.nid)}</td><td class="n">${faD(c.phone)}</td><td class="n">${fa(s.n)}</td><td class="n">${s.last ? dS(s.last) : '—'}</td><td class="n">${s.debt > 0 ? fa(s.debt, 3) + ' گرم' : '—'}</td></tr>`;
+      const s = st.get(c.id) || { n: 0, debt: 0, gold: 0, due: 0, last: '' };
+      const ob = [s.debt > 0 ? 'بدهی قسطی ' + fa(s.debt, 3) + ' گرم' : '', s.gold > 0.0005 ? 'حساب طلایی ' + fa(s.gold, 3) + ' گرم' : '', s.due > 0 ? 'طلب از مغازه ' + C.fm(s.due) + ' تومان' : ''].filter(Boolean);
+      return `<tr class="click" data-id="${c.id}"><td><b>${esc(c.name)}</b></td><td class="n">${faD(c.nid)}</td><td class="n">${faD(c.phone)}</td><td class="n">${fa(s.n)}</td><td class="n">${s.last ? dS(s.last) : '—'}</td><td class="ob">${ob.length ? ob.map(t => `<small>${t}</small>`).join('') : '—'}</td></tr>`;
     }).join('') || `<tr class="er"><td colspan="6">${q ? 'مشتری‌ای با این مشخصات پیدا نشد.' : 'هنوز مشتری‌ای ثبت نشده. با اولین برگه، پرونده‌ی مشتری خودکار ساخته می‌شود.'}</td></tr>`;
   }
   $('cQ').addEventListener('input', renderCustList);
@@ -2155,8 +2216,8 @@
     const d = f.doc, old = vi < V.length - 1;
     out.innerHTML = `<p class="ok">✔ این برگه را همین مغازه صادر کرده است.</p>${d.void ? '<p class="err">اما این برگه باطل شده است.</p>' : ''}
       ${old ? `<p class="err">این نسخه‌ی قدیمی قرارداد است (چاپ ${dS(v.t)}، مبلغ ${fa(v.amount)} تومان). قرارداد بعداً ویرایش شده؛ آخرین نسخه: ${dS(V[V.length - 1].t)}.</p>` : ''}
-      <p>${esc(d.title)}، ${esc(d.cust.name)}، ${dS(d.t)}<br>وزن ${fa(sum(d.rows.filter(r => !r.neg), r => r.w || 0), 3)} گرم، مبلغ ${fa(d.total)} تومان</p>
-      <p class="muted">وزن و مبلغ روی کاغذ را با این‌ها مقایسه کنید.</p><div class="row"><button class="ghost" data-show="${f.key}">نمایش برگه‌ی اصلی</button></div>`;
+      <p>${esc(d.title)}، ${esc(d.cust.name)}، ${dS(d.t)}<br>وزن ${fa(sum(d.rows.filter(r => !r.neg), r => r.w || 0), 3)} گرم${d.total == null ? '' : '، مبلغ ' + fa(d.total) + ' تومان'}</p>
+      <p class="muted">${d.total == null ? 'وزن روی کاغذ را با این مقایسه کنید.' : 'وزن و مبلغ روی کاغذ را با این‌ها مقایسه کنید.'}</p><div class="row"><button class="ghost" data-show="${f.key}">نمایش برگه‌ی اصلی</button></div>`;
   }
   $('vBtn').onclick = verify;
   for (const id of ['vNo', 'vCode']) $(id).addEventListener('keydown', e => { if (e.key === 'Enter') verify(); });
@@ -2167,7 +2228,7 @@
   let peerId = null;
   const LF = {
     w: ['وزن (گرم)', 'decimal'], wage: ['اجرت ٪ (به طلا)', 'decimal'], wm: ['اجرت ریالی (تومان)', 'numeric'],
-    amt: ['مبلغ (تومان)', 'numeric'], price: ['قیمت هر گرم (تومان)', 'numeric'],
+    amt: ['مبلغ (تومان)', 'numeric'], price: ['یا قیمت هر گرم ۷۵۰ (تومان)', 'numeric'], mz: ['مظنه (تومان)', 'numeric'],
     g: ['مانده‌ی طلا (گرم)، طلب ما مثبت، بدهی ما منفی', 'decimal'], m: ['مانده‌ی پول (تومان)، طلب ما مثبت، بدهی ما منفی', 'numeric']
   };
   const balG = g => (Math.abs(g) < 0.0005 ? '<span class="muted">تسویه</span>' : `<span class="${g > 0 ? 'pos' : 'neg'}">${g > 0 ? 'طلب ما' : 'بدهی ما'} ${fa(Math.abs(g), 3)} گرم</span>`);
@@ -2225,10 +2286,11 @@
       if (v.wage) d.push('اجرت ' + fa(v.wage, 2) + '٪');
       if (v.wm) d.push('اجرت ' + fa(v.wm) + ' تومان');
       if (v.amt) d.push(fa(v.amt) + ' تومان');
-      if (v.price) d.push('گرمی ' + fa(v.price) + '، جمع ' + fa(Math.abs(e.cash || e.m)) + ' تومان');
+      if (v.price) d.push((v.mz ? 'مظنه ' + fa(v.mz) + '، ' : '') + 'گرمی ' + fa(Math.round(v.price)) + '، جمع ' + fa(Math.abs(e.cash || e.m)) + ' تومان');
+      if (e.conv && !(e.note || '').includes('تبدیل سود')) d.push('تبدیل سود به آبشده');
       if (e.pm) d.push(pmText(e.pm, e.cash));
       if (e.note) d.push(e.note);
-      return `<tr class="${e.void ? 'void' : ''}"><td class="n">${dS(e.t)}<small>${tS(e.t)}</small></td><td>${esc(C.LEDGER[e.type].label)}</td><td>${esc(d.join('، '))}</td><td class="n">${sgG(e.g)}</td><td class="n">${sgT(e.m)}</td><td class="n">${e.void ? 'باطل' : sgG(g)}</td><td class="n">${e.void ? '' : sgT(m)}</td><td class="acts">${e.void ? '' : `<button class="ghost sm" data-lvoid="${e.id}">ابطال</button>`}</td></tr>`;
+      return `<tr class="${e.void ? 'void' : ''}"><td class="n">${dS(e.t)}<small>${tS(e.t)}</small></td><td>${esc(C.LEDGER[e.type].label)}</td><td>${esc(d.join('، '))}</td><td class="n">${sgG(e.g)}</td><td class="n">${sgT(e.m)}</td><td class="n">${e.void ? 'باطل' : sgG(g)}</td><td class="n">${e.void ? '' : sgT(m)}</td><td class="acts">${e.gid ? `<button class="ghost sm" data-show="tx:${e.gid}">رسید</button>` : ''}${e.void ? '' : `<button class="ghost sm" data-lvoid="${e.id}">ابطال</button>`}</td></tr>`;
     }).reverse().join('') || '<tr class="er"><td colspan="8">هنوز چیزی در حساب این همکار ثبت نشده.</td></tr>';
     const b = C.peerBalance(db, p.id);
     $('peerProf').innerHTML = `<div class="per"><button class="ghost" data-pback="1">→ همه‌ی همکاران</button></div>
@@ -2240,6 +2302,7 @@
         <label>نوع<select id="lgType">${Object.entries(C.LEDGER).map(([k, d]) => `<option value="${k}">${esc(d.label)}</option>`).join('')}</select></label>
         <div class="three" id="lgF"></div>
         ${pmHtml('lg', 'روش پرداخت')}
+        <label class="chk" id="lgCvL" hidden><input type="checkbox" id="lgCv"> این آبشده را با سود مغازه خریدم؛ در گزارش «طلای اضافه‌شده» حساب شود (تبدیل سود به آبشده)</label>
         <label>توضیح<input id="lgNote" autocomplete="off" placeholder="مثلاً شماره فاکتور بنکدار"></label>
         <p class="hint" id="lgHint"></p>
         <div class="row"><button class="pri big" id="lgSave">ثبت در حساب</button></div></div>
@@ -2247,20 +2310,35 @@
       <p class="muted">مثبت یعنی همکار به مغازه بدهکار است (طلب ما)، منفی یعنی مغازه بدهکار است.</p></div>`;
     ledgerFields();
   }
+  // The fields of one kind of entry. A price per gram comes with its مظنه; either one may be typed.
+  let lgLink = null;
+  const MELT_BUY = ['meltDebt', 'meltCash'];
   function ledgerFields() {
     const t = $('lgType').value, d = C.LEDGER[t];
-    $('lgF').innerHTML = d.f.map(k => `<label>${LF[k][0]}<input data-lf="${k}" inputmode="${LF[k][1]}" dir="ltr" autocomplete="off"${k === 'price' && valueP() ? ` value="${valueP()}"` : ''}></label>`).join('');
+    $('lgF').innerHTML = d.f.flatMap(k => (k === 'price' ? ['mz', 'price'] : [k])).map(k => `<label>${LF[k][0]}<input data-lf="${k}" inputmode="${LF[k][1]}" dir="ltr" autocomplete="off"></label>`).join('');
+    const q = k => $('lgF').querySelector(`[data-lf=${k}]`);
+    lgLink = d.f.includes('price') ? mzLink(q('mz'), q('price')) : null;
+    if (lgLink) lgLink.set(valueP(), mzTyped());
     $('lgPmSel').closest('.pmw').hidden = !C.ledgerEntry(t, { w: 1, price: 1, amt: 1 }).cash;
+    $('lgCvL').hidden = !MELT_BUY.includes(t);
+    $('lgCv').checked = false;
     ledgerHint();
   }
-  const ledgerVals = () => { const v = {}; for (const el of $('lgF').querySelectorAll('[data-lf]')) v[el.dataset.lf] = num(el.value) || 0; return v; };
+  const ledgerVals = () => {
+    const v = {};
+    for (const el of $('lgF').querySelectorAll('[data-lf]')) if (el.dataset.lf !== 'mz') v[el.dataset.lf] = num(el.value) || 0;
+    if (lgLink) { const g = lgLink.get(); v.price = g.p; if (g.mz) v.mz = g.mz; }
+    return v;
+  };
   function ledgerHint() {
     const t = $('lgType').value, v = ledgerVals(), r = C.ledgerEntry(t, v), b = C.peerBalance(db, peerId), h = [];
+    if (v.mz) h.push(`مظنه ${fa(v.mz)} ÷ ۴٫۳۳۱۸ = هر گرم ${fa(Math.round(v.price))} تومان`);
     if (r.g) h.push(`حساب طلا: ${sg(r.g, 3)} گرم، مانده می‌شود ${balG(b.g + r.g)}`);
     if (r.m) h.push(`حساب پول: ${sgf(r.m)} تومان، مانده می‌شود ${balM(b.m + r.m)}`);
     if (r.gin) h.push(`${fa(r.gin, 3)} گرم به موجودی مغازه اضافه می‌شود.`);
     if (r.gout) h.push(`${fa(r.gout, 3)} گرم از موجودی مغازه کم می‌شود.`);
     if (r.cash) h.push(`صندوق: ${sgf(r.cash)} تومان.`);
+    if (!$('lgCvL').hidden && $('lgCv').checked && v.w > 0) h.push(`${fa(v.w, 3)} گرم به «طلای اضافه‌شده» افزوده و ${fa(Math.abs(r.m || r.cash))} تومان از سود تبدیل‌نشده کم می‌شود.`);
     $('lgHint').innerHTML = h.join('<br>') || 'مقدارها را بنویسید؛ اثرش بر حساب همین‌جا نشان داده می‌شود.';
   }
   async function saveLedger() {
@@ -2272,9 +2350,17 @@
     if (pe0) return toast(pe0);
     const e = { id: uid(), pid: peerId, t: nowIso(), type: t, v, ...r, note: normFa($('lgNote').value) };
     if (r.cash) e.pm = pmv.get(r.cash);
+    // Melted gold bought with the shop's profit: also a conversion, which the colleague's entry carries in stock and money.
+    let cv = null;
+    if (MELT_BUY.includes(t) && $('lgCv').checked) {
+      cv = { id: uid(), t: e.t, amount: Math.abs(r.m || r.cash), grams: v.w, p: v.price, stock: false, src: peerId, later: t === 'meltDebt', lid: e.id, note: e.note };
+      if (v.mz) cv.mz = v.mz;
+      e.conv = cv.id;
+      db.conv.push(cv);
+    }
     db.ledger.push(e);
-    if (!(await persist())) { db.ledger.pop(); return; }
-    toast('در حساب ثبت شد.');
+    if (!(await persist())) { db.ledger.pop(); if (cv) db.conv.pop(); return; }
+    toast(cv ? 'در حساب ثبت شد و به طلای اضافه‌شده افزوده شد.' : 'در حساب ثبت شد.');
     const keep = t;
     renderPeer(db.peers.find(x => x.id === peerId));
     $('lgType').value = keep;
@@ -2305,14 +2391,20 @@
     if (b.dataset.pback) { peerId = null; return renderPeers(); }
     if (b.dataset.pedit) return editPeer(p);
     if (b.dataset.pstmt) return openViewer(peerStatement(p), false);
+    if (b.dataset.show) return showKey(b.dataset.show);
     if (b.id === 'lgSave') return saveLedger();
     if (b.dataset.lvoid) {
       const x = db.ledger.find(y => y.id === b.dataset.lvoid);
-      // An entry made by a gold account deposit is voided with that deposit.
+      // An entry made by a gold account deposit, or by a profit conversion, is voided together with it.
       const gx = x.gid && db.tx.find(y => y.id === x.gid && !y.void);
       if (gx) {
         if (!(await ask({ title: 'این ثبت از حساب طلایی آمده', body: `<p>با ابطال آن، واریز حساب طلایی ${esc(gx.cust.name)} (رسید شماره ${fy(gx.no)}) هم باطل می‌شود.</p>`, ok: 'ادامه' }))) return;
         return voidTx(gx);
+      }
+      const cv = x.conv && db.conv.find(y => y.id === x.conv && !y.void);
+      if (cv) {
+        if (!(await ask({ title: 'این خرید، تبدیل سود به آبشده هم هست', body: `<p>با ابطال آن، تبدیل سود ${dS(cv.t)} (${fa(cv.grams, 3)} گرم طلای اضافه‌شده) هم باطل می‌شود.</p>`, ok: 'ادامه' }))) return;
+        return voidConv(cv);
       }
       const r = await askVoid('ثبت «' + C.LEDGER[x.type].label + '» در حساب ' + p.name);
       if (!r) return;
@@ -2336,7 +2428,7 @@
     const x = e.ref;
     if (e.kind === 'pay') return (x.down ? 'پیش‌پرداخت ' : '') + 'قرارداد شماره ' + fy(e.contract.no);
     if (e.kind === 'deliver') return 'قرارداد شماره ' + fy(e.contract.no) + '، ' + e.contract.items.map(i => i.name).join('، ');
-    if (e.kind === 'conv') return 'سود به آبشده' + (x.note ? '، ' + x.note : '');
+    if (e.kind === 'conv') return 'سود به آبشده' + (x.src ? '، خرید از ' + peerName(x.src) : '') + (x.note ? '، ' + x.note : '');
     if (e.kind === 'upay') return 'بابت رسید خرید شماره ' + fy(e.tx.no) + (x.note ? '، ' + x.note : '');
     if (e.kind === 'peer') return (C.LEDGER[x.type] || {}).label + (x.note ? '، ' + x.note : '');
     if (e.kind === 'exch') return x.olds.map(o => o.name).join('، ') + ' ← ' + x.items.map(i => i.name).join('، ');
@@ -2381,7 +2473,7 @@
       ['', 'دست دوم: خرید / فروش', fa(z.uB, 2) + ' / ' + fa(z.uS, 2) + ' گرم', C.fm(z.uBA) + ' / ' + C.fm(z.uSA) + ' تومان'],
       ['', 'آبشده ۷۵۰: خرید / فروش', fa(z.mB, 2) + ' / ' + fa(z.mS, 2) + ' گرم', C.fm(z.mBA) + ' / ' + C.fm(z.mSA) + ' تومان' + (z.gdN ? '، فروش شامل حساب طلایی' : '')],
       ['', 'حساب طلایی: واریز / تحویل', fa(z.gdG, 3) + ' / ' + fa(z.goG, 3) + ' گرم', C.fm(z.gdA) + ' تومان، ' + fa(z.gdN) + ' واریز؛ نزد مغازه ' + fa(goldW, 3) + ' گرم'],
-      [dues ? 'warn' : '', 'پرداخت بعدی به فروشندگان', C.fm(z.upA) + ' <small>تومان</small>', fa(z.upN) + ' پرداخت؛ ' + (dues ? 'طلب پرداخت‌نشده‌ی امروز ' + C.fm(dues) + ' تومان' : 'طلب پرداخت‌نشده‌ای نیست')],
+      [dues ? 'warn' : '', 'پرداخت بعدی به فروشندگان', C.fm(z.upA) + ' <small>تومان</small>', fa(z.upN) + ' پرداخت؛ ' + (dues ? 'مانده‌ی پرداخت‌نشده تا امروز ' + C.fm(dues) + ' تومان' : 'طلب پرداخت‌نشده‌ای نیست')],
       ['', 'همکاران: طلای ورودی / خروجی', fa(z.prIn, 2) + ' / ' + fa(z.prOut, 2) + ' گرم', fa(z.prN) + ' ثبت در حساب همکاران'],
       ['', 'تغییر موجودی طلا', `<span class="${dG >= 0 ? 'pos' : 'neg'}">${sg(dG)} گرم</span>`, 'موجودی فعلی <bdi dir="ltr">' + (stock < 0 ? '−' : '') + fa(Math.abs(stock), 2) + '</bdi> گرم' + (heldW || goldW ? '، شامل ' + [heldW ? fa(heldW, 2) + ' گرم طلای قسطی' : '', goldW ? fa(goldW, 2) + ' گرم حساب طلایی' : ''].filter(Boolean).join(' و ') : '')],
       ['', 'دریافتی منهای پرداختی', `<span class="${z.cash >= 0 ? 'pos' : 'neg'}">${sgm(z.cash)}</span>`, 'تومان، همه‌ی روش‌ها؛ نقد جدا در کادر صندوق']
@@ -2431,9 +2523,9 @@
     const rows = F.slice(-300).reverse();
     $('rCount').textContent = F.length > 300 ? `(۳۰۰ مورد آخر از ${fa(F.length)})` : `(${fa(F.length)} مورد${q ? ' از ' + fa(RE.length) : ''})`;
     $('rBody').innerHTML = rows.map(e => {
-      const k = keyOfEv(e), pf = e.pf.total;
+      const k = keyOfEv(e), pk = e.kind === 'peer' ? e.ref.pid : e.kind === 'conv' && e.ref.src ? e.ref.src : '', pf = e.pf.total;
       const pcell = e.kind === 'conv' ? `<small class="pos">+${fa(e.conv, 3)} گرم طلای اضافه</small>` : pf ? `<span class="${pf >= 0 ? 'pos' : 'neg'}">${sgf(pf)}</span>` : '—';
-      return `<tr${k ? ` class="click" data-show="${k}"` : ''}><td class="n">${per === 'day' ? '' : dS(e.t) + '، '}${tS(e.t)}</td><td class="n">${e.no ? fy(e.no) : '—'}</td><td>${tag(e.kind)}</td><td>${esc(custOfEv(e).name || '')}<small>${esc(descOfEv(e))}</small></td><td class="n">${e.w ? fa(e.w, 3) : '—'}</td><td class="n">${e.amount ? fa(e.amount) : '—'}</td><td class="n">${pcell}</td></tr>`;
+      return `<tr${k ? ` class="click" data-show="${k}"` : pk ? ` class="click" data-peer="${pk}"` : ''}><td class="n">${per === 'day' ? '' : dS(e.t) + '، '}${tS(e.t)}</td><td class="n">${e.no ? fy(e.no) : '—'}</td><td>${tag(e.kind)}</td><td>${esc(custOfEv(e).name || '')}<small>${esc(descOfEv(e))}</small></td><td class="n">${e.w ? fa(e.w, 3) : '—'}</td><td class="n">${e.amount ? fa(e.amount) : '—'}</td><td class="n">${pcell}</td></tr>`;
     }).join('') || `<tr class="er"><td colspan="7">${q ? 'موردی با این جستجو نیست.' : 'در این بازه معامله‌ای نیست.'}</td></tr>`;
   }
 
@@ -2491,40 +2583,89 @@
     const tot = db.conv.filter(v => !v.void);
     $('convBox').innerHTML = `<div class="cardhd"><h3>سود تبدیل‌نشده به آبشده</h3><button class="pri" id="convBtn">تبدیل به آبشده</button></div>
       <p class="cbal"><b class="${Math.round(bal) >= 0 ? '' : 'neg'}">${sgf(bal)}</b> تومان${pm && bal > 0 ? `<span>≈ ${fa(bal / pm, 3)} گرم آبشده به قیمت امروز</span>` : ''}</p>
-      <p class="muted">سود همه‌ی معامله‌ها تا امروز، منهای سودی که قبلاً به آبشده تبدیل کرده‌اید. وقتی با این پول آبشده خریدید، «تبدیل به آبشده» را بزنید و وزن آبشده را بنویسید؛ پس از تأیید شما همان وزن «طلای اضافه‌شده» حساب می‌شود. تا امروز: ${fa(sum(tot, v => v.grams), 3)} گرم از ${fa(tot.length)} تبدیل.</p>
-      ${L.length ? `<div class="scroll"><table class="lt"><thead><tr><th>تاریخ</th><th>از سود (تومان)</th><th>آبشده (گرم)</th><th>توضیح</th><th></th></tr></thead><tbody>${L.map(v => `<tr class="${v.void ? 'void' : ''}"><td class="n">${dS(v.t)}، ${tS(v.t)}</td><td class="n">${fa(v.amount)}</td><td class="n">${fa(v.grams, 3)}</td><td>${esc(v.note || '')}${v.stock ? '' : ' <small>خرید در زبانه‌ی آبشده ثبت شده</small>'}</td><td class="acts">${v.void ? '<small>باطل</small>' : `<button class="ghost sm" data-vconv="${v.id}">ابطال</button>`}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+      <p class="muted">سود همه‌ی معامله‌ها تا امروز، منهای سودی که قبلاً به آبشده تبدیل کرده‌اید. وقتی با این پول آبشده خریدید، «تبدیل به آبشده» را بزنید، همکار و وزن و مظنه را بنویسید؛ خرید در حساب همان همکار هم ثبت می‌شود و پس از تأیید شما همان وزن «طلای اضافه‌شده» حساب می‌شود. تا امروز: ${fa(sum(tot, v => v.grams), 3)} گرم از ${fa(tot.length)} تبدیل.</p>
+      ${L.length ? `<div class="scroll"><table class="lt"><thead><tr><th>تاریخ</th><th>آبشده (گرم)</th><th>از سود (تومان)</th><th>خرید از</th><th>توضیح</th><th></th></tr></thead><tbody>${L.map(v => `<tr class="${v.void ? 'void' : ''}"><td class="n">${dS(v.t)}، ${tS(v.t)}</td><td class="n">${fa(v.grams, 3)}</td><td class="n">${fa(v.amount)}</td><td>${v.src ? `<button class="lnk" data-peer="${v.src}">${esc(peerName(v.src))}</button><small>${v.later ? 'پول بعداً، به حسابش' : 'پول همان روز'}</small>` : v.stock ? 'پول از صندوق' : '<small>خرید جای دیگر ثبت شده</small>'}</td><td>${esc(v.note || '')}${v.mz ? `<small>مظنه ${fa(v.mz)}</small>` : ''}</td><td class="acts">${v.void ? '<small>باطل</small>' : `<button class="ghost sm" data-vconv="${v.id}">ابطال</button>`}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
   }
+  const openPeer = id => { peerId = id; show('peers'); };
+  // The owner buys melted gold with the profit: from a colleague (entered in that colleague's account, paid
+  // now or owed), from someone else with money from the drawer, or a purchase already entered elsewhere.
   async function convert() {
-    const bal = Math.max(0, Math.round(C.unconverted(db))), pm = price('m');
-    const r = await ask({
+    const bal = Math.max(0, Math.round(C.unconverted(db))), pm0 = price('m'), cl = S.convLast || {};
+    const has = v => v === 'cash' || v === 'rec' || db.peers.some(x => x.id === v);
+    const src0 = has(cl.src) ? cl.src : db.peers.length ? db.peers[0].id : 'cash';
+    let link = null;
+    const r = await askLive({
       title: 'تبدیل سود به آبشده',
-      body: `<p>سود تبدیل‌نشده: <b>${fa(bal)}</b> تومان${pm && bal ? '، به قیمت امروز ≈ ' + fa(bal / pm, 3) + ' گرم آبشده' : ''}</p>
-        <label>وزن آبشده‌ی خریداری‌شده (گرم)<input name="grams" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.000"></label>
-        <label>مبلغی از سود که برای آن دادید (تومان)<input name="amount" inputmode="numeric" dir="ltr" autocomplete="off" value="${bal || ''}"></label>
-        <label class="chk"><input type="checkbox" name="rec"> خرید این آبشده را در زبانه‌ی «آبشده» هم ثبت کرده‌ام</label>
-        <label>توضیح<input name="note" autocomplete="off" placeholder="مثلاً از بنکدار"></label>
-        <p class="muted">با تأیید، این وزن به «طلای اضافه‌شده» افزوده و مبلغ از سود تبدیل‌نشده کم می‌شود. اگر خرید را در زبانه‌ی آبشده ثبت نکرده‌اید، وزن به موجودی اضافه و مبلغ از صندوق کم می‌شود.</p>`,
+      body: `<p>سود تبدیل‌نشده: <b>${fa(bal)}</b> تومان${pm0 && bal ? '، به قیمت امروز ≈ ' + fa(bal / pm0, 3) + ' گرم آبشده' : ''}</p>
+        <label>آبشده را از کجا خریدید؟<select name="src">${db.peers.map(x => `<option value="${x.id}"${x.id === src0 ? ' selected' : ''}>${esc(x.name)}${x.kind ? ' (' + esc(x.kind) + ')' : ''}</option>`).join('')}
+          <option value="cash"${src0 === 'cash' ? ' selected' : ''}>از کس دیگری؛ پول از صندوق</option><option value="rec"${src0 === 'rec' ? ' selected' : ''}>خریدش را قبلاً جای دیگری ثبت کرده‌ام</option></select></label>
+        <div class="two"><label>وزن آبشده‌ی خریداری‌شده (گرم)<input name="grams" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.000"></label><label>مبلغ (تومان)<input name="amount" dir="ltr" readonly tabindex="-1" placeholder="وزن × قیمت هر گرم"></label></div>
+        ${mzHtml('mz', 'p')}
+        <label data-w="later">پول همکار<select name="later"><option value="1"${cl.later === false ? '' : ' selected'}>بعداً، به حساب همکار</option><option value="0"${cl.later === false ? ' selected' : ''}>همین حالا پرداخت شد</option></select></label>
+        <div data-w="pm">${pmAskHtml('روش پرداخت')}</div>
+        <label>توضیح<input name="note" autocomplete="off" placeholder="اختیاری"></label>
+        <p class="hint" data-h></p>`,
       ok: 'تأیید و ثبت'
+    }, B => {
+      const q = n => B.querySelector(`[name=${n}]`), w = n => B.querySelector(`[data-w=${n}]`);
+      const upd = () => {
+        const src = q('src').value, peer = src !== 'cash' && src !== 'rec', later = q('later').value === '1';
+        const g = Math.round(num(q('grams').value) * 1000) / 1000, pr = link.get(), amount = g > 0 && pr.p > 0 ? Math.round(g * pr.p) : 0;
+        q('amount').value = amount ? fa(amount) : '';
+        w('later').hidden = !peer;
+        w('pm').hidden = peer ? later : src !== 'cash';
+        const h = [];
+        if (!db.peers.length) h.push('برای ثبت در حساب همکار، اول همکار را در زبانه‌ی «همکاران» اضافه کنید.');
+        if (pr.mz) h.push(`مظنه ${fa(pr.mz)} ÷ ۴٫۳۳۱۸ = هر گرم ${fa(Math.round(pr.p))} تومان`);
+        if (!amount) h.push('وزن آبشده و مظنه (یا قیمت هر گرم) را بنویسید.');
+        else {
+          h.push(`${fa(g, 3)} گرم × ${fa(Math.round(pr.p))} = <b>${fa(amount)}</b> تومان؛ این وزن «طلای اضافه‌شده» حساب و مبلغ از سود تبدیل‌نشده کم می‌شود.`);
+          h.push(peer ? `در حساب ${esc(peerName(src))}: ${fa(g, 3)} گرم آبشده‌ی دریافتی، ${later ? `<b>${fa(amount)}</b> تومان بدهی ما` : `${fa(amount)} تومان پرداخت همین حالا`}.`
+            : src === 'cash' ? `${fa(g, 3)} گرم به موجودی اضافه و ${fa(amount)} تومان از صندوق کم می‌شود.` : 'موجودی و صندوق تغییر نمی‌کند، چون خرید جای دیگری ثبت شده است.');
+          if (amount > bal) h.push(`<span class="err">از سود تبدیل‌نشده (${fa(bal)} تومان) بیشتر است.</span>`);
+        }
+        B.querySelector('[data-h]').innerHTML = h.join('<br>');
+      };
+      link = mzLink(q('mz'), q('p'));
+      link.set(pm0, mzTyped());
+      for (const el of B.querySelectorAll('input,select')) { el.addEventListener('input', upd); el.addEventListener('change', upd); }
+      upd();
+      q('grams').focus();
     });
     if (!r) return;
-    const grams = num(r.grams), amount = Math.round(num(r.amount));
+    const src = r.src, peer = src !== 'cash' && src !== 'rec', later = peer && r.later === '1';
+    const grams = Math.round(num(r.grams) * 1000) / 1000, pr = link.get(), amount = Math.round(grams * pr.p);
     if (!(grams > 0 && grams < 10000)) return tell('ثبت نشد', '<p>وزن آبشده را درست بنویسید.</p>');
-    if (!(amount > 0)) return tell('ثبت نشد', '<p>مبلغ را بنویسید.</p>');
+    if (!(pr.p > 0)) return tell('ثبت نشد', '<p>مظنه یا قیمت هر گرم را بنویسید.</p>');
     if (amount > bal && !(await ask({ title: 'مبلغ بیشتر از سود است', body: `<p>${fa(amount)} تومان از سود تبدیل‌نشده (${fa(bal)} تومان) بیشتر است. همین ثبت شود؟</p>`, ok: 'بله، ثبت کن' }))) return;
-    // A typo in the grams shows up as a price per gram far from today's melted price.
-    const each = amount / grams;
-    if (pm && Math.abs(each / pm - 1) > 0.15 && !(await ask({ title: 'وزن و مبلغ را دوباره نگاه کنید', body: `<p>${fa(grams, 3)} گرم برای ${fa(amount)} تومان یعنی هر گرم ${fa(Math.round(each))} تومان، ولی قیمت آبشده‌ی امروز ${fa(pm)} تومان است.</p><p class="muted">اگر درست است، ثبت کنید.</p>`, ok: 'درست است، ثبت کن', cancel: 'برمی‌گردم' }))) return;
-    const v = { id: uid(), t: new Date().toISOString(), amount, grams, stock: !r.rec, note: normFa(r.note) };
+    // A typo in the price shows up as a price far from today's melted price.
+    if (pm0 && Math.abs(pr.p / pm0 - 1) > 0.15 && !(await ask({ title: 'قیمت را دوباره نگاه کنید', body: `<p>هر گرم ${fa(Math.round(pr.p))} تومان نوشته شده، ولی آبشده‌ی امروز هر گرم ${fa(pm0)} تومان (مظنه ${fa(mzNow())}) است.</p><p class="muted">اگر درست است، ثبت کنید.</p>`, ok: 'درست است، ثبت کن', cancel: 'برمی‌گردم' }))) return;
+    const paidNow = peer ? !later : src === 'cash', pe0 = paidNow ? pmErr(r, amount) : '';
+    if (pe0) return tell('ثبت نشد', `<p>${esc(pe0)}</p>`);
+    const v = { id: uid(), t: nowIso(), amount, grams, p: pr.p, stock: src === 'cash', note: normFa(r.note) };
+    if (pr.mz) v.mz = pr.mz;
+    let e = null;
+    if (peer) {
+      const type = later ? 'meltDebt' : 'meltCash', lv = { w: grams, price: pr.p, ...(pr.mz ? { mz: pr.mz } : {}) };
+      e = { id: uid(), pid: src, t: v.t, type, v: lv, ...C.ledgerEntry(type, lv), note: 'تبدیل سود به آبشده' + (v.note ? '، ' + v.note : ''), conv: v.id };
+      if (!later) e.pm = pmFromVals(r, e.cash);
+      Object.assign(v, { src, later, lid: e.id });
+      db.ledger.push(e);
+    } else if (src === 'cash') v.pm = pmFromVals(r, amount);
     db.conv.push(v);
-    if (!(await persist())) { db.conv.pop(); return; }
-    toast(fa(grams, 3) + ' گرم به طلای اضافه‌شده افزوده شد.');
+    S.convLast = { src, later: peer ? later : cl.later };
+    if (!(await persist())) { db.conv.pop(); if (e) db.ledger.pop(); return; }
+    toast(fa(grams, 3) + ' گرم به طلای اضافه‌شده افزوده شد' + (peer ? ' و در حساب ' + peerName(src) + ' ثبت شد.' : '.'));
     renderReports();
   }
+  // A conversion bought from a colleague is voided with its entry in that colleague's account.
   async function voidConv(v) {
     if (!v || v.void) return;
-    const r = await askVoid('تبدیل سود ' + dS(v.t) + '، ' + fa(v.grams, 3) + ' گرم');
+    const le = v.lid && db.ledger.find(e => e.id === v.lid && !e.void);
+    const r = await askVoid('تبدیل سود ' + dS(v.t) + '، ' + fa(v.grams, 3) + ' گرم' + (le ? '، و خرید آن در حساب ' + peerName(le.pid) : ''));
     if (!r) return;
     markVoid(v, r);
+    if (le) markVoid(le, r);
     await afterVoid();
   }
   $('convBox').addEventListener('click', e => {
@@ -2532,8 +2673,9 @@
     if (!b) return;
     if (b.id === 'convBtn') return convert();
     if (b.dataset.vconv) return voidConv(db.conv.find(v => v.id === b.dataset.vconv));
+    if (b.dataset.peer) return openPeer(b.dataset.peer);
   });
-  $('rBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-show]'); if (tr) showKey(tr.dataset.show); });
+  $('rBody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr && tr.dataset.show) showKey(tr.dataset.show); else if (tr && tr.dataset.peer) openPeer(tr.dataset.peer); });
   $('rQ').addEventListener('input', renderRTable);
 
   const nice = v => { const e = 10 ** Math.floor(Math.log10(v / 2)), f = v / 2 / e, s = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10; return s * e * 2; };
@@ -2603,7 +2745,7 @@
   };
 
   /* ---------------- settings ---------------- */
-  const SF = [['sShop', 'shop'], ['sAddr', 'addr'], ['sTel', 'tel'], ['sFoot', 'foot'], ['sProfit', 'profit', 1], ['sTax', 'tax', 1], ['sMelt', 'melt', 1], ['sUsedBuy', 'usedBuy', 1], ['sExch', 'exch', 1], ['sGacc', 'gacc', 1], ['sRound', 'round', 1], ['sOpen', 'open', 1], ['sCash0', 'cash0', 1], ['sPmDef', 'pmDef'], ['sLockMin', 'lockMin', 1]];
+  const SF = [['sShop', 'shop'], ['sAddr', 'addr'], ['sTel', 'tel'], ['sFoot', 'foot'], ['sProfit', 'profit', 1], ['sTax', 'tax', 1], ['sMelt', 'melt', 1], ['sUsedBuy', 'usedBuy', 1], ['sExch', 'exch', 1], ['sRound', 'round', 1], ['sOpen', 'open', 1], ['sCash0', 'cash0', 1], ['sPmDef', 'pmDef'], ['sLockMin', 'lockMin', 1]];
   const SMSF = [['smProv', 'provider'], ['smKey', 'key'], ['smLine', 'line'], ['smUrl', 'url'], ['smTpl1', 'tplSheet'], ['smTpl2', 'tplDue']];
   let b2 = null;
   function b2Status() {
@@ -2672,7 +2814,7 @@
     b.disabled = true;
     const r = await api.pricesTest(readApi(d));
     b.disabled = false;
-    res.innerHTML = r.ok ? `<span class="ok">قیمت هر گرم: ${fa(r.v)} تومان</span>` : `<span class="err">${esc(r.err)}</span>`;
+    res.innerHTML = r.ok ? `<span class="ok">${r.mz ? 'مظنه ' + fa(r.mz) + '، ' : ''}قیمت هر گرم: ${fa(r.v)} تومان</span>` : `<span class="err">${esc(r.err)}</span>`;
     raw.hidden = !r.raw;
     raw.textContent = r.raw || '';
   });
@@ -2681,7 +2823,7 @@
     for (const [id, k, isNum] of SF) n[k] = isNum ? num($(id).value) : $(id).value.trim();
     if (!n.shop) n.shop = DEF.shop;
     if (!n.foot) n.foot = FOOT;
-    if (n.profit < 0 || n.profit > 50 || n.tax < 0 || n.tax > 50 || n.melt < 0 || n.melt > 20 || n.usedBuy < 0 || n.usedBuy > 30 || n.exch < 0 || n.exch > 20 || !(n.gacc >= 0 && n.gacc <= 20)) return tell('ذخیره نشد', '<p>درصدها درست به نظر نمی‌رسند (سود و مالیات بین ۰ تا ۵۰، آبشده، معاوضه و کارمزد حساب طلایی بین ۰ تا ۲۰، خرید دست دوم بین ۰ تا ۳۰).</p>');
+    if (n.profit < 0 || n.profit > 50 || n.tax < 0 || n.tax > 50 || n.melt < 0 || n.melt > 20 || n.usedBuy < 0 || n.usedBuy > 30 || n.exch < 0 || n.exch > 20) return tell('ذخیره نشد', '<p>درصدها درست به نظر نمی‌رسند (سود و مالیات بین ۰ تا ۵۰، سود آبشده و معاوضه بین ۰ تا ۲۰، خرید دست دوم بین ۰ تا ۳۰).</p>');
     if (!C.PM[n.pmDef]) n.pmDef = 'cash';
     if (!(n.lockMin > 0)) n.lockMin = 15;
     Object.assign(S, n);

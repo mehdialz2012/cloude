@@ -91,6 +91,7 @@ textarea{resize:vertical;min-height:72px}
 .lt th{text-align:right;font-weight:700;color:var(--mut);padding:8px 6px;border-bottom:1px solid var(--field);white-space:nowrap}
 .lt td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .lt td small{display:block;color:var(--mut);font-size:13px}
+.lt td.ob small{color:var(--ink);font-size:13.5px;white-space:nowrap}
 .lt tr.void td{color:var(--mut);text-decoration:line-through}
 .lt tr.void td:last-child{text-decoration:none}
 .lt tbody tr.click{cursor:pointer}

@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const C = window.Core;
-  const KEY = 'zar-demo-5';
+  const KEY = 'zar-demo-6';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -122,13 +122,14 @@
       return p;
     }
     function ledger(t, p, type, v, note, pm) { const e = C.ledgerEntry(type, v); db.ledger.push({ id: id(), pid: p.id, t: t.toISOString(), type, v, ...e, note: note || '', pm: pmv(pm, e.cash || e.m) }); }
-    // Gold account: money in, melted gold bought from a colleague at the day's asked price, kept for the customer.
-    async function goldDep(t, i, amount, p, pr0, later, pm) {
-      const { x, c } = who(i), vp = pricesAgo(dayOf(t)).m, g = C.goldGrams(amount, p), d = C.goldDep(amount, g, p, !!pr0, vp);
-      const r = { id: id(), type: 'gold', dir: 'dep', cid: x.id, cust: c, w: g, amount, p, pct: 0, pc: p, src: pr0 ? pr0.id : '', cost: d.cost, vp, pf: d.pf, pm: pmv(pm, amount) };
+    // Gold account: money in, melted gold bought from a colleague at the day's asked مظنه, kept for the customer.
+    // The customer pays the colleague's gram price plus the shop's melted-gold margin (1%).
+    async function goldDep(t, i, amount, mz, pr0, later, pm) {
+      const { x, c } = who(i), vp = pricesAgo(dayOf(t)).m, p = C.mzGram(mz), pc = p * (1 + S.melt / 100), g = C.goldGrams(amount, pc), d = C.goldDep(amount, g, p, !!pr0, vp);
+      const r = { id: id(), type: 'gold', dir: 'dep', cid: x.id, cust: c, w: g, amount, p, mz, pct: S.melt, pc, src: pr0 ? pr0.id : '', cost: d.cost, vp, pf: d.pf, pm: pmv(pm, amount) };
       await stamp(r, t, c.nid, amount); seen(x, t);
       if (pr0) {
-        const type = later ? 'meltDebt' : 'meltCash', v = { w: g, price: p }, e = C.ledgerEntry(type, v);
+        const type = later ? 'meltDebt' : 'meltCash', v = { w: g, price: p, mz }, e = C.ledgerEntry(type, v);
         const le = { id: id(), pid: pr0.id, t: r.t, type, v, ...e, note: 'حساب طلایی ' + c.name + '، رسید شماره ' + C.fy(r.no), gid: r.id };
         if (!later) le.pm = pmv('card', e.cash);
         db.ledger.push(le); r.lid = le.id; r.later = later;
@@ -171,9 +172,19 @@
       await stamp(d, t, ct.cust.nid, d.amount);
       ct.dlv = [d];
     }
-    function convert(t, grams, note) {
-      const pr = pricesAgo(dayOf(t));
-      db.conv.push({ id: id(), t: t.toISOString(), amount: Math.round(grams * pr.m / 1000) * 1000, grams, stock: true, note });
+    // Profit turned into melted gold: bought from a colleague (recorded in their account too) or paid from the drawer.
+    function convert(t, grams, note, o = {}) {
+      const mz = o.mz || 0, p = mz ? C.mzGram(mz) : pricesAgo(dayOf(t)).m;
+      const v = { id: id(), t: t.toISOString(), amount: Math.round(grams * p), grams, p, stock: !o.peer, note };
+      if (mz) v.mz = mz;
+      if (o.peer) {
+        const type = o.later ? 'meltDebt' : 'meltCash', lv = { w: grams, price: p, ...(mz ? { mz } : {}) }, e = C.ledgerEntry(type, lv);
+        const le = { id: id(), pid: o.peer.id, t: v.t, type, v: lv, ...e, note: 'تبدیل سود به آبشده' + (note ? '، ' + note : ''), conv: v.id };
+        if (!o.later) le.pm = pmv(o.pm || 'card', e.cash);
+        db.ledger.push(le);
+        Object.assign(v, { src: o.peer.id, later: !!o.later, lid: le.id });
+      } else if (o.pm) v.pm = pmv(o.pm, v.amount);
+      db.conv.push(v);
     }
 
     await sale(at(19, 10, 40), 0, [['انگشتر', 3.12, 18, 10]]);
@@ -187,7 +198,6 @@
     const c3 = await contract(at(11, 10, 10), 5, [['گوشواره', 4.2, 16, 9]], 15000000, 'دو قسط');
     await sale(at(10, 16, 45), 1, [['دستبند', 5.18, 15, 9]], { pos: 30000000 });
     const c4 = await contract(at(10, 12, 30), 1, [['گردنبند', 7.6, 13, 7]], 40000000, '', { pm: 'pos' });
-    convert(at(9, 12, 0), 4, 'از بنکدار');
     await pay(at(8, 11, 30), c3, 20000000);
     await used(at(7, 18, 10), 0, 'sell', 'انگشتر دست دوم', 2.35);
     await pay(at(6, 10, 25), c1, 40000000, 'card');
@@ -223,13 +233,16 @@
     ledger(at(5, 13, 5), b1, 'giveMoney', { amt: 4500000 }, 'اجرت فاکتور ۲۱۴');
     ledger(at(8, 16, 0), b2, 'giveGoods', { w: 6.2, wage: 0, wm: 0 }, 'امانی');
     ledger(at(2, 17, 30), b2, 'getForGold', { w: 2.7, price: pricesAgo(2).m }, 'تسویه‌ی بخشی از جنس امانی');
+    // Profit turned into melted gold twice: bought from the wholesaler on account, and once paid from the drawer.
+    convert(at(7, 11, 0), 3, '', { peer: b1, later: true, mz: C.gramMz(pricesAgo(7).m) });
+    convert(at(3, 18, 30), 1, 'از بازار', { pm: 'cash' });
     // Three gold account deposits today and one handover.
-    const pg = Math.round(pricesAgo(0).m * 1.004 / 1000) * 1000;
-    await goldDep(ago(16, 6), 1, 20000000, pg, b1, true, 'card');
-    await goldDep(ago(12, 7), 4, 8000000, pg, b2, false);
-    await goldDep(ago(8, 8), 1, 5000000, pg, b1, true, 'pos');
+    const mzg = C.gramMz(pricesAgo(0).m * 1.004);
+    await goldDep(ago(16, 6), 1, 20000000, mzg, b1, true, 'card');
+    await goldDep(ago(12, 7), 4, 8000000, mzg, b2, false);
+    await goldDep(ago(8, 8), 1, 5000000, mzg, b1, true, 'pos');
     await goldOut(ago(4, 9), 4, 0.3, 'آبشده');
-    db.settings.goldLast = { d: C.dKey(new Date()), p: pg, pid: b1.id };
+    db.settings.goldLast = { d: C.dKey(new Date()), p: C.mzGram(mzg), mz: mzg, pid: b1.id };
     // The coin form remembers the last sale price of each kind of coin.
     db.settings.coinLast = {};
     for (const x of db.tx) if (x.type === 'coin' && x.dir === 'sell') for (const k of x.coins) db.settings.coinLast[k.name] = k.price;
@@ -263,7 +276,7 @@
       let db = null;
       try { db = JSON.parse(store.get(KEY)); } catch {}
       if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
-      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.4.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.5.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
     },
     async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
     sign,
