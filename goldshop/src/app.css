@@ -323,3 +323,5 @@ dialog[open]::backdrop{animation:fade .24s ease;backdrop-filter:blur(3px)}
 .toast.on{transform:translate(-50%,0)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+/* A caption above a segmented choice, like a field label. */
+.lbl{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}

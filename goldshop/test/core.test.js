@@ -355,3 +355,84 @@ test('profit converted to melted gold bought from a colleague: stock and money t
   const z2 = C.aggregate(C.events(db));
   assert.deepEqual([z2.in, z2.cash, C.peerBalance(db, 'p').m], [2, 60e6, -20e6]);
 });
+
+test('another colleague pays or receives for the shop: both accounts change, stock and cash do not', () => {
+  // Gold: B hands 10 g to A for us. A is paid; we now owe B the 10 g.
+  let r = C.viaEntries('giveGold', { w: 10 });
+  assert.deepEqual([r.a.g, r.a.gout, r.b.g, r.b.gin, r.type], [10, 0, -10, 0, 'viaPay']);
+  // Money: B pays A 5,000,000 for us.
+  r = C.viaEntries('giveMoney', { amt: 5e6 });
+  assert.deepEqual([r.a.m, r.a.cash, r.b.m, r.b.cash], [5e6, 0, -5e6, 0]);
+  // Gold owed to A settled in money by B: A's gold account is paid, B's money account is owed.
+  r = C.viaEntries('payForGold', { w: 2, price: 10e6 });
+  assert.deepEqual([r.a.g, r.a.m, r.b.g, r.b.m], [2, 0, 0, -20e6]);
+  // The other way: A's gold for us is received by B, so B now owes it to us.
+  r = C.viaEntries('getGold', { w: 3 });
+  assert.deepEqual([r.a.g, r.b.g, r.type], [-3, 3, 'viaGet']);
+  r = C.viaEntries('getMoney', { amt: 1e6 });
+  assert.deepEqual([r.a.m, r.b.m], [-1e6, 1e6]);
+  r = C.viaEntries('getForGold', { w: 1, price: 10e6 });
+  assert.deepEqual([r.a.g, r.b.m], [-1, 10e6]);
+  assert.equal(C.ledgerEntry('viaPay', { g: -10, m: 0 }).g, -10);
+  assert.ok(C.LEDGER.viaPay.hidden && C.LEDGER.viaGet.hidden);
+  // In a ledger: goods from A, paid half by the shop and half by B.
+  const g = C.ledgerEntry('getGoods', { w: 20, wage: 0, wm: 0 }), half = C.viaEntries('giveGold', { w: 10 });
+  const db = { tx: [], inst: [], conv: [], peers: [{ id: 'A' }, { id: 'B' }], ledger: [
+    { id: '1', pid: 'A', t: '2026-12-01T09:00:00Z', type: 'getGoods', v: { w: 20 }, ...g },
+    { id: '2', pid: 'A', t: '2026-12-01T09:10:00Z', type: 'giveGold', v: { w: 10 }, ...C.ledgerEntry('giveGold', { w: 10 }) },
+    { id: '3', pid: 'A', t: '2026-12-01T09:20:00Z', type: 'giveGold', v: { w: 10 }, ...half.a, by: 'B', link: '4' },
+    { id: '4', pid: 'B', t: '2026-12-01T09:20:00Z', type: 'viaPay', v: { w: 10, of: 'giveGold', g: half.b.g, m: half.b.m }, ...half.b, for: 'A', link: '3' }
+  ] };
+  assert.deepEqual(C.peerBalance(db, 'A'), { g: 0, m: 0 });
+  assert.deepEqual(C.peerBalance(db, 'B'), { g: -10, m: 0 });
+  const z = C.aggregate(C.events(db));
+  assert.deepEqual([z.in, z.out, z.cash], [20, 10, 0]);
+});
+
+test('melted gold traded with a colleague: sold too, not handed over yet, profit against the board', () => {
+  // Bought and left with the seller: the colleague holds the gold for us, our stock does not change.
+  const b = C.ledgerEntry('meltDebt', { w: 5, price: 10e6, nd: true });
+  assert.deepEqual([b.g, b.m, b.gin], [5, -50e6, 0]);
+  // Sold and left in the shop: we hold the gold for the colleague.
+  const s = C.ledgerEntry('meltSellCash', { w: 2, price: 10.1e6, nd: true });
+  assert.deepEqual([s.g, s.cash, s.gout], [-2, 20.2e6, 0]);
+  const s2 = C.ledgerEntry('meltSellDebt', { w: 2, price: 10.1e6 });
+  assert.deepEqual([s2.g, s2.m, s2.gout], [0, 20.2e6, 2]);
+  // nd only applies to melted gold trades.
+  assert.equal(C.ledgerEntry('getGoods', { w: 1, nd: true }).gin, 1);
+  // Profit: money against the gold's value at the board's melted price.
+  assert.equal(C.peerProfit('meltSellCash', { w: 2, price: 10.1e6 }, 10e6).total, 0.2e6);
+  assert.equal(C.peerProfit('meltDebt', { w: 5, price: 10e6 }, 10.05e6).total, 0.25e6);
+  assert.equal(C.peerProfit('giveGold', { w: 5 }, 10e6).total, 0);
+  // A later handover against the trade: what is left to hand over, and the stock only then.
+  const e = { id: 'n', pid: 'p', t: '2026-12-02T10:00:00Z', type: 'meltDebt', v: { w: 5, price: 10e6, nd: true }, ...b, pf: C.peerProfit('meltDebt', { w: 5, price: 10e6 }, 10e6) };
+  const d1 = { id: 'd1', pid: 'p', t: '2026-12-03T10:00:00Z', type: 'getGold', v: { w: 3 }, ...C.ledgerEntry('getGold', { w: 3 }), dof: 'n' };
+  const db = { tx: [], inst: [], conv: [], peers: [{ id: 'p' }], ledger: [e, d1] };
+  assert.equal(C.ndLeft(db, e), 2);
+  assert.deepEqual(C.peerBalance(db, 'p'), { g: 2, m: -50e6 });
+  d1.void = true;
+  assert.equal(C.ndLeft(db, e), 5);
+  d1.void = false;
+  const z = C.aggregate(C.events(db));
+  assert.deepEqual([z.in, z.qB, z.qBA, z.pMelt], [3, 5, 50e6, 0]);
+});
+
+test('melted or used gold the buyer leaves in the shop: stock moves at the handover, profit at the sale', () => {
+  const pf = C.tradeProfit(0, 1.5, 16.5e6, 10.9e6);
+  const x = { id: 'm1', type: 'melt', dir: 'sell', cid: 'c', no: 5, t: '2026-12-01T10:00:00Z', w: 1.5, ayar: 750, w750: 1.5, amount: 16.5e6, pf, keep: true };
+  const u = { id: 'u1', type: 'used', dir: 'sell', cid: 'c', no: 6, t: '2026-12-01T11:00:00Z', w: 2, amount: 21e6, pf: C.ZP(), keep: true };
+  const db = { tx: [x, u], inst: [], ledger: [], conv: [], peers: [] };
+  assert.ok(C.isKept(x) && C.isKept(u));
+  assert.equal(C.keptW(db), 3.5);
+  assert.equal(C.keptW(db, 'c'), 3.5);
+  let z = C.aggregate(C.events(db));
+  assert.deepEqual([z.out, z.mS, z.uS, z.kpN, z.kpW, z.cash, z.total], [0, 1.5, 2, 2, 3.5, 37.5e6, pf.total]);
+  x.dlv = [{ id: 'k', no: 7, t: '2026-12-04T10:00:00Z' }];
+  assert.ok(!C.isKept(x));
+  assert.equal(C.keptW(db), 2);
+  z = C.aggregate(C.events(db));
+  assert.deepEqual([z.out, z.kN, z.kW], [1.5, 1, 1.5]);
+  assert.equal(C.KIND['keep-out'], 'تحویل امانت');
+  x.dlv[0].void = true;
+  assert.equal(C.keptW(db), 3.5);
+});

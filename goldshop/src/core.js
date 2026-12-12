@@ -202,6 +202,10 @@
     const cost = fromPeer ? Math.round(g * p) : 0;
     return { cost, pf: fromPeer ? tradeProfit(0, 0, amount - cost, vp) : tradeProfit(0, g, amount, vp) };
   }
+  // A melted or used gold sale the customer left in the shop (امانت), not handed over yet.
+  const isKept = x => !!(x && x.keep && !x.void && !(x.dlv || []).some(d => !d.void));
+  // Grams of 750 kept for customers (one customer when cid is given): still in the shop's stock.
+  const keptW = (db, cid) => Math.round((db.tx || []).filter(x => isKept(x) && (cid == null || x.cid === cid)).reduce((a, x) => a + (x.type === 'melt' ? x.w750 : x.w), 0) * 1000) / 1000;
   // A customer's gold account balance in grams (all customers when cid is null).
   const goldBal = (db, cid) => Math.round((db.tx || []).filter(x => x.type === 'gold' && !x.void && (cid == null || x.cid === cid)).reduce((a, x) => a + (x.dir === 'dep' ? x.w : -x.w), 0) * 1000) / 1000;
   // Coins sold: price minus the average price they were bought at (no profit counted when that is unknown).
@@ -251,6 +255,7 @@
   /* ---------- colleagues and wholesalers ---------- */
   // Each entry changes the balance with the colleague (g grams, m toman; + = they owe the shop)
   // and moves gold or cash in or out of the shop. wage is a percentage of the weight, in gold.
+  // viaPay / viaGet are made by the app only: another colleague paid (or received) for the shop.
   const LEDGER = {
     getGoods: { label: 'دریافت جنس از همکار', f: ['w', 'wage', 'wm'], calc: v => ({ g: -v.w * (1 + v.wage / 100), m: -v.wm, gin: v.w }) },
     giveGoods: { label: 'دادن جنس به همکار', f: ['w', 'wage', 'wm'], calc: v => ({ g: v.w * (1 + v.wage / 100), m: v.wm, gout: v.w }) },
@@ -258,16 +263,48 @@
     giveGold: { label: 'دادن طلا یا آبشده', f: ['w'], calc: v => ({ g: v.w, gout: v.w }) },
     meltDebt: { label: 'خرید آبشده، پول بعداً', f: ['w', 'price'], calc: v => ({ m: -Math.round(v.w * v.price), gin: v.w }) },
     meltCash: { label: 'خرید آبشده، پول همان روز', f: ['w', 'price'], calc: v => ({ cash: -Math.round(v.w * v.price), gin: v.w }) },
+    meltSellDebt: { label: 'فروش آبشده، پول بعداً', f: ['w', 'price'], calc: v => ({ m: Math.round(v.w * v.price), gout: v.w }) },
+    meltSellCash: { label: 'فروش آبشده، پول همان روز', f: ['w', 'price'], calc: v => ({ cash: Math.round(v.w * v.price), gout: v.w }) },
     getMoney: { label: 'دریافت پول', f: ['amt'], calc: v => ({ m: -v.amt, cash: v.amt }) },
     giveMoney: { label: 'پرداخت پول', f: ['amt'], calc: v => ({ m: v.amt, cash: -v.amt }) },
     payForGold: { label: 'پرداخت پول بابت طلا (تسویه‌ی ریالی)', f: ['w', 'price'], calc: v => ({ g: v.w, cash: -Math.round(v.w * v.price) }) },
     getForGold: { label: 'دریافت پول بابت طلا (تسویه‌ی ریالی)', f: ['w', 'price'], calc: v => ({ g: -v.w, cash: Math.round(v.w * v.price) }) },
-    open: { label: 'مانده‌ی اول حساب', f: ['g', 'm'], calc: v => ({ g: v.g, m: v.m }) }
+    open: { label: 'مانده‌ی اول حساب', f: ['g', 'm'], calc: v => ({ g: v.g, m: v.m }) },
+    viaPay: { label: 'پرداخت از طرف ما', f: [], hidden: true, calc: v => ({ g: v.g, m: v.m }) },
+    viaGet: { label: 'دریافت از طرف ما', f: [], hidden: true, calc: v => ({ g: v.g, m: v.m }) }
   };
+  const MELT_IN = ['meltDebt', 'meltCash'], MELT_OUT = ['meltSellDebt', 'meltSellCash'], MELT_TR = [...MELT_IN, ...MELT_OUT];
+  // Payments to a colleague and money or gold received from one: these may be made by another colleague.
+  const VIA_GIVE = ['giveGold', 'giveMoney', 'payForGold'], VIA_GET = ['getGold', 'getMoney', 'getForGold'], VIA = [...VIA_GIVE, ...VIA_GET];
+  // v.nd: melted gold bought or sold but not handed over yet. It stays with the seller, so the
+  // grams go on the gold balance (the seller holds them for the buyer) instead of the shop's stock.
   function ledgerEntry(type, v) {
     const d = LEDGER[type], vals = { w: 0, wage: 0, wm: 0, amt: 0, price: 0, g: 0, m: 0, ...v };
-    return { g: 0, m: 0, gin: 0, gout: 0, cash: 0, ...d.calc(vals) };
+    const r = { g: 0, m: 0, gin: 0, gout: 0, cash: 0, ...d.calc(vals) };
+    if (vals.nd && MELT_TR.includes(type)) { r.g += r.gin - r.gout; r.gin = 0; r.gout = 0; }
+    return r;
   }
+  // Another colleague pays (or receives) for the shop: the colleague paid gets the usual change to
+  // their balance (a), the one who paid takes over what the shop would have handed over (b).
+  // Neither touches the shop's stock or cash.
+  function viaEntries(type, v) {
+    const r = ledgerEntry(type, v);
+    return {
+      a: { g: r.g, m: r.m, gin: 0, gout: 0, cash: 0 },
+      b: { g: Math.round((r.gin - r.gout) * 1000) / 1000, m: r.cash, gin: 0, gout: 0, cash: 0 },
+      type: VIA_GIVE.includes(type) ? 'viaPay' : 'viaGet'
+    };
+  }
+  // Melted gold traded with a colleague, valued like any trade: money against the gold's value at vp
+  // (the board's melted price). Whether it was handed over yet does not change the profit.
+  function peerProfit(type, v, vp) {
+    if (!MELT_TR.includes(type) || !(vp > 0)) return ZP();
+    const amount = Math.round(v.w * v.price), buy = MELT_IN.includes(type);
+    return buy ? tradeProfit(v.w, 0, -amount, vp) : tradeProfit(0, v.w, amount, vp);
+  }
+  // Grams of a not-delivered melted gold trade still to hand over: its weight less the handovers made against it.
+  const ndLeft = (db, e) => (!e || e.void || !(e.v && e.v.nd) ? 0
+    : Math.max(0, Math.round((e.v.w - (db.ledger || []).filter(d => d.dof === e.id && !d.void).reduce((a, d) => a + (d.v.w || 0), 0)) * 1000) / 1000));
   const peerBalance = (db, pid) => (db.ledger || []).filter(e => e.pid === pid && !e.void).reduce((a, e) => ({ g: a.g + e.g, m: a.m + e.m }), { g: 0, m: 0 });
 
   /* ---------- events for reports ---------- */
@@ -291,8 +328,10 @@
         ev({ kind: sell ? 'coin-sell' : 'coin-buy', t: x.t, no: x.no, ref: x, cid: x.cid, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: 0, pf: x.pf || Z, pm: x.pm });
       } else {
         const sell = x.type === 'new' || x.dir === 'sell';
-        const g = x.type === 'melt' ? x.w750 : x.w;
-        ev({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z, pm: x.pm });
+        const g = x.type === 'melt' ? x.w750 : x.w, kept = sell && x.keep;
+        // Gold left in the shop by the buyer (امانت) leaves stock only when it is handed over.
+        ev({ kind: x.type === 'new' ? 'new' : x.type + '-' + x.dir, t: x.t, no: x.no, ref: x, cid: x.cid, out: sell && !kept ? g : 0, in: sell ? 0 : g, cash: sell ? x.amount : -paidNow(x), amount: x.amount, w: x.w, pf: x.pf || Z, pm: x.pm });
+        if (kept) for (const d of x.dlv || []) if (!d.void) ev({ kind: 'keep-out', t: d.t, no: d.no, ref: d, tx: x, cid: x.cid, out: g, w: x.w });
       }
       for (const p of x.pays || []) if (!p.void) ev({ kind: 'upay', t: p.t, no: 0, ref: p, tx: x, cid: x.cid, cash: -p.amount, amount: p.amount, pm: p.pm });
     }
@@ -310,7 +349,9 @@
     const peers = new Map((db.peers || []).map(p => [p.id, p]));
     for (const e of db.ledger || []) {
       if (e.void) continue;
-      ev({ kind: 'peer', t: e.t, no: 0, ref: e, peer: peers.get(e.pid) || {}, cid: null, in: e.gin, out: e.gout, cash: e.cash, amount: Math.abs(e.cash), w: e.gin || e.gout || Math.abs(e.g), pm: e.pm });
+      // The sum shown: a melted gold trade's price, otherwise the money that moved (the shop's, or the colleague's who paid for it).
+      const ev0 = e.v || {}, amount = MELT_TR.includes(e.type) ? Math.round((ev0.w || 0) * (ev0.price || 0)) : Math.abs(e.cash) || (e.by || e.type === 'viaPay' || e.type === 'viaGet' ? Math.abs(e.m) : 0);
+      ev({ kind: 'peer', t: e.t, no: 0, ref: e, peer: peers.get(e.pid) || {}, cid: null, in: e.gin, out: e.gout, cash: e.cash, amount, w: e.gin || e.gout || Math.abs(e.g) || ev0.w || 0, pf: e.pf || Z, pm: e.pm });
     }
     for (const v of db.conv || []) {
       if (v.void) continue;
@@ -324,7 +365,8 @@
     const z = {
       out: 0, in: 0, cash: 0, n: E.length, nW: 0, nA: 0, nN: 0, cN: 0, cA: 0, iW: 0, iA: 0, iN: 0, payA: 0, payG: 0, dW: 0, dN: 0,
       uB: 0, uS: 0, uBA: 0, uSA: 0, mB: 0, mS: 0, mBA: 0, mSA: 0, upA: 0, upN: 0, xN: 0, xW: 0, xI: 0, xA: 0, prIn: 0, prOut: 0, prN: 0,
-      cbN: 0, cbA: 0, cnA: 0, gdN: 0, gdA: 0, gdG: 0, goN: 0, goG: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, pCoin: 0, ...ZP(),
+      cbN: 0, cbA: 0, cnA: 0, gdN: 0, gdA: 0, gdG: 0, goN: 0, goG: 0, cvG: 0, cvA: 0, cvN: 0, pNew: 0, pInst: 0, pUsed: 0, pMelt: 0, pExch: 0, pCoin: 0,
+      kN: 0, kW: 0, kpN: 0, kpW: 0, qB: 0, qS: 0, qBA: 0, qSA: 0, ...ZP(),
       pm: { cash: { in: 0, out: 0 }, pos: { in: 0, out: 0 }, card: { in: 0, out: 0 }, chq: { in: 0, out: 0 } }
     };
     for (const e of E) {
@@ -345,15 +387,22 @@
         case 'pay': z.payA += e.amount; z.payG += e.grams; z.pInst += e.pf.total; break;
         case 'deliver': z.dW += e.w; z.dN++; break;
         case 'used-buy': z.uB += e.w; z.uBA += e.amount; z.pUsed += e.pf.total; break;
-        case 'used-sell': z.uS += e.w; z.uSA += e.amount; z.pUsed += e.pf.total; break;
+        case 'used-sell': z.uS += e.w; z.uSA += e.amount; z.pUsed += e.pf.total; if (e.ref.keep) { z.kpN++; z.kpW += e.w; } break;
         case 'melt-buy': z.mB += e.in; z.mBA += e.amount; z.pMelt += e.pf.total; break;
-        case 'melt-sell': z.mS += e.out; z.mSA += e.amount; z.pMelt += e.pf.total; break;
+        case 'melt-sell': z.mS += e.ref.w750; z.mSA += e.amount; z.pMelt += e.pf.total; if (e.ref.keep) { z.kpN++; z.kpW += e.ref.w750; } break;
+        case 'keep-out': z.kN++; z.kW += e.out; break;
         // A gold account deposit is also a sale of melted gold to the customer.
         case 'gold-dep': z.gdN++; z.gdA += e.amount; z.gdG += e.w; z.mS += e.w; z.mSA += e.amount; z.pMelt += e.pf.total; break;
         case 'gold-out': z.goN++; z.goG += e.w; break;
         case 'upay': z.upA += e.amount; z.upN++; break;
         case 'coin-buy': for (const c of e.ref.coins || []) { z.cbN += c.n; z.cbA += c.amount; } break;
-        case 'peer': z.prIn += e.in; z.prOut += e.out; z.prN++; break;
+        case 'peer': {
+          z.prIn += e.in; z.prOut += e.out; z.prN++;
+          const t = e.ref.type, w = (e.ref.v && e.ref.v.w) || 0, a = e.amount;
+          if (MELT_IN.includes(t)) { z.qB += w; z.qBA += a; } else if (MELT_OUT.includes(t)) { z.qS += w; z.qSA += a; }
+          z.pMelt += e.pf.total;
+          break;
+        }
         case 'conv': z.cvG += e.conv; z.cvA += e.amount; z.cvN++; break;
       }
     }
@@ -367,7 +416,8 @@
     new: 'فروش طلای نو', exch: 'معاوضه', inst: 'فروش قسطی', pay: 'دریافت قسط',
     'used-buy': 'خرید دست دوم', 'used-sell': 'فروش دست دوم',
     'melt-buy': 'خرید آبشده', 'melt-sell': 'فروش آبشده', upay: 'پرداخت بعدی', 'coin-buy': 'خرید سکه', 'coin-sell': 'فروش سکه',
-    deliver: 'تحویل طلای قسطی', 'gold-dep': 'واریز حساب طلایی', 'gold-out': 'تحویل از حساب طلایی', peer: 'حساب همکار', conv: 'تبدیل سود به آبشده'
+    deliver: 'تحویل طلای قسطی', 'gold-dep': 'واریز حساب طلایی', 'gold-out': 'تحویل از حساب طلایی', peer: 'حساب همکار', conv: 'تبدیل سود به آبشده',
+    'keep-out': 'تحویل امانت'
   };
 
   /* ---------- installment due date ---------- */
@@ -414,8 +464,8 @@
     normNid, normPhone, validNid, validMobile,
     rnd, effW, newAmount, usedAmount, w750, meltEff, meltAmount, MZ, mzGram, gramMz,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
-    ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, goldGrams, goldDep, goldBal, coinBook, owed, paidNow, txPaid, txDue, PM, pmOf,
-    LEDGER, ledgerEntry, peerBalance, nextDue, fillTpl, parseScale,
+    ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, goldGrams, goldDep, goldBal, isKept, keptW, coinBook, owed, paidNow, txPaid, txDue, PM, pmOf,
+    LEDGER, ledgerEntry, peerBalance, MELT_IN, MELT_OUT, MELT_TR, VIA, VIA_GIVE, VIA_GET, viaEntries, peerProfit, ndLeft, nextDue, fillTpl, parseScale,
     events, aggregate, unconverted, KIND, signText, codeFromHex
   };
 });
