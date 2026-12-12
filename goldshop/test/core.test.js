@@ -504,3 +504,24 @@ test('used gold given to a colleague: counted at 745, priced at the board price 
   const ev = C.events(db).find(e => e.kind === 'peer');
   assert.deepEqual([ev.amount, ev.out], [109266667, 10]);
 });
+
+test('gold bought from a customer and passed on to a melted-gold dealer: the dealer pays the customer, the shop keeps 1%', () => {
+  // 10 g used at 745 and a board price of 11,000,000: the dealer's value 109,266,667; the customer gets 99% of it.
+  const S0 = { round: 0 };
+  const f = C.fatePeer(10, 745, 11000000, 1, S0);
+  assert.deepEqual([f.V, f.A, f.m, f.pf.total], [109266667, 108174000, 1092667, 1092667]);
+  // Melted gold: grams of 750 at the melted price, the same sum as a normal melted gold purchase.
+  const m = C.fatePeer(5, 750, 10000000, 1, S0);
+  assert.equal(m.A, C.meltAmount(5, 750, 1, 'buy', 10000000, S0));
+  // The sheet: the shop pays nothing (the dealer does), the gold passes straight through.
+  const x = { id: 'x', type: 'used', dir: 'buy', no: 1, t: '2026-01-01T10:00:00Z', cid: 'c', w: 10, amount: f.A, by: 'p', fate: 'peer', pf: f.pf };
+  assert.deepEqual([C.owed(x), C.paidNow(x), C.txDue(x)], [0, 0, 0]);
+  const v = { w: 10, m: f.m, V: f.V, paid: f.A };
+  const db = { tx: [x], inst: [], conv: [], ledger: [{ id: 'e', pid: 'p', t: x.t, type: 'takeFrom', v, ...C.ledgerEntry('takeFrom', v), gid: 'x' }] };
+  const E = C.events(db), z = C.aggregate(E);
+  assert.deepEqual([z.in - z.out, z.cash, z.total], [0, 0, 1092667]);
+  assert.deepEqual(C.peerBalance(db, 'p'), { g: 0, m: 1092667 });
+  assert.equal(E.find(e => e.kind === 'peer').amount, 109266667);
+  // To a کیفی: grams of 750 owed to the shop.
+  assert.equal(C.fateG(10, 745), 9.933);
+});

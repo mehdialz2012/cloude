@@ -31,7 +31,7 @@
     const contact = [S.addr ? `<p>${esc(S.addr)}</p>` : '', S.tel ? `<p>تلفن: <span class="ltr">${esc(C.faD(S.tel))}</span></p>` : ''].join('') || '<p class="miss">نشانی و تلفن را در تنظیمات بنویسید.</p>';
     const who = doc.whoLbl || 'خریدار';
     const k = opt.k > 0 && opt.k < 1 ? +opt.k : 0;
-    return `<div class="iz${opt.tight ? ' tight' : ''}"${k ? ` style="--k:${k}"` : ''}>` + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b>${doc.sub ? `<span class="isub">${esc(doc.sub)}</span>` : ''}<span>شماره ${doc.no ? C.fy(doc.no) : '—'}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
+    return `<div class="iz${opt.tight ? ' tight' : ''}"${k ? ` style="--k:${k}"` : ''}>` + `<header class="ih">${brand(S, contact)}<div class="dt">${opt.copy ? `<span class="icopy">${esc(opt.copy)}</span>` : ''}<b>${esc(doc.title)}</b>${doc.sub ? `<span class="isub">${esc(doc.sub)}</span>` : ''}<span>${doc.noText ? esc(doc.noText) : 'شماره ' + (doc.no ? C.fy(doc.no) : '—')}</span><span>${C.dS(doc.t)}، ساعت ${C.tS(doc.t)}</span></div></header>` +
       `<div class="ic"><div><span>${esc(who)}</span><b>${esc(doc.cust.name) || '—'}</b></div><div><span>کد ملی</span><b class="ltr">${esc(C.faD(doc.cust.nid)) || '—'}</b></div><div><span>تلفن همراه</span><b class="ltr">${esc(C.faD(doc.cust.phone)) || '—'}</b></div></div>` +
       `<table class="it"><thead><tr><th class="c">ردیف</th><th>شرح</th><th>وزن (گرم)</th><th>مبلغ (تومان)</th>${ed ? '<th class="noprint"></th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` +
       (doc.sums && doc.sums.length ? `<div class="isum">${doc.sums.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : '') +
@@ -42,7 +42,7 @@
       (doc.note ? `<p class="inote2">${esc(doc.note)}</p>` : '') +
       `<div class="inote">${esc(S.foot)}</div>` +
       `<div class="isig"><div>امضا و مهر فروشگاه</div><div>امضای ${esc(who)}</div></div>` +
-      `<div class="icode"><div><span>کد اعتبار</span><b class="ltr">${doc.code ? esc(doc.code) : 'پس از ثبت'}</b></div><p>اصالت این برگه را با شماره و کد اعتبار در فروشگاه استعلام کنید.</p></div></div>` +
+      (doc.codeNote ? `<div class="icode"><p>${esc(doc.codeNote)}</p></div>` : `<div class="icode"><div><span>کد اعتبار</span><b class="ltr">${doc.code ? esc(doc.code) : 'پس از ثبت'}</b></div><p>اصالت این برگه را با شماره و کد اعتبار در فروشگاه استعلام کنید.</p></div>`) + `</div>` +
       (doc.void ? '<div class="void-stamp">باطل شد</div>' : '');
   }
 

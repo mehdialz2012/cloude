@@ -211,6 +211,17 @@
     const cost = fromPeer ? Math.round(g * p) : 0;
     return { cost, pf: fromPeer ? tradeProfit(0, 0, amount - cost, vp) : tradeProfit(0, g, amount, vp) };
   }
+  // Gold bought from a customer can go straight on to a colleague (its «fate»):
+  //  kifi: the shop pays the customer as usual and the کیفی owes the shop grams of 750 for it, made good later in
+  //        new pieces. Used gold is counted at the colleague's fineness (745), melted gold at its own.
+  //  peer: a melted-gold dealer takes the gold at its value V (its grams of 750 at the board price of new gold for
+  //        used gold, at the melted price for melted gold), pays the customer V less the shop's margin (1%)
+  //        straight away, and owes the shop that margin. The shop's cash and stock do not change.
+  const fateG = (w, ayar) => Math.round(w * ayar / 750 * 1000) / 1000;
+  function fatePeer(w, ayar, price, pct, s) {
+    const V = Math.round(w * ayar / 750 * price), A = rnd(V * (1 - pct / 100), s.round);
+    return { V, A, m: V - A, pf: tradeProfit(0, 0, V - A, 0) };
+  }
   // A sale the customer left in the shop, not handed over yet (one-piece handover receipt not made).
   const notOut = x => !!(x && x.keep && !x.void && !(x.dlv || []).some(d => !d.void));
   // Used gold left in the shop by its buyer (امانت). Melted gold left in the shop goes into the
@@ -249,8 +260,9 @@
 
   /* ---------- money the shop owes ---------- */
   // What the shop pays for a sheet: a purchase, or an exchange where the old gold is worth more.
+  // Nothing when a colleague took the gold and paid the customer for the shop (x.by).
   // It can be paid in part on the day (paid0) and the rest later (pays).
-  const owed = x => (x.dir === 'buy' ? x.amount : x.type === 'exch' && x.amount < 0 ? -x.amount : 0);
+  const owed = x => (x.by ? 0 : x.dir === 'buy' ? x.amount : x.type === 'exch' && x.amount < 0 ? -x.amount : 0);
   const paidNow = x => (x.paid0 == null ? owed(x) : x.paid0);
   const txPaid = x => paidNow(x) + (x.pays || []).filter(p => !p.void).reduce((a, p) => a + p.amount, 0);
   const txDue = x => (x.void || !owed(x) ? 0 : Math.max(0, owed(x) - txPaid(x)));
@@ -294,6 +306,9 @@
     payForGold: { label: 'پرداخت پول بابت طلا (تسویه‌ی ریالی)', f: ['w', 'price'], calc: v => ({ g: v.w, cash: -Math.round(v.w * v.price) }) },
     getForGold: { label: 'دریافت پول بابت طلا (تسویه‌ی ریالی)', f: ['w', 'price'], calc: v => ({ g: -v.w, cash: Math.round(v.w * v.price) }) },
     open: { label: 'مانده‌ی اول حساب', f: ['g', 'm'], calc: v => ({ g: v.g, m: v.m }) },
+    // Made by a purchase from a customer only: the colleague took the gold (v.w grams out of the shop's stock),
+    // paid the customer v.paid for the shop and owes the shop the margin v.m.
+    takeFrom: { label: 'طلای خریده از مشتری، به همکار', f: [], hidden: true, calc: v => ({ m: v.m, gout: v.w }) },
     viaPay: { label: 'پرداخت از طرف ما', f: [], hidden: true, calc: v => ({ g: v.g, m: v.m }) },
     viaGet: { label: 'دریافت از طرف ما', f: [], hidden: true, calc: v => ({ g: v.g, m: v.m }) }
   };
@@ -376,7 +391,7 @@
     for (const e of db.ledger || []) {
       if (e.void) continue;
       // The sum shown: a melted gold trade's price, otherwise the money that moved (the shop's, or the colleague's who paid for it).
-      const ev0 = e.v || {}, amount = MELT_TR.includes(e.type) ? Math.round((ev0.w || 0) * (ev0.price || 0)) : e.type === 'giveUsed' ? Math.round(usedAt(ev0) * (ev0.bp || 0)) : Math.abs(e.cash) || (e.by || e.type === 'viaPay' || e.type === 'viaGet' ? Math.abs(e.m) : 0);
+      const ev0 = e.v || {}, amount = MELT_TR.includes(e.type) ? Math.round((ev0.w || 0) * (ev0.price || 0)) : e.type === 'giveUsed' ? Math.round(usedAt(ev0) * (ev0.bp || 0)) : e.type === 'takeFrom' ? ev0.V || 0 : Math.abs(e.cash) || (e.by || e.type === 'viaPay' || e.type === 'viaGet' ? Math.abs(e.m) : 0);
       ev({ kind: 'peer', t: e.t, no: 0, ref: e, peer: peers.get(e.pid) || {}, cid: null, in: e.gin, out: e.gout, cash: e.cash, amount, w: e.gin || e.gout || Math.abs(e.g) || ev0.w || 0, pf: e.pf || Z, pm: e.pm });
     }
     // A stock count that corrected the stock: the difference enters (surplus) or leaves (shortage).
@@ -500,7 +515,7 @@
     normNid, normPhone, validNid, validMobile,
     rnd, effW, newAmount, usedAmount, usedSellAmount, usedSellProfit, w750, meltEff, meltAmount, MZ, mzGram, gramMz,
     instGrams0, instPaid, instRemain, instRate, payoff, payGrams,
-    ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, goldGrams, goldDep, goldBal, goldLines, isKept, inGold, keptW, coinBook, owed, paidNow, txPaid, txDue, gotNow, custPaid, custDue, PM, pmOf,
+    ZP, addZ, saleProfit, payProfit, tradeProfit, exchProfit, coinProfit, goldGrams, goldDep, fateG, fatePeer, goldBal, goldLines, isKept, inGold, keptW, coinBook, owed, paidNow, txPaid, txDue, gotNow, custPaid, custDue, PM, pmOf,
     LEDGER, usedAt, ledgerEntry, peerBalance, MELT_IN, MELT_OUT, MELT_TR, VIA, VIA_GIVE, VIA_GET, viaEntries, peerProfit, ndLeft, nextDue, fillTpl, parseScale,
     events, aggregate, unconverted, KIND, signText, codeFromHex
   };

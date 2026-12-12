@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const C = window.Core;
-  const KEY = 'zar-demo-8';
+  const KEY = 'zar-demo-9';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -170,6 +170,39 @@
       await stamp(r, t, c.nid, amount); seen(x, t); db.tx.push(r);
       return r;
     }
+    // Gold bought from a customer and passed on: to a کیفی (grams owed at 745) or to a dealer who pays the customer.
+    async function passOn(t, i, type, desc, w, fate, pr0) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), melt = type === 'melt', ayar = melt ? 750 : S.peerAyar || 745;
+      const base = melt ? pr.m : pr.n, g3 = Math.round(C.w750(w, melt ? 750 : 750) * 1000) / 1000;
+      let r, e;
+      if (fate === 'peer') {
+        const fp = C.fatePeer(w, ayar, base, S.melt, S);
+        r = { id: id(), type, dir: 'buy', cid: x.id, cust: c, desc, w, ...(melt ? { ayar: 750, pct: S.melt, w750: w, p: pr.m } : { p: Math.round(fp.A / w) }), vp: pr.m, amount: fp.A, pf: fp.pf, fate, fp: pr0.id, by: pr0.id, V: fp.V, fpct: S.melt, fbp: base, ...(melt ? {} : { fay: ayar }) };
+        await stamp(r, t, c.nid, r.amount);
+        const v = { w: melt ? g3 : w, m: fp.m, V: fp.V, paid: fp.A };
+        e = { id: id(), pid: pr0.id, t: r.t, type: 'takeFrom', v, ...C.ledgerEntry('takeFrom', v) };
+      } else {
+        const p = melt ? pr.m : Math.round(pr.n * (1 - S.usedBuy / 100)), amount = melt ? C.meltAmount(w, 750, S.melt, 'buy', pr.m, S) : C.usedAmount(w, p, S), gw = melt ? C.w750(w, 750) : w;
+        r = { id: id(), type, dir: 'buy', cid: x.id, cust: c, desc, w, ...(melt ? { ayar: 750, pct: S.melt, w750: w } : {}), p, vp: pr.m, amount, pf: C.tradeProfit(gw, 0, -amount, pr.m), pm: pmv('cash', amount), fate, fp: pr0.id };
+        await stamp(r, t, c.nid, r.amount);
+        const tt = melt ? 'giveGold' : 'giveUsed', v = melt ? { w: g3 } : { w, ayar, bp: pr.n, asGold: true };
+        e = { id: id(), pid: pr0.id, t: r.t, type: tt, v, ...C.ledgerEntry(tt, v) };
+        if (!melt) { e.vp = pr.m; e.pf = C.peerProfit(tt, v, pr.m); }
+      }
+      Object.assign(e, { note: (melt ? 'رسید خرید طلای آبشده' : 'رسید خرید طلای دست دوم') + ' شماره ' + C.fy(r.no) + '، ' + c.name, gid: r.id });
+      r.lid = e.id; seen(x, t); db.tx.push(r); db.ledger.push(e);
+      return r;
+    }
+    // Melted gold sold to a customer from a colleague's stock, at the colleague's price plus the margin.
+    async function meltFrom(t, i, w, mz, pr0, later, keep, nd) {
+      const pr = pricesAgo(dayOf(t)), { x, c } = who(i), pc = C.mzGram(mz), amount = C.meltAmount(w, 750, S.melt, 'sell', pc, S), cost = Math.round(w * pc);
+      const r = { id: id(), type: 'melt', dir: 'sell', cid: x.id, cust: c, desc: 'طلای آبشده', w, ayar: 750, pct: S.melt, w750: w, p: pc, vp: pr.m, amount, pf: C.tradeProfit(0, 0, amount - cost, pr.m), pm: pmv('card', amount), src: pr0.id, pc, cost, mz, later, ...(keep ? { keep: true } : {}), ...(keep && nd ? { nd: true } : {}) };
+      await stamp(r, t, c.nid, amount);
+      const tt = later ? 'meltDebt' : 'meltCash', v = { w, price: pc, mz, ...(r.nd ? { nd: true } : {}) }, e = { id: id(), pid: pr0.id, t: r.t, type: tt, v, ...C.ledgerEntry(tt, v), note: 'فاکتور فروش طلای آبشده شماره ' + C.fy(r.no) + '، ' + c.name, gid: r.id };
+      if (!later) e.pm = pmv('card', e.cash);
+      r.lid = e.id; seen(x, t); db.tx.push(r); db.ledger.push(e);
+      return r;
+    }
     async function contract(t, i, items, down, note, o = {}) {
       const pr = pricesAgo(dayOf(t)), { x, c } = who(i), its = priced(items, pr.n), w = sum(its, it => it.w);
       const ct = { id: id(), cid: x.id, cust: c, items: its, p0: pr.n, grams0: w, f: C.instGrams0(its, S) / w, amount0: sum(its, it => it.amount), payments: [], note, set, every: o.every == null ? 1 : o.every };
@@ -265,12 +298,12 @@
     ledger(at(5, 13, 5), b1, 'giveMoney', { amt: 4500000 }, 'اجرت فاکتور ۲۱۴');
     ledger(at(8, 16, 0), b2, 'giveGoods', { w: 6.2, wage: 0, wm: 0 }, 'امانی');
     ledger(at(2, 17, 30), b2, 'getForGold', { w: 2.7, price: pricesAgo(2).m }, 'تسویه‌ی بخشی از جنس امانی');
-    // A کیفی brings goods; half the gold paid by the shop, the rest by the wholesaler, the rial wage by the colleague.
+    // A کیفی brings goods; the gold paid in two parts and the rial wage in money.
     const b3 = peer('کیفی صادقی', 'کیفی', '09173334455', 'هر دو هفته یک بار', at(9, 9, 0));
     ledger(at(6, 15, 0), b3, 'getGoods', { w: 18.4, wage: 4, wm: 1800000 }, 'گوشواره و پلاک');
     ledger(at(6, 15, 10), b3, 'giveGold', { w: 9.5 }, 'آبشده');
-    ledger(at(6, 15, 12), b3, 'giveGold', { w: 9.636 }, 'بقیه‌ی طلا', '', { by: b1 });
-    ledger(at(4, 11, 0), b3, 'giveMoney', { amt: 1800000 }, 'اجرت', '', { by: b2 });
+    ledger(at(6, 15, 12), b3, 'giveGold', { w: 9.636 }, 'بقیه‌ی طلا');
+    ledger(at(4, 11, 0), b3, 'giveMoney', { amt: 1800000 }, 'اجرت', 'card');
     // Melted gold bought from the colleague and left with him, 4 g handed over so far; some sold to the کیفی, kept here.
     const pm2 = pricesAgo(3).m, m2 = ledger(at(3, 12, 0), b2, 'meltDebt', { w: 10, price: pm2, mz: C.gramMz(pm2), nd: true }, '');
     ledger(at(1, 12, 30), b2, 'getGold', { w: 4 }, 'تحویل آبشده‌ی خرید ' + C.dS(m2.t), '', { dof: m2 });
@@ -278,6 +311,12 @@
     ledger(at(1, 16, 0), b3, 'meltSellDebt', { w: 2.5, price: pm3, mz: C.gramMz(pm3), nd: true }, 'تحویل در مراجعه‌ی بعد');
     // Used gold given to the کیفی: counted at 745, at the board price of new gold, owed as money.
     ledger(at(2, 15, 0), b3, 'giveUsed', { w: 6.4, ayar: 745, bp: pricesAgo(2).n }, 'النگوی شکسته');
+    // Gold bought from customers and passed straight on: used gold to the کیفی and to the dealer, melted gold to the dealer;
+    // and melted gold sold from the dealer's stock, left in the buyer's gold account and with the dealer.
+    await passOn(ago(3, 7), 2, 'used', 'زنجیر پاره', 7.8, 'kifi', b3);
+    await passOn(ago(2, 8), 4, 'used', 'النگو', 12.4, 'peer', b2);
+    await passOn(ago(1, 9), 3, 'melt', 'طلای آبشده', 4.2, 'peer', b2);
+    await meltFrom(ago(0, 10), 5, 1.5, C.gramMz(pricesAgo(0).m * 1.003), b2, true, true, true);
     // Profit turned into melted gold twice: bought from the wholesaler on account, and once paid from the drawer.
     convert(at(7, 11, 0), 3, '', { peer: b1, later: true, mz: C.gramMz(pricesAgo(7).m) });
     convert(at(3, 18, 30), 1, 'از بازار', { pm: 'cash' });
@@ -324,7 +363,7 @@
       let db = null;
       try { db = JSON.parse(store.get(KEY)); } catch {}
       if (!isDb(db)) { db = await seed(); store.set(KEY, JSON.stringify(db)); }
-      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.7.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
+      return { db, dir: 'همین مرورگر (نسخه‌ی نمایشی)', version: '1.8.0', warn: '', live: live(), hasPin: !!pinRec(), b2: null };
     },
     async save(db) { store.set(KEY, JSON.stringify(db)); return { ok: true }; },
     sign,

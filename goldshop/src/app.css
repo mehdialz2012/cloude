@@ -350,3 +350,11 @@ body.ready .dtabs .dink{transition:transform .36s var(--ease),width .36s var(--e
 #iFilt .search{flex:1;max-width:28em}
 .ctable{max-height:min(62vh,640px);overflow-y:auto}
 #iFilt select{width:auto;flex:none;min-width:10em}
+/* A message with buttons (after saving: print this sheet, or the customer's day). */
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.toast.act button{color:var(--bg);border-color:rgba(255,255,255,.5);background:transparent}
+.toast.act button:hover{background:rgba(255,255,255,.14)}
+/* The colleague page: the kinds of entry as buttons, in three groups. */
+.lgbtns{display:grid;gap:4px}
+.lgbtns .row{gap:8px;flex-wrap:wrap}
+.psum{font-size:17px;margin:4px 0 12px}
